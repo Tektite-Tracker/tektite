@@ -23,3 +23,5 @@ jobs:
       - run: make lint
       - run: make test
       - run: make build
+      - name: check the generated CLI reference is current
+        run: make docs-check

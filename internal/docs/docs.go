@@ -77,8 +77,10 @@ func read(fsys fs.FS, topic string) (string, error) {
 
 func title(body, fallback string) string {
 	for _, line := range strings.Split(body, "\n") {
-		if t, ok := strings.CutPrefix(line, "# "); ok {
-			return strings.TrimSpace(t)
+		if strings.HasPrefix(line, "#") {
+			if t := strings.TrimSpace(strings.TrimLeft(line, "#")); t != "" {
+				return t
+			}
 		}
 	}
 	return fallback
