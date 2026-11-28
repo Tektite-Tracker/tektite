@@ -34,3 +34,15 @@ Feature: Embedded documentation
     Scenario: Docs need no repository
       When a user runs `tektite docs` outside a directory that holds .tektite/
       Then the topics are listed
+
+  Rule: The CLI reference is generated from the command definitions
+
+    Scenario: The CLI reference is generated into docs/cli
+      When the reference is generated with cobra's markdown generator
+      Then docs/cli holds one page per command and subcommand
+      And each page is an embedded topic named cli/<page>
+
+    Scenario: A stale CLI reference fails the check
+      Given a command flag or description changed and docs/cli was not regenerated
+      When `make docs-check` or the test suite runs
+      Then it fails and says to run `make docs`

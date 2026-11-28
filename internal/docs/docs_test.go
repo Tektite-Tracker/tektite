@@ -16,7 +16,7 @@ func TestList(t *testing.T) {
 			"index.md":      {Data: []byte("# Home\n")},
 			"alpha.md":      {Data: []byte("no heading\n")},
 			"notes.txt":     {Data: []byte("skip")},
-			"cli/deploy.md": {Data: []byte("# Deploy\n")},
+			"cli/deploy.md": {Data: []byte("## tektite deploy\n")},
 		}
 		got, err := list(fsys)
 		if err != nil {
@@ -25,7 +25,7 @@ func TestList(t *testing.T) {
 		want := []Topic{
 			{"index", "Home"},
 			{"alpha", "alpha"},
-			{"cli/deploy", "Deploy"},
+			{"cli/deploy", "tektite deploy"},
 			{"zeta", "Zeta page"},
 		}
 		if len(got) != len(want) {
@@ -48,7 +48,7 @@ func TestList(t *testing.T) {
 			t.Fatal(err)
 		}
 		for _, tp := range topics {
-			if tp.Topic != "index" && !strings.Contains(index, "]("+tp.Topic+".md)") {
+			if tp.Topic != "index" && !strings.HasPrefix(tp.Topic, "cli/tektite_") && !strings.Contains(index, "]("+tp.Topic+".md)") {
 				t.Errorf("docs/index.md does not link %s", tp.Topic)
 			}
 		}
