@@ -146,6 +146,11 @@ func (s *Service) appendEvent(in eventInput) (*Appended, error) {
 	if nf.Archived {
 		return nil, newError(KindConflict, "run `tektite unarchive "+nf.Ref+"` first", "%s: %s is archived", in.typ, nf.Ref)
 	}
+	return s.appendResolved(snap, nf, in)
+}
+
+func (s *Service) appendResolved(snap *store.Snapshot, nf *store.NodeFile, in eventInput) (*Appended, error) {
+	var err error
 	actor, warnings := in.actor, []parse.Diagnostic(nil)
 	if actor == "" {
 		actor, warnings = s.ResolveActor(in.actorFlag)
