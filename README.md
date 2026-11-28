@@ -8,6 +8,18 @@ Use it when you want a coding agent (Claude Code, Codex, Cursor or similar) to w
 
 A tracker that agents can only create and update goes stale and looks authoritative. Tektite makes closing the work part of the work: an agent cannot mark a ticket done without evidence, and policy gates and human plan approval are enforced at the CLI and MCP level, not left as advice in an instructions file. Sync is plain git with one file per writer, so there is nothing to break.
 
+## Why not Beads, Backlog.md or git-bug?
+
+Those tools keep tickets in git too, and they are good at it. They record what someone says the state of the work is. Tektite also records the proof, and refuses to move on without it.
+
+- **Closing needs evidence.** `set-status done` fails with exit 5 until evidence from a real command run is attached, with its output, exit code and commit. A tracker that agents can only update drifts into confident fiction; here "done" means something was run.
+- **Plans need a human.** Policy gates can hold `claim` until a person runs `tektite approve`, and revisions are diffable. Agents cannot approve or override.
+- **The rules are enforced, not suggested.** Gates apply at the CLI and over MCP, so they do not depend on an agent following an instructions file.
+- **Nothing to run.** One binary and plain markdown files: no database, no daemon, no server, no index to rebuild. Everything is readable and reviewable in a git diff.
+- **Merges stay clean.** State is append-only event files, one per writer, so two agents never edit the same file.
+
+If you want a bug tracker with GitHub bridges, git-bug may fit better. Tektite is for work you need to be able to audit afterwards, without adding infrastructure. It can import from Beads, Linear and Jira (`tektite import`).
+
 ## Install
 
 ```sh
