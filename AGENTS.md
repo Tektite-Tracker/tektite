@@ -39,6 +39,7 @@ Only three kinds are allowed: tool directives, comments starting with `why:` tha
 
 - One branch and PR per piece of work, branched from an up-to-date `main`, named `{type}/{short_desc}` in lowercase, e.g. `feat/node-event-fold`.
 - Commits are a single Conventional Commit line (`feat:`, `fix:`, `chore:`, `docs:`), no body, no attribution trailers.
-- PR descriptions are a one-line tl;dr and one or two short paragraphs, no attribution.
-- The commit type picks the release version on merge to `main` (`feat` minor, `fix` patch, `!` or `BREAKING CHANGE` major, held below 1.0). `docs`, `chore`, `test`, `ci` and `refactor` do not release.
-- Wait for CI to pass. Do not merge your own PR.
+- The PR title is a single Conventional Commit line, lowercase type, imperative, under 72 characters. It becomes the squash-merge commit and the generated changelog entry, so write it for a user reading release notes.
+- PR descriptions are a one-line tl;dr and one or two short paragraphs, no attribution. Say what was verified (spec scenario names, or real data when used), call out any behaviour change, and name the base branch when the PR is stacked on another.
+- The commit type picks the release version on merge to `main` (`feat` minor, `fix` patch, `!` or `BREAKING CHANGE` major, held below 1.0). Use `feat` and `fix` only for user-visible changes; everything else is `refactor`, `perf`, `docs`, `test`, `ci` or `chore`, and none of those release.
+- Run the checks before pushing so a lint failure never needs a fix-up commit. Wait for CI to pass. Do not merge your own PR.
