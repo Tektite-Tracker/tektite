@@ -3,6 +3,8 @@ name: release
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - CHANGELOG.md
 
 permissions:
   contents: read
@@ -57,3 +59,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           HOMEBREW_TOKEN: ${{ secrets.HOMEBREW_TOKEN }}
+      - name: update CHANGELOG.md
+        if: steps.version.outputs.next != ''
+        run: |
+          scripts/changelog.sh "${{ steps.version.outputs.next }}" dist/CHANGELOG.md
+          git add CHANGELOG.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update changelog for ${{ steps.version.outputs.next }}"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

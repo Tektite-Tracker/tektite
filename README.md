@@ -106,6 +106,8 @@ The `parse` package turns bytes into nodes, events and diagnostics with no I/O, 
 - [`spec/`](spec/): Gherkin feature files, the source of truth for behaviour.
 - [`docs/design.md`](docs/design.md): design decisions and why.
 - [`AGENTS.md`](AGENTS.md): how to change this repo.
+- [`ROADMAP.md`](ROADMAP.md) and [`SECURITY.md`](SECURITY.md).
+- [`CHANGELOG.md`](CHANGELOG.md): generated at release time from the same notes as the [releases page](https://github.com/tektite-tracker/tektite/releases), which is where to find release notes.
 
 ## Status
 
