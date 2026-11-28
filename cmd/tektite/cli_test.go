@@ -966,7 +966,7 @@ func TestCLI_AgentOnboarding(t *testing.T) {
 	t.Run("Priming an agent", func(t *testing.T) {
 		s := fresh(t)
 		got := s.tektite("prime")
-		for _, want := range []string{"tektite next --claim", "tektite context <ref>", "tektite set-status <ref> done", "5 policy violation"} {
+		for _, want := range []string{"tektite next --claim", "tektite context <ref>", "tektite set-status <ref> done", "tektite docs", "5 policy violation"} {
 			if got.code != 0 || !strings.Contains(got.stdout, want) {
 				t.Fatalf("missing %q in %+v", want, got)
 			}
@@ -976,7 +976,7 @@ func TestCLI_AgentOnboarding(t *testing.T) {
 			ExitCodes []struct{ Code int } `json:"exit_codes"`
 		}
 		decode(t, s.tektite("prime", "--json").stdout, &doc)
-		if len(doc.Steps) != 6 || len(doc.ExitCodes) != 6 {
+		if len(doc.Steps) != 7 || len(doc.ExitCodes) != 6 {
 			t.Errorf("doc = %+v", doc)
 		}
 	})
