@@ -53,11 +53,19 @@ type NoteInput struct {
 	At    time.Time
 }
 
-func (s *Service) Note(in NoteInput) (*Appended, error) {
+func noteEvent(in NoteInput) (eventInput, error) {
 	if strings.TrimSpace(in.Text) == "" {
-		return nil, usageError("note text must not be empty")
+		return eventInput{}, usageError("note text must not be empty")
 	}
-	return s.appendEvent(eventInput{typ: parse.EventNote, query: in.Ref, actorFlag: in.Actor, body: in.Text, at: in.At})
+	return eventInput{typ: parse.EventNote, query: in.Ref, actorFlag: in.Actor, body: in.Text, at: in.At}, nil
+}
+
+func (s *Service) Note(in NoteInput) (*Appended, error) {
+	ev, err := noteEvent(in)
+	if err != nil {
+		return nil, err
+	}
+	return s.appendEvent(ev)
 }
 
 type LinkInput struct {

@@ -248,11 +248,20 @@ func (m *importer) events(is *importIssue) error {
 	}
 	m.emit(is, is.eventWarns)
 	for _, n := range m.notes(is) {
-		if _, err := m.s.Note(NoteInput{Ref: is.ref, Text: n.text, Actor: m.actor, At: n.at}); err != nil {
+		ev, err := noteEvent(NoteInput{Ref: is.ref, Text: n.text, Actor: m.actor, At: n.at})
+		if err == nil {
+			_, err = m.write(is.ref, ev)
+		}
+		if err != nil {
 			return fmt.Errorf("import-%s: %s: %w", m.tracker, is.id, err)
 		}
 	}
 	return nil
+}
+
+func (m *importer) write(ref string, ev eventInput) (*Appended, error) {
+	// why: the node was created by this import and its events only need the ref, so the store is not reloaded per event.
+	return m.s.appendResolved(m.snap, &store.NodeFile{Ref: ref}, ev)
 }
 
 func (m *importer) statusEvent(is *importIssue) error {
@@ -265,7 +274,7 @@ func (m *importer) statusEvent(is *importIssue) error {
 			at = is.startedAt
 		}
 	}
-	if _, err := m.s.appendEvent(eventInput{typ: parse.EventSetStatus, query: is.ref, actor: m.actor, at: m.at(at), prepare: func(context) (step, error) {
+	if _, err := m.write(is.ref, eventInput{typ: parse.EventSetStatus, query: is.ref, actor: m.actor, at: m.at(at), prepare: func(context) (step, error) {
 		return step{fields: []node.Field{{Key: "status", Value: is.status}}}, nil
 	}}); err != nil {
 		return fmt.Errorf("import-%s: %s: %w", m.tracker, is.id, err)
