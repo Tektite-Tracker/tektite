@@ -9,6 +9,7 @@ Guide for anyone, human or agent, changing this repo. See README.md for what tek
 - `internal/view`: read models (`show`, `ls`, `next`) shared by the CLI and later by the MCP server and UI. `cmd/tektite` only parses flags and prints; put logic a second front end would need in `internal/`.
 - `internal/service`: the write side (`set-status`, `claim`, `approve`, `revise`, `attach-evidence`, `new`, `link`, `note`). Typed inputs and results, structured `parse.Diagnostic` warnings, `*service.Error` with a kind that the CLI maps to an exit code. Shared by the CLI and the MCP server.
 - `internal/mcp`: the MCP server (`tektite mcp`), a dependency-free JSON-RPC 2.0 server over stdio. Each tool calls `internal/service`, never the CLI. Running commands is off unless `--allow-run` is passed.
+- `internal/server`: the HTTP API (`tektite serve`), huma on stdlib `net/http`. The server holds one actor, set at startup, and no request can change it. Writes call `internal/service` under a mutex. Errors use the `{kind, message, hint}` body.
 - `cmd/tektite`: the CLI entry point.
 - `spec/`: Gherkin feature files, the source of truth for behaviour.
 - `testdata/`: golden fixtures.

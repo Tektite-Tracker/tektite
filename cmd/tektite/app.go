@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -29,6 +30,7 @@ const (
 )
 
 type env struct {
+	ctx          context.Context
 	in           io.Reader
 	out          io.Writer
 	err          io.Writer
@@ -100,6 +102,9 @@ func run(args []string, e env) int {
 	}
 	if e.gitDirty == nil {
 		e.gitDirty = func() bool { return false }
+	}
+	if e.ctx == nil {
+		e.ctx = context.Background()
 	}
 	a := &app{env: e}
 	root := a.newRoot()
@@ -325,6 +330,7 @@ func (a *app) newRoot() *cobra.Command {
 		a.policyCmd(),
 		a.noteCmd(),
 		a.mcpCmd(),
+		a.serveCmd(),
 		a.closeItemCmd("close-item", "Close an open item with evidence", false),
 		a.closeItemCmd("close-gap", "Deprecated alias of close-item", true),
 		a.linkCmd("link", "Add a link to a node"),

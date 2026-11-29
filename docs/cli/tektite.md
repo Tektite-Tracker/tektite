@@ -45,6 +45,7 @@ tektite [flags]
 * [tektite revise](tektite_revise.md)	 - Record a new revision of a plan with a full body snapshot
 * [tektite revisions](tektite_revisions.md)	 - List the revisions of a plan
 * [tektite schema](tektite_schema.md)	 - Inspect kind schemas
+* [tektite serve](tektite_serve.md)	 - Serve tektite over a local HTTP API
 * [tektite set-status](tektite_set-status.md)	 - Set the status of a node
 * [tektite show](tektite_show.md)	 - Show a node with its state
 * [tektite unarchive](tektite_unarchive.md)	 - Move archived nodes back into the active set
