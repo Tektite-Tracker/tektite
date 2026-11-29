@@ -15,8 +15,16 @@ msgstr ""
 msgid "Connecting to the server"
 msgstr ""
 
+#: src/shared/components/AppFrame/AppFrame.tsx
+msgid "Menu"
+msgstr ""
+
 #: src/shared/connection/ConnectionGate.tsx
 msgid "Retry"
+msgstr ""
+
+#: src/shared/components/AppFrame/AppFrame.tsx
+msgid "Skip to content"
 msgstr ""
 
 #: src/routes/index.tsx

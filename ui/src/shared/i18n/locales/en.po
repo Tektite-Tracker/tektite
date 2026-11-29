@@ -15,9 +15,17 @@ msgstr "Check that tektite serve is running, then retry."
 msgid "Connecting to the server"
 msgstr "Connecting to the server"
 
+#: src/shared/components/AppFrame/AppFrame.tsx
+msgid "Menu"
+msgstr "Menu"
+
 #: src/shared/connection/ConnectionGate.tsx
 msgid "Retry"
 msgstr "Retry"
+
+#: src/shared/components/AppFrame/AppFrame.tsx
+msgid "Skip to content"
+msgstr "Skip to content"
 
 #: src/routes/index.tsx
 msgid "tektite"
