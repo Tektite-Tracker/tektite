@@ -29,19 +29,19 @@ const (
 )
 
 type env struct {
-	in          io.Reader
-	out         io.Writer
-	err         io.Writer
-	cwd         string
-	now         func() time.Time
-	rand        io.Reader
-	getenv      func(string) string
-	interactive bool
-	gitUser     func() string
-	gitHead     func() string
-	gitDirty    func() bool
-	gitLog      func(since string, paths []string) ([]string, error)
-	gitCommitOf func(path string) string
+	in           io.Reader
+	out          io.Writer
+	err          io.Writer
+	cwd          string
+	now          func() time.Time
+	rand         io.Reader
+	getenv       func(string) string
+	interactive  bool
+	gitUser      func() string
+	gitHead      func() string
+	gitDirty     func() bool
+	gitLog       func(since string, paths []string) ([]string, error)
+	gitCommitsOf func(root string, paths []string) map[string]string
 }
 
 type app struct {
@@ -194,18 +194,18 @@ type gitFuncs struct {
 	head  func() string
 	dirty func() bool
 	log   func(since string, paths []string) ([]string, error)
-	of    func(path string) string
+	of    func(root string, paths []string) map[string]string
 }
 
 func (g gitFuncs) User() string { return g.user() }
 func (g gitFuncs) Head() string { return g.head() }
 func (g gitFuncs) Dirty() bool  { return g.dirty() }
 
-func (g gitFuncs) CommitOf(path string) string {
+func (g gitFuncs) CommitsOf(root string, paths []string) map[string]string {
 	if g.of == nil {
-		return ""
+		return map[string]string{}
 	}
-	return g.of(path)
+	return g.of(root, paths)
 }
 
 func (g gitFuncs) CommitsSince(since string, paths []string) ([]string, error) {
@@ -225,7 +225,7 @@ func (a *app) svc() (*service.Service, error) {
 		Now:    a.now,
 		Rand:   a.rand,
 		Getenv: a.getenv,
-		Git:    gitFuncs{user: a.gitUser, head: a.gitHead, dirty: a.gitDirty, log: a.gitLog, of: a.gitCommitOf},
+		Git:    gitFuncs{user: a.gitUser, head: a.gitHead, dirty: a.gitDirty, log: a.gitLog, of: a.gitCommitsOf},
 	}, nil
 }
 

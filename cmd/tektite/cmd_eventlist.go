@@ -44,7 +44,7 @@ func (a *app) eventsCmd() *cobra.Command {
 	cmd.Flags().StringVar(&in.Actor, "actor", "", "only events by this actor")
 	cmd.Flags().StringVar(&in.Kind, "kind", "", "only events on nodes of this kind")
 	cmd.Flags().StringVar(&in.Type, "type", "", "only events of this type")
-	cmd.Flags().StringVar(&in.Under, "under", "", "only events on this node and its descendants")
+	cmd.Flags().StringVar(&in.Under, "under", "", "only events on this node and its descendants, unlike ls --under which excludes the node itself")
 	cmd.Flags().StringVar(&in.Before, "before", "", "only events older than the event with this id")
 	cmd.Flags().IntVar(&in.Limit, "limit", 0, "maximum number of events, 50 when not set")
 	cmd.Flags().BoolVar(&in.All, "all", false, "include events on archived nodes")

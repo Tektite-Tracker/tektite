@@ -82,10 +82,18 @@ func (s *sandbox) tektiteIn(cwd, stdin string, args ...string) result {
 			}
 			return s.env[k]
 		},
-		gitUser:     func() string { return s.git },
-		gitHead:     func() string { return s.head },
-		gitDirty:    func() bool { return s.dirty },
-		gitCommitOf: func(path string) string { return s.commitOf[filepath.ToSlash(path)] },
+		gitUser:  func() string { return s.git },
+		gitHead:  func() string { return s.head },
+		gitDirty: func() bool { return s.dirty },
+		gitCommitsOf: func(_ string, paths []string) map[string]string {
+			out := map[string]string{}
+			for _, p := range paths {
+				if c, ok := s.commitOf[p]; ok {
+					out[p] = c
+				}
+			}
+			return out
+		},
 		gitLog: func(since string, paths []string) ([]string, error) {
 			if s.commits == nil {
 				return nil, nil

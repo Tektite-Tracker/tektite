@@ -1,9 +1,9 @@
 package service
 
 import (
+	"cmp"
 	"fmt"
 	"os"
-	"path/filepath"
 	"strings"
 
 	"github.com/tektite-tracker/tektite/internal/bundle"
@@ -140,10 +140,27 @@ func (s *Service) Events(in EventsInput) ([]view.EventItem, error) {
 	if !found {
 		return nil, newError(KindNotFound, "pass the id of an event from a previous page", "--before: no event %q", in.Before)
 	}
-	for i := range items {
-		items[i].Commit = s.git().CommitOf(filepath.Join(s.Repo.Root, filepath.FromSlash(items[i].Path)))
-	}
+	s.fillCommits(items)
 	return items, nil
+}
+
+func (s *Service) fillCommits(items []view.EventItem) {
+	archived := s.Repo.Rel(s.Repo.ArchiveEventsDir()) + "/"
+	live := s.Repo.Rel(s.Repo.EventsDir()) + "/"
+	origin := make([]string, len(items))
+	paths := make([]string, 0, 2*len(items))
+	for i, it := range items {
+		origin[i] = it.Path
+		if rest, ok := strings.CutPrefix(it.Path, archived); ok {
+			origin[i] = live + rest
+			paths = append(paths, origin[i])
+		}
+		paths = append(paths, it.Path)
+	}
+	found := s.git().CommitsOf(s.Repo.Root, paths)
+	for i := range items {
+		items[i].Commit = cmp.Or(found[origin[i]], found[items[i].Path])
+	}
 }
 
 func (s *Service) Context(ref string, budget int, archived bool) (*bundle.Bundle, error) {

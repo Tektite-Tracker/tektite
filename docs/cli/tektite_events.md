@@ -16,7 +16,7 @@ tektite events [flags]
       --kind string     only events on nodes of this kind
       --limit int       maximum number of events, 50 when not set
       --type string     only events of this type
-      --under string    only events on this node and its descendants
+      --under string    only events on this node and its descendants, unlike ls --under which excludes the node itself
 ```
 
 ### Options inherited from parent commands

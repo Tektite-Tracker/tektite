@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"slices"
 	"testing"
 )
@@ -27,7 +28,7 @@ func eventsSandbox(t *testing.T) *sandbox {
 	s.node("plan-p-3f2", "01HZ3K8Q5W2X9N4T7V6B1C0D02", "plan", "", "", "x")
 	s.node("ticket-a-3f1", "01HZ3K8Q5W2X9N4T7V6B1C0D01", "ticket", "plan-p-3f2", "", "x")
 	s.node("ticket-b-3f3", "01HZ3K8Q5W2X9N4T7V6B1C0D03", "ticket", "", "", "x")
-	s.actorEvent("ticket-a-3f1", ev1, "claim", "agent:a", "2026-11-27T09:00:00Z", "")
+	s.actorEvent("ticket-a-3f1", ev1, "claim", "agent:a", "2026-11-27T09:00:00Z", "ttl: 30m\n")
 	s.actorEvent("plan-p-3f2", ev2, "note", "human:ana", "2026-11-27T10:00:00Z", "")
 	s.actorEvent("ticket-b-3f3", ev3, "set-status", "agent:b", "2026-11-27T11:00:00Z", "status: active\n")
 	s.actorEvent("ticket-a-3f1", ev4, "note", "agent:a", "2026-11-27T12:00:00Z", "")
@@ -67,7 +68,7 @@ func TestCLI_Events(t *testing.T) {
 
 	t.Run("The commit of an event", func(t *testing.T) {
 		s := eventsSandbox(t)
-		s.commitOf = map[string]string{s.root + "/.tektite/events/ticket-a-3f1/" + ev1 + ".md": "a1b2c3d"}
+		s.commitOf = map[string]string{".tektite/events/ticket-a-3f1/" + ev1 + ".md": "a1b2c3d"}
 		commits := map[string]string{}
 		for _, it := range s.listEvents() {
 			commits[it.ID] = it.Commit
@@ -106,6 +107,55 @@ func TestCLI_Events(t *testing.T) {
 		}
 		if got := s.tektite("events", "--before", "NOPE"); got.code != exitNotFound {
 			t.Errorf("unknown cursor = %+v", got)
+		}
+	})
+
+	t.Run("A cursor survives a change of filters", func(t *testing.T) {
+		s := eventsSandbox(t)
+		page := s.listEvents("--limit", "1")
+		if got := eventIDs(s.listEvents("--actor", "agent:a", "--before", page[0].ID)); !slices.Equal(got, []string{ev1}) {
+			t.Errorf("ids = %v", got)
+		}
+	})
+
+	t.Run("The default page is 50 events and a negative limit is refused", func(t *testing.T) {
+		s := eventsSandbox(t)
+		for i := range 60 {
+			s.actorEvent("ticket-b-3f3", fmt.Sprintf("01HZ3M0A1B2C3D4E5F6G7H%04d", i), "note", "agent:b", "2026-11-26T09:00:00Z", "")
+		}
+		if got := len(s.listEvents()); got != 50 {
+			t.Errorf("default page = %d", got)
+		}
+		if got := s.tektite("events", "--limit", "-1"); got.code != exitUsage {
+			t.Errorf("negative limit = %+v", got)
+		}
+	})
+
+	t.Run("An event that does not parse is not listed", func(t *testing.T) {
+		s := eventsSandbox(t)
+		s.write(".tektite/events/ticket-b-3f3/01HZ3M0A1B2C3D4E5F6G7H8J99.md", "not an event")
+		if got := len(s.listEvents()); got != 4 {
+			t.Errorf("events = %d", got)
+		}
+	})
+
+	t.Run("An archived event shows the commit that created it", func(t *testing.T) {
+		s := eventsSandbox(t)
+		s.closed("done-z-9a1", nid(), "done", "2026-11-20T10:00:00Z")
+		if got := s.tektite("archive", "done-z-9a1"); got.code != 0 {
+			t.Fatalf("archive = %+v", got)
+		}
+		var id, path string
+		for _, it := range s.listEvents("--all") {
+			if it.Ref == "done-z-9a1" {
+				id, path = it.ID, ".tektite/events/done-z-9a1/"+it.ID+".md"
+			}
+		}
+		s.commitOf = map[string]string{path: "c0ffee1", ".tektite/archive/events/done-z-9a1/" + id + ".md": "d00d123"}
+		for _, it := range s.listEvents("--all") {
+			if it.ID == id && it.Commit != "c0ffee1" {
+				t.Errorf("commit = %q", it.Commit)
+			}
 		}
 	})
 

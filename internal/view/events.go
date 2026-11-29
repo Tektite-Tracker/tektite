@@ -29,6 +29,13 @@ type EventFilter struct {
 	Limit    int
 }
 
+func (f EventFilter) match(it EventItem, scope map[string]bool) bool {
+	return (f.Actor == "" || it.Actor == f.Actor) &&
+		(f.Kind == "" || it.Kind == f.Kind) &&
+		(f.Type == "" || it.Type == f.Type) &&
+		(f.UnderRef == "" || scope[it.Ref])
+}
+
 func Events(snap *store.Snapshot, f EventFilter) ([]EventItem, bool) {
 	scope := map[string]bool{}
 	if f.UnderRef != "" {
@@ -37,33 +44,36 @@ func Events(snap *store.Snapshot, f EventFilter) ([]EventItem, bool) {
 			scope[v.Ref] = true
 		}
 	}
-	rows := []EventItem{}
+	all := []EventItem{}
 	times := map[string]time.Time{}
 	for _, nf := range snap.Nodes {
-		if f.UnderRef != "" && !scope[nf.Ref] || f.Kind != "" && nf.Node.Kind != f.Kind {
-			continue
-		}
 		for _, ef := range snap.Events[nf.Ref] {
 			e := ef.Event
-			if e == nil || f.Actor != "" && e.Actor != f.Actor || f.Type != "" && e.Type != f.Type {
+			if e == nil || !e.Valid {
 				continue
 			}
-			rows = append(rows, EventItem{ID: e.ID, Type: e.Type, Actor: e.Actor, At: parse.FormatTime(e.At), Ref: nf.Ref, Kind: nf.Node.Kind, Path: ef.Path})
+			all = append(all, EventItem{ID: e.ID, Type: e.Type, Actor: e.Actor, At: parse.FormatTime(e.At), Ref: nf.Ref, Kind: nf.Node.Kind, Path: ef.Path})
 			times[e.ID] = e.At
 		}
 	}
-	slices.SortFunc(rows, func(a, b EventItem) int {
+	slices.SortFunc(all, func(a, b EventItem) int {
 		return cmp.Or(times[b.ID].Compare(times[a.ID]), cmp.Compare(b.ID, a.ID))
 	})
 	if f.Before != "" {
-		i := slices.IndexFunc(rows, func(r EventItem) bool { return r.ID == f.Before })
+		i := slices.IndexFunc(all, func(it EventItem) bool { return it.ID == f.Before })
 		if i < 0 {
 			return nil, false
 		}
-		rows = rows[i+1:]
+		all = all[i+1:]
 	}
-	if f.Limit > 0 && len(rows) > f.Limit {
-		rows = rows[:f.Limit]
+	out := []EventItem{}
+	for _, it := range all {
+		if f.Limit > 0 && len(out) == f.Limit {
+			break
+		}
+		if f.match(it, scope) {
+			out = append(out, it)
+		}
 	}
-	return rows, true
+	return out, true
 }

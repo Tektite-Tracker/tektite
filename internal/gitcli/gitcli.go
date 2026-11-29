@@ -53,10 +53,30 @@ func (g Git) User() string {
 	return string(out)
 }
 
-func (g Git) CommitOf(path string) string {
-	out, err := g.run("log", "-1", "--format=%h", "--", path)
-	if err != nil {
-		return ""
+const commitsOfChunk = 200
+
+func (g Git) CommitsOf(root string, paths []string) map[string]string {
+	out := map[string]string{}
+	for len(paths) > 0 {
+		n := min(commitsOfChunk, len(paths))
+		args := append([]string{"-c", "core.quotePath=false", "--literal-pathspecs", "log", "--no-renames", "--diff-filter=A", "--relative", "--name-only", "--format=%x00%h", "--"}, paths[:n]...)
+		paths = paths[n:]
+		c := exec.Command("git", args...)
+		c.Dir = root
+		raw, err := c.Output()
+		if err != nil {
+			continue
+		}
+		for _, block := range strings.Split(string(raw), "\x00") {
+			lines := strings.Split(strings.TrimSpace(block), "\n")
+			for _, f := range lines[1:] {
+				if f = strings.TrimSpace(f); f != "" {
+					if _, seen := out[f]; !seen {
+						out[f] = strings.TrimSpace(lines[0])
+					}
+				}
+			}
+		}
 	}
-	return strings.TrimSpace(string(out))
+	return out
 }
