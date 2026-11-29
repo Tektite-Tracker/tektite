@@ -1,5 +1,5 @@
 import { useLingui } from '@lingui/react/macro';
-import { Autocomplete, DialogTrigger, Input, TextField } from 'react-aria-components';
+import { Autocomplete, Input, TextField } from 'react-aria-components';
 import { Dialog } from '@/shared/components/Dialog/Dialog';
 import { Icon } from '@/shared/components/Icon/Icon';
 import { ListBox, ListBoxItem } from '@/shared/components/ListBox/ListBox';
@@ -29,25 +29,23 @@ export function CommandPalette({ open, onOpenChange, query, onQueryChange, extra
   };
 
   return (
-    <DialogTrigger isOpen={open} onOpenChange={onOpenChange}>
-      <Dialog aria-label={t`Command palette`}>
-        <Autocomplete inputValue={query} onInputChange={onQueryChange} filter={() => true}>
-          <TextField autoFocus aria-label={t`Search screens and nodes`} className={styles.field}>
-            <Input className={styles.input} placeholder={t`Search screens and nodes`} />
-          </TextField>
-          <ListBox aria-label={t`Results`} onAction={run} renderEmptyState={() => <p className={styles.empty}>{t`Nothing matches`}</p>}>
-            {results.map((command) => (
-              <ListBoxItem key={command.id} id={command.id} textValue={command.label}>
-                <span className={styles.row}>
-                  <Icon name={command.icon} />
-                  <span className={styles.label}>{command.label}</span>
-                  {command.hint ? <span className={styles.hint}>{command.hint}</span> : null}
-                </span>
-              </ListBoxItem>
-            ))}
-          </ListBox>
-        </Autocomplete>
-      </Dialog>
-    </DialogTrigger>
+    <Dialog isOpen={open} onOpenChange={onOpenChange} aria-label={t`Command palette`}>
+      <Autocomplete inputValue={query} onInputChange={onQueryChange} filter={() => true}>
+        <TextField autoFocus aria-label={t`Search screens and nodes`} className={styles.field}>
+          <Input className={styles.input} placeholder={t`Search screens and nodes`} />
+        </TextField>
+        <ListBox aria-label={t`Results`} onAction={run} renderEmptyState={() => <p className={styles.empty}>{t`Nothing matches`}</p>}>
+          {results.map((command) => (
+            <ListBoxItem key={command.id} id={command.id} textValue={command.label}>
+              <span className={styles.row}>
+                <Icon name={command.icon} />
+                <span className={styles.label}>{command.label}</span>
+                {command.hint ? <span className={styles.hint}>{command.hint}</span> : null}
+              </span>
+            </ListBoxItem>
+          ))}
+        </ListBox>
+      </Autocomplete>
+    </Dialog>
   );
 }

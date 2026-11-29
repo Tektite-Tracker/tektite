@@ -1,4 +1,4 @@
-.PHONY: lint test build docs docs-check openapi openapi-check
+.PHONY: lint test build docs docs-check openapi openapi-check e2e
 
 bin/custom-gcl: .custom-gcl.yml $(wildcard tools/commentlint/*.go)
 	golangci-lint custom
@@ -28,3 +28,6 @@ openapi-check:
 	$(MAKE) openapi
 	git diff --exit-code -- openapi.json
 	@git ls-files --error-unmatch openapi.json >/dev/null || (echo "openapi.json is not committed: run make openapi and commit it"; exit 1)
+
+e2e:
+	cd ui && pnpm install --frozen-lockfile && pnpm exec playwright install chromium && pnpm e2e

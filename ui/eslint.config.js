@@ -11,7 +11,7 @@ const restrict = (patterns, message) => ({ 'no-restricted-imports': ['error', { 
 
 
 export default tseslint.config(
-  { ignores: ['dist/**', 'node_modules/**', 'src/shared/api/generated/**', 'src/routeTree.gen.ts'] },
+  { ignores: ['dist/**', 'test-results/**', 'playwright-report/**', 'node_modules/**', 'src/shared/api/generated/**', 'src/routeTree.gen.ts'] },
   js.configs.recommended,
   tseslint.configs.recommended,
   lingui.configs['flat/recommended'],
@@ -34,7 +34,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['*.js', 'eslint-rules/**/*.js'],
+    files: ['*.js', 'eslint-rules/**/*.js', 'e2e/**/*.ts', 'playwright.config.ts'],
     languageOptions: { globals: globals.node },
   },
   {

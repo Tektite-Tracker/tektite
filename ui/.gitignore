@@ -2,3 +2,5 @@ node_modules
 dist
 src/shared/api/generated
 src/routeTree.gen.ts
+test-results
+playwright-report
