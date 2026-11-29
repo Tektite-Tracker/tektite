@@ -4,7 +4,7 @@ A local issue and work tracker for humans and AI agents. Tickets, specs and plan
 
 Specs, plans, tickets, gaps and evidence are plain `.md` files under `.tektite/`. Agents pick up work with `tektite next`, get a prompt-ready briefing with `tektite context`, take an expiring lease with `tektite claim`, and prove they are done with `tektite attach-evidence`. Humans review in git. There is no server, no account and no database.
 
-Use it when you want a coding agent (Claude Code, Codex, Cursor or similar) to work from a durable plan, not a chat history: the plan, the open gaps and the proof of each claim stay in the repo, versioned with the code.
+Use it when you want a coding agent (Claude Code, Codex, Cursor or similar) to work from a durable plan, not a chat history: the plan, the open items and the proof of each claim stay in the repo, versioned with the code.
 
 A tracker that agents can only create and update goes stale and looks authoritative. Tektite makes closing the work part of the work: an agent cannot mark a ticket done without evidence, and policy gates and human plan approval are enforced at the CLI and MCP level, not left as advice in an instructions file. Sync is plain git with one file per writer, so there is nothing to break.
 
@@ -24,7 +24,7 @@ If you want a bug tracker with GitHub bridges, git-bug may fit better. Tektite i
 
 - **Node**: one markdown file. A spec, plan, ticket, gap or piece of evidence is a node.
 - **Spec**: what you want built. **Plan**: how. **Ticket**: one unit of work for an agent.
-- **Gap**: something known to be left open. Tickets can be blocked until their gaps are closed.
+- **Open item**: a checklist item that blocks a node, written `- [ ] <!-- g:ID --> text` or under an `## Open items` heading. A `gap` node records something known to be left open. Tickets can be blocked until their open items are closed.
 - **Evidence**: the recorded result of a command (output, exit code, commit) that backs a claim such as "the tests pass".
 - **Lease**: a 30 minute claim an agent takes on a ticket so two agents do not do the same work. It expires unless renewed.
 - **Policy gate**: a rule in `.tektite/policy.md` that blocks `claim` or `set-status done` until it is met, for example "the plan is approved".
@@ -113,9 +113,9 @@ The pages under [docs/](docs/index.md) are also built into the binary: `tektite 
 Run these in order:
 
 1. `tektite next --claim --actor agent:<model>/<session>` returns the best unblocked ticket and takes a 30 minute lease on it.
-2. `tektite context <ref>` returns the node, its ancestor specs, open gaps, recent evidence and links, trimmed to a token budget (`--budget N`).
+2. `tektite context <ref>` returns the node, its ancestor specs, open items, recent evidence and links, trimmed to a token budget (`--budget N`).
 3. Do the work. `tektite heartbeat <ref>` extends the lease, `tektite note <ref> "text"` records progress, and `tektite new gap` records something left open.
-4. `tektite attach-evidence <ref> --run "<command>"` runs a command and stores its output, exit code and commit as evidence. `tektite close-gap <ref>#<block> --evidence <ref>` closes a gap with it.
+4. `tektite attach-evidence <ref> --run "<command>"` runs a command and stores its output, exit code and commit as evidence. `tektite close-item <ref>#<block> --evidence <ref>` closes an open item with it.
 5. `tektite set-status <ref> done`. If a policy gate is not met the command exits 5 and says what is missing. An agent cannot override a gate.
 
 Exit codes: 0 ok, 1 error, 2 usage, 3 not found, 4 conflict (someone else holds the lease), 5 policy violation.
@@ -132,7 +132,7 @@ Exit codes: 0 ok, 1 error, 2 usage, 3 not found, 4 conflict (someone else holds 
 }
 ```
 
-Tools: `tektite_show`, `tektite_ls`, `tektite_next`, `tektite_context`, `tektite_check`, `tektite_policy_explain`, `tektite_new`, `tektite_set_status`, `tektite_note`, `tektite_link`, `tektite_unlink`, `tektite_approve`, `tektite_revise`, `tektite_close_gap`, `tektite_claim`, `tektite_heartbeat`, `tektite_release`, `tektite_attach_evidence`, `tektite_rerun`. Running commands to record evidence is off unless you start the server with `--allow-run`.
+Tools: `tektite_show`, `tektite_ls`, `tektite_next`, `tektite_context`, `tektite_check`, `tektite_policy_explain`, `tektite_new`, `tektite_set_status`, `tektite_note`, `tektite_link`, `tektite_unlink`, `tektite_approve`, `tektite_revise`, `tektite_close_item`, `tektite_claim`, `tektite_heartbeat`, `tektite_release`, `tektite_attach_evidence`, `tektite_rerun`. Running commands to record evidence is off unless you start the server with `--allow-run`.
 
 ## Commands
 
@@ -141,7 +141,7 @@ Tools: `tektite_show`, `tektite_ls`, `tektite_next`, `tektite_context`, `tektite
 | Set up | `init`, `new`, `fmt`, `schema` |
 | Find work | `next`, `ls`, `show`, `context` |
 | Work | `claim`, `heartbeat`, `release`, `set-status`, `note`, `link`, `unlink` |
-| Prove | `attach-evidence`, `rerun`, `close-gap` |
+| Prove | `attach-evidence`, `rerun`, `close-item` |
 | Plans | `revise`, `revisions`, `diff`, `approve` |
 | Rules | `policy explain`, `check`, `check --stale` |
 | Housekeeping | `gc`, `completion`, `mcp` |
@@ -153,7 +153,7 @@ Run `tektite <command> --help` for flags.
 - A **node** is a markdown file with frontmatter: `id` (ULID), `kind`, `title`, `parent`. `kind` is open (spec, plan, ticket, gap, evidence, decision, or your own). Nodes nest to any depth.
 - Volatile state (status, claims, notes, links, approvals) lives in append-only **event** files next to the node, folded into current state when read. Two people or agents writing at once add files and never edit the same one, so git merges stay clean.
 - **Evidence** is content-addressed under `.tektite/blobs/` with provenance: actor, time, commit, command and exit code.
-- **Policy gates** in `.tektite/policy.md` block `claim` and `set-status done` until a plan is approved, evidence passes or gaps are closed. Only humans can `tektite approve` or pass `--override`.
+- **Policy gates** in `.tektite/policy.md` block `claim` and `set-status done` until a plan is approved, evidence passes or open items are closed. Only humans can `tektite approve` or pass `--override`.
 - The parser is lenient. Any markdown file is a valid node, and `tektite check` reports problems without blocking reads.
 - Actors are declared strings such as `human:jesus` or `agent:claude-opus/session-1`. Set one with `--actor` or `TKT_ACTOR`.
 

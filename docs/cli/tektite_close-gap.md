@@ -1,6 +1,6 @@
 ## tektite close-gap
 
-Close a gap block with evidence
+Deprecated alias of close-item
 
 ```
 tektite close-gap <ref>#<block-id> [flags]
@@ -10,7 +10,7 @@ tektite close-gap <ref>#<block-id> [flags]
 
 ```
       --actor string      actor recorded on the event
-      --evidence string   evidence node that proves the gap is closed
+      --evidence string   evidence node that proves the open item is closed
   -h, --help              help for close-gap
 ```
 

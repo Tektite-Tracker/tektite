@@ -34,6 +34,7 @@ const (
 	CodeConcurrentStatus     = "TKT-N003"
 	CodeClaimConflict        = "TKT-N004"
 	CodeIgnoredLeaseEvent    = "TKT-N005"
+	CodeDeprecatedName       = "TKT-N006"
 )
 
 type Diagnostic struct {

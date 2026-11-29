@@ -10,7 +10,7 @@ Why tektite works the way it does. The Gherkin files in `spec/` are the source o
 
 - References are a slug from the title plus a short hash (e.g. `auth-retry-3fa`). The hash is the identity, so renames keep working.
 - UI is embedded in the Go binary and served by `tektite ui` on localhost with live updates.
-- Policy gates live in `.tektite/policy.md` (`version: 1`, `gates:` with `name`, `rule`, optional `kinds` and `labels`). Rules are `plan-approval`, `passing-evidence` and `no-open-gaps`. `claim` and `set-status` enforce them with exit 5, `tektite check` reports violations, `tektite policy explain <ref>` shows what applies, and only humans can `tektite approve` or `--override`.
+- Policy gates live in `.tektite/policy.md` (`version: 1`, `gates:` with `name`, `rule`, optional `kinds` and `labels`). Rules are `plan-approval`, `passing-evidence` and `no-open-items`. `claim` and `set-status` enforce them with exit 5, `tektite check` reports violations, `tektite policy explain <ref>` shows what applies, and only humans can `tektite approve` or `--override`.
 - v1 is parser, CLI, and agent verbs. The UI comes after the format is proven with real agent use.
 
 - Attachments are stored in the repo, content-addressed under `.tektite/blobs/<hash>`, with a size cap and a warning past it.
@@ -19,7 +19,7 @@ Why tektite works the way it does. The Gherkin files in `spec/` are the source o
 - `kind` is an open string. Built-ins (spec, plan, ticket, gap, evidence, decision) ship with default rules, and teams can add schemas in `.tektite/`.
 
 - Shared lifecycle states: open, active, blocked, review, done, dropped. Kind schemas may restrict them.
-- `tektite context --budget N` always includes the node, then fills by priority: ancestor specs, open gaps, recent evidence, links. Bodies shrink to summaries when over budget.
+- `tektite context --budget N` always includes the node, then fills by priority: ancestor specs, open items, recent evidence, links. Bodies shrink to summaries when over budget.
 - One-way import (Jira, Linear, GitHub Issues) may come later. No outbound sync.
 - Layout: `.tektite/nodes/<slug-hash>.md` with events in `.tektite/events/<slug-hash>/<ulid>.md`. Parent lives in frontmatter, so moves never rename files.
 

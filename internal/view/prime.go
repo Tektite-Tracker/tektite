@@ -22,9 +22,9 @@ type Briefing struct {
 
 var primeSteps = []string{
 	"`tektite next --claim --actor agent:<model>/<session>` returns the best unblocked ticket and takes a 30 minute lease on it.",
-	"`tektite context <ref>` returns the node, its ancestor specs, open gaps, recent evidence and links, trimmed to a token budget (`--budget N`).",
+	"`tektite context <ref>` returns the node, its ancestor specs, open items, recent evidence and links, trimmed to a token budget (`--budget N`).",
 	"Do the work. `tektite heartbeat <ref>` extends the lease, `tektite note <ref> \"text\"` records progress, and `tektite new gap` records something left open.",
-	"`tektite attach-evidence <ref> --run \"<command>\"` runs a command and stores its output, exit code and commit as evidence. `tektite close-gap <ref>#<block> --evidence <ref>` closes a gap with it.",
+	"`tektite attach-evidence <ref> --run \"<command>\"` runs a command and stores its output, exit code and commit as evidence. `tektite close-item <ref>#<block> --evidence <ref>` closes an open item with it.",
 	"`tektite set-status <ref> done`. If a policy gate is not met the command exits 5 and says what is missing. An agent cannot override a gate.",
 	"Archived nodes (`tektite archive`) are done or dropped work moved to `.tektite/archive/`. `tektite show <ref>` and references still resolve them, but `ls`, `next`, `context` and `check` skip them unless you pass `--archived`. Notes and status changes on them exit 4 until `tektite unarchive <ref>`.",
 	"`tektite docs` lists the built-in guides and `tektite docs <topic>` prints one, for example `tektite docs policy-gates`.",

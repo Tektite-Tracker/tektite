@@ -72,17 +72,17 @@ func TestRepair_Frontmatter(t *testing.T) {
 }
 
 func TestRepair_Blocks(t *testing.T) {
-	t.Run("The g marker is the only gap marker", func(t *testing.T) {
+	t.Run("The g marker is the only open item marker", func(t *testing.T) {
 		n, _ := parse.ParseNode("x.md", []byte("- [ ] <!-- g:01HZ3KB2 --> missing retry\n- [ ] <!-- t:01HZ3KB3 --> plain task\n"))
-		if len(n.Blocks) != 2 || !n.Blocks[0].Gap || n.Blocks[1].Gap {
+		if len(n.Blocks) != 2 || !n.Blocks[0].Open || n.Blocks[1].Open {
 			t.Errorf("blocks = %+v", n.Blocks)
 		}
 	})
 
-	t.Run("A Gaps section ends at the next heading of the same or higher level", func(t *testing.T) {
+	t.Run("An open items section ends at the next heading of the same or higher level", func(t *testing.T) {
 		src := "## Gaps\n\n- [ ] one\n\n### Detail\n\n- [ ] two\n\n## Notes\n\n- [ ] three\n"
 		n, _ := parse.ParseNode("x.md", []byte(src))
-		if len(n.Blocks) != 3 || !n.Blocks[0].Gap || !n.Blocks[1].Gap || n.Blocks[2].Gap {
+		if len(n.Blocks) != 3 || !n.Blocks[0].Open || !n.Blocks[1].Open || n.Blocks[2].Open {
 			t.Errorf("blocks = %+v", n.Blocks)
 		}
 	})

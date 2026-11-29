@@ -95,7 +95,7 @@ func TestCLI_MCP(t *testing.T) {
 			}
 			have[tool["name"].(string)] = true
 		}
-		for _, want := range []string{"show", "ls", "next", "context", "check", "new", "set_status", "note", "link", "unlink", "claim", "heartbeat", "release", "approve", "revise", "attach_evidence", "rerun", "close_gap", "policy_explain"} {
+		for _, want := range []string{"show", "ls", "next", "context", "check", "new", "set_status", "note", "link", "unlink", "claim", "heartbeat", "release", "approve", "revise", "attach_evidence", "rerun", "close_item", "policy_explain"} {
 			if !have["tektite_"+want] {
 				t.Errorf("tool tektite_%s is missing", want)
 			}

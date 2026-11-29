@@ -22,7 +22,7 @@
       {
         "text": "handle timeouts",
         "checked": false,
-        "gap": false,
+        "open_item": false,
         "line": 7
       }
     ],

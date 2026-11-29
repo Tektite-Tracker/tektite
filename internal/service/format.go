@@ -117,7 +117,7 @@ func addBlockIDs(body string, gen *node.Generator, now func() time.Time) (string
 			return "", nil, fmt.Errorf("new block id: %w", err)
 		}
 		marker := "t"
-		if b.Gap {
+		if b.Open {
 			marker = "g"
 		}
 		comment := fmt.Sprintf("<!-- %s:%s -->", marker, ulid[len(ulid)-blockIDLen:])

@@ -53,7 +53,7 @@ type EvidenceItem struct {
 	Attachments []string `json:"attachments"`
 }
 
-type GapItem struct {
+type OpenItem struct {
 	Block    string `json:"block"`
 	Text     string `json:"text"`
 	Closed   bool   `json:"closed"`
@@ -79,7 +79,7 @@ type ShowDoc struct {
 	Links        []LinkItem         `json:"links"`
 	Backlinks    []BacklinkItem     `json:"backlinks"`
 	Evidence     []EvidenceItem     `json:"evidence"`
-	Gaps         []GapItem          `json:"gaps,omitempty"`
+	OpenItems    []OpenItem         `json:"open_items,omitempty"`
 	Notes        []NoteItem         `json:"notes"`
 	History      []HistoryItem      `json:"history"`
 	Diagnostics  []parse.Diagnostic `json:"diagnostics"`
@@ -128,11 +128,11 @@ func BuildShow(snap *store.Snapshot, nf *store.NodeFile, now time.Time) ShowDoc 
 	}
 	closed := snap.ClosedBlocks(nf.Ref)
 	for _, b := range nf.Node.Blocks {
-		if !b.Gap || b.ID == "" {
+		if !b.Open || b.ID == "" {
 			continue
 		}
 		by, isClosed := closed[strings.ToLower(b.ID)]
-		doc.Gaps = append(doc.Gaps, GapItem{Block: b.ID, Text: b.Text, Closed: b.Checked || isClosed, Evidence: by})
+		doc.OpenItems = append(doc.OpenItems, OpenItem{Block: b.ID, Text: b.Text, Closed: b.Checked || isClosed, Evidence: by})
 	}
 	for _, h := range st.History {
 		if h.Event.Type == parse.EventNote && h.Event.Valid {

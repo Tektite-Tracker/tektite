@@ -4,7 +4,7 @@ These pages ship inside the binary. Run `tektite docs` to list them and `tektite
 
 - [getting-started](getting-started.md): the first plan, ticket and evidence in five minutes
 - [agent-setup](agent-setup.md): connect Claude Code, Codex, Cursor or any MCP client
-- [policy-gates](policy-gates.md): plan-approval, passing-evidence and no-open-gaps, with exit 5 examples
+- [policy-gates](policy-gates.md): plan-approval, passing-evidence and no-open-items, with exit 5 examples
 - [import](import.md): bring in beads, Linear or Jira, and the saved mapping
 - [archive](archive.md): move finished work out of the way
 - [approver-inbox](approver-inbox.md): what is waiting on a human

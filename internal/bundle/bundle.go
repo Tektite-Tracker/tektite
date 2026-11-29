@@ -63,7 +63,7 @@ type sectionDef struct {
 var sectionDefs = []sectionDef{
 	{"node", "Node"},
 	{"ancestors", "Ancestor specs and plans"},
-	{"gaps", "Open gaps"},
+	{"open_items", "Open items"},
 	{"evidence", "Recent evidence"},
 	{"links", "Linked nodes"},
 	{"history", "Recent history"},
@@ -161,14 +161,14 @@ func collect(snap *store.Snapshot, graph *store.Graph, nf *store.NodeFile, opts 
 		}
 	}
 	for _, blk := range nf.Node.Blocks {
-		if !blk.Gap || blk.Checked {
+		if !blk.Open || blk.Checked {
 			continue
 		}
 		text := blk.Text
 		if blk.ID != "" {
 			text = blk.ID + ": " + text
 		}
-		out = append(out, candidate{section: "gaps", group: nf.Ref, entry: sized(Entry{Ref: nf.Ref, Kind: nf.Node.Kind, Title: blk.Text, Mode: modeFull, Block: blk.ID, Text: text})})
+		out = append(out, candidate{section: "open_items", group: nf.Ref, entry: sized(Entry{Ref: nf.Ref, Kind: nf.Node.Kind, Title: blk.Text, Mode: modeFull, Block: blk.ID, Text: text})})
 	}
 	out = append(out, evidenceCandidates(snap, graph, nf, opts, seen)...)
 	addLink := func(t *store.NodeFile, rel string) {
@@ -366,13 +366,13 @@ func (b *Bundle) Markdown() string {
 		}
 		for _, e := range entries {
 			switch s.Key {
-			case "gaps", "history":
+			case "open_items", "history":
 				fmt.Fprintf(&w, "- %s\n", e.Text)
 			default:
 				fmt.Fprintf(&w, "### %s\n\n%s\n\n", heading(e), e.Text)
 			}
 		}
-		if s.Key == "gaps" || s.Key == "history" {
+		if s.Key == "open_items" || s.Key == "history" {
 			w.WriteString("\n")
 		}
 	}
