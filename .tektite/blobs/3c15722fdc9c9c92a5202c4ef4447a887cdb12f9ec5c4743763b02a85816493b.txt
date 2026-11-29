@@ -1,0 +1,1 @@
+ui: pnpm lint, typecheck, test (15 passed), build and i18n:check pass. Vitest scenarios: Moving through a list, Shortcuts do not fire while typing, Opening and leaving a row. Node-action palette commands were skipped: they do not need these primitives.

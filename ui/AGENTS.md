@@ -38,6 +38,10 @@ Lingui with source locale `en` and locales `en` and `es`. `src/shared/i18n/` own
 
 `src/shared/components/<Name>/` holds thin React Aria Components wrappers, each with its own `.module.scss`: `Button`, `ListBox`, `Menu`, `Dialog`, `Tabs`, `Combobox` and the `Popover` they share. They take no `className`; state styling hangs off React Aria's data attributes (`data-hovered`, `data-pressed`, `data-selected`, `data-focus-visible`) and uses the design tokens only. Add a primitive when a screen needs it, not before.
 
+## Lists
+
+`shared/components/List` is the dense grouped list: one `ListBox` per collapsible group under a heading button with the count, single selection held by the caller, and `useListShortcuts` for `j`/`k` (skipped while typing) and `Enter` on the selected row (skipped when focus is on an interactive element). `shared/components/MasterDetail` puts a detail pane beside the list from desktop, and `Properties` is the label/value sidebar for node pages. Movement is `moveSelection` in `shared/utils/transforms.ts`.
+
 ## Page layout
 
 `shared/components/AppFrame` is the app frame: sidebar, header, main, optional detail pane and footer slots, with a skip-to-content link and landmarks (`aside`, `header`, `main`, `footer`). One DOM structure, mobile first: below the desktop breakpoint the sidebar is a drawer opened by a Menu button in the header (closed with Escape or a tap outside), from desktop it is a column, and the detail pane only shows from desktop. Only `main` scrolls. The root route wraps the outlet in it inside `ConnectionGate`; what goes in the slots is for the navigation, footer and page tickets.
