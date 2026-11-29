@@ -20,6 +20,15 @@ Those tools keep tickets in git too, and they are good at it. They record what s
 
 If you want a bug tracker with GitHub bridges, git-bug may fit better. Tektite is for work you need to be able to audit afterwards, without adding infrastructure. It can import from Beads, Linear and Jira (`tektite import`).
 
+## Terms
+
+- **Node**: one markdown file. A spec, plan, ticket, gap or piece of evidence is a node.
+- **Spec**: what you want built. **Plan**: how. **Ticket**: one unit of work for an agent.
+- **Gap**: something known to be left open. Tickets can be blocked until their gaps are closed.
+- **Evidence**: the recorded result of a command (output, exit code, commit) that backs a claim such as "the tests pass".
+- **Lease**: a 30 minute claim an agent takes on a ticket so two agents do not do the same work. It expires unless renewed.
+- **Policy gate**: a rule in `.tektite/policy.md` that blocks `claim` or `set-status done` until it is met, for example "the plan is approved".
+
 ## Install
 
 ```sh
@@ -30,18 +39,68 @@ Or download a binary for Linux, macOS or Windows from the [releases page](https:
 
 ## Quickstart
 
+Your agent runs these for you. Try them by hand once to see what it will do.
+
 ```sh
 tektite init
-tektite new spec "Retry failed uploads"
-tektite new ticket "Add backoff to the uploader" --parent retry-failed-uploads-3fa
+spec=$(tektite new spec "Retry failed uploads")
+ticket=$(tektite new ticket "Add backoff to the uploader" --parent "$spec")
 tektite next --claim --actor agent:claude/session-1
-tektite context add-backoff-to-the-uploader-9c1
-tektite attach-evidence add-backoff-to-the-uploader-9c1 --run "go test ./..." --claim "backoff tests pass"
-tektite set-status add-backoff-to-the-uploader-9c1 done --actor agent:claude/session-1
+tektite context "$ticket"
+tektite attach-evidence "$ticket" --run "go test ./..." --claim "backoff tests pass"
+tektite set-status "$ticket" done --actor agent:claude/session-1
 tektite check
 ```
 
-References are a slug plus a short hash. The hash is the identity, so a renamed title still resolves. `tektite new` prints the reference to use. Add `--json` to any command for machine-readable output.
+`tektite new` prints the reference of the node it made: a slug plus a short hash, such as `retry-failed-uploads-nsb`. The hash is generated per node, so yours will differ and the commands above keep it in a variable. The hash is the identity, so a renamed title still resolves. Add `--json` to any command for machine-readable output.
+
+## A typical day
+
+You talk to your coding agent. It runs tektite for you, through the MCP server or the CLI, once `tektite init` has added the snippet to your AGENTS.md or CLAUDE.md.
+
+1. Say what you want: "Write a spec for retrying failed uploads and break it into tickets." The agent creates the nodes. Read and edit the spec in your editor, since it is plain markdown.
+2. Review the plan like code, in a pull request or by asking "what changed in the plan since I last looked?". Then approve it yourself in a terminal: `tektite approve <plan> --actor human:you`. This is the one step an agent cannot do for you, and it is what lets work start. Changing the plan voids the approval.
+3. Say "pick up the next ticket". The agent claims it, works, and attaches evidence such as a test run.
+4. Ask "what is done, what is blocked, and what needs me?". Or look yourself with `tektite ls --needs review`, `tektite show <ref>`, and `git log -p .tektite`.
+5. Run `tektite check` in CI or before merging. It reports policy violations and malformed files in the existing data, and `--stale` flags evidence that later commits may have outdated.
+
+## What the files look like
+
+A ticket is a markdown file with a short header. This is what `tektite new ticket "Add backoff to the uploader"` writes to `.tektite/nodes/add-backoff-to-the-uploader-5xz.md`:
+
+```markdown
+---
+id: 01M8J9MVTB327KYF27RVHJE5XZ
+kind: ticket
+title: Add backoff to the uploader
+parent: ""
+---
+### Context
+
+### Acceptance criteria
+```
+
+Everything under the header is yours to write. Status, claims, notes and approvals are not stored in this file but in small event files beside it, so two people editing at once do not conflict.
+
+`.tektite/policy.md` holds the rules:
+
+```markdown
+---
+version: 1
+gates:
+  - name: plans require human approval before work
+    rule: plan-approval
+  - name: tickets require passing evidence before done
+    rule: passing-evidence
+    kinds: [ticket]
+---
+```
+
+## What is and is not enforced
+
+Gates stop an agent that goes through the CLI or MCP server: `claim` and `set-status done` exit 5 and change nothing. Only an actor whose name starts with `human:` can run `approve` or pass `--override`.
+
+That name is a declared string, not a login. Tektite does not authenticate anyone, and anyone with write access to the repo can edit the files directly. What keeps this honest is git: every event records who, when and which commit, and `tektite check` flags data that skips the rules. Treat gates as team process that agents cannot talk their way past, not as access control.
 
 ## Documentation
 
