@@ -3,9 +3,11 @@ import styles from './Dialog.module.scss';
 
 export { DialogTrigger };
 
-export function Dialog(props: Omit<DialogProps, 'className'>) {
+type Props = Omit<DialogProps, 'className'> & { isOpen?: boolean; onOpenChange?: (open: boolean) => void };
+
+export function Dialog({ isOpen, onOpenChange, ...props }: Props) {
   return (
-    <ModalOverlay className={styles.overlay} isDismissable>
+    <ModalOverlay className={styles.overlay} isDismissable isOpen={isOpen} onOpenChange={onOpenChange}>
       <Modal className={styles.modal}>
         <AriaDialog {...props} className={styles.dialog} />
       </Modal>

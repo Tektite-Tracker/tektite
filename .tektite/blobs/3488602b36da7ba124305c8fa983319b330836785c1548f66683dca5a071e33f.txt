@@ -1,0 +1,1 @@
+ui: pnpm e2e passed 3 tests (Connecting to a local server, The sidebar lists every screen, Finding a node) headless in Chromium against a real tektite serve; pnpm lint, typecheck, test, build pass.

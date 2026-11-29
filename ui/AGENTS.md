@@ -14,6 +14,10 @@ Rules for changing `ui/`. The architecture brief is the Web UI spec (`web-ui-m87
 
 Every `utils/` folder (shared or in a domain) is flat and holds only these files, each with an optional `.test.ts` beside it: `predicates.ts`, `filters.ts`, `selectors.ts`, `transforms.ts`, `comparators.ts`, `groupers.ts`, `formatters.ts`, `parsers.ts`. Any other name is a lint error. Adding a ninth kind is a deliberate decision, discussed first.
 
+## End-to-end tests
+
+`pnpm e2e` (or `make e2e` at the repo root) runs Playwright, Chromium and headless only, over `ui/e2e/`; Vitest stays utils-only. `e2e/global-setup.ts` builds `bin/tektite`, creates a throwaway git repo from `e2e/support/fixture.ts` (a spec, a plan, tickets in several statuses, a gap, evidence and a live lease), starts `tektite serve --actor human:e2e --cors-origin` and the Vite dev server on free ports, and its returned teardown stops both and deletes the repo. `e2e/test.ts` exports `test` with `baseURL` set and `refs()` with the fixture's node refs. Each screen ticket adds one or two e2e tests for its most important scenarios, named after the spec scenario title, and not more; extend the fixture only when a scenario needs data it lacks. Failures upload traces and screenshots in CI. Never drive a live browser by hand.
+
 ## Checks
 
 `pnpm lint` enforces all of the above (`no-restricted-imports` plus the local `tektite/layout` rule in `eslint-rules/layout.js`). `pnpm test` runs Vitest over `src/**/utils/*.test.ts` only, in plain node with no DOM; there are no component tests and no coverage script, and it passes when there are no tests yet. Run `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build` before pushing.
