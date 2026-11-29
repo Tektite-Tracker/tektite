@@ -47,6 +47,7 @@ describe('parseUnifiedDiff', () => {
       { kind: 'remove', text: 'old' },
       { kind: 'add', text: 'new' },
     ]);
+    expect(parseUnifiedDiff('@@ -1 +1 @@\n----\n++++')).toEqual([{ kind: 'hunk', text: '@@ -1 +1 @@' }, { kind: 'remove', text: '---' }, { kind: 'add', text: '+++' }]);
     expect(parseUnifiedDiff('')).toEqual([]);
   });
 });

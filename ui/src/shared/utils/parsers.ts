@@ -61,9 +61,13 @@ export type DiffLine = { kind: DiffLineKind; text: string };
 export const parseUnifiedDiff = (diff: string): DiffLine[] => {
   if (diff === '') return [];
   const lines = diff.replace(/\n$/, '').split('\n');
-  return lines.map((line) => {
-    if (line.startsWith('@@')) return { kind: 'hunk', text: line };
-    if (line.startsWith('+++') || line.startsWith('---') || line.startsWith('diff ') || line.startsWith('index ')) return { kind: 'meta', text: line };
+  let inHunk = false;
+  return lines.map((line): DiffLine => {
+    if (line.startsWith('@@')) {
+      inHunk = true;
+      return { kind: 'hunk', text: line };
+    }
+    if (!inHunk && (line.startsWith('+++') || line.startsWith('---') || line.startsWith('diff ') || line.startsWith('index '))) return { kind: 'meta', text: line };
     if (line.startsWith('+')) return { kind: 'add', text: line.slice(1) };
     if (line.startsWith('-')) return { kind: 'remove', text: line.slice(1) };
     return { kind: 'context', text: line.startsWith(' ') ? line.slice(1) : line };
