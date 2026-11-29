@@ -3,18 +3,26 @@ package server
 import (
 	"context"
 	"net/http"
+	"sync"
+	"time"
 
 	"github.com/danielgtaylor/huma/v2"
 
 	"github.com/tektite-tracker/tektite/internal/bundle"
 	"github.com/tektite-tracker/tektite/internal/check"
-	"github.com/tektite-tracker/tektite/internal/policy"
 	"github.com/tektite-tracker/tektite/internal/service"
 	"github.com/tektite-tracker/tektite/internal/view"
-	"github.com/tektite-tracker/tektite/parse"
 )
 
-const anyKind = "any"
+const (
+	anyKind       = "any"
+	staleCheckTTL = 2 * time.Second
+)
+
+type checkCache struct {
+	mu    sync.Mutex
+	byKey map[checkKey]checkEntry
+}
 
 type body[T any] struct {
 	Body T
@@ -52,10 +60,40 @@ type checkInput struct {
 	Archived bool `query:"archived" doc:"also check archived nodes"`
 }
 
-type explainBody struct {
-	Ref      string             `json:"ref"`
-	Gates    []policy.Result    `json:"gates"`
-	Warnings []parse.Diagnostic `json:"warnings"`
+type checkKey struct {
+	stale, archived bool
+}
+
+type checkEntry struct {
+	at     time.Time
+	report check.Report
+}
+
+func (s *server) checked(stale, archived bool) (check.Report, error) {
+	if !stale {
+		return s.opts.Service.Check(stale, archived)
+	}
+	key := checkKey{stale, archived}
+	s.checks.mu.Lock()
+	defer s.checks.mu.Unlock()
+	if e, ok := s.checks.byKey[key]; ok && time.Since(e.at) < staleCheckTTL {
+		return e.report, nil
+	}
+	rep, err := s.opts.Service.Check(stale, archived)
+	if err != nil {
+		return rep, err
+	}
+	if s.checks.byKey == nil {
+		s.checks.byKey = map[checkKey]checkEntry{}
+	}
+	s.checks.byKey[key] = checkEntry{at: time.Now(), report: rep}
+	return rep, nil
+}
+
+func (s *server) forgetChecks() {
+	s.checks.mu.Lock()
+	defer s.checks.mu.Unlock()
+	s.checks.byKey = nil
 }
 
 func get(api huma.API, id, path, summary string) huma.Operation {
@@ -91,12 +129,12 @@ func (s *server) registerReads(api huma.API) {
 			return &body[*bundle.Bundle]{Body: b}, nil
 		})
 	huma.Register(api, get(api, "explain-policy", "/nodes/{ref}/policy", "List the gates that apply to a node, like policy explain --json"),
-		func(_ context.Context, in *refInput) (*body[explainBody], error) {
+		func(_ context.Context, in *refInput) (*body[*service.Explained], error) {
 			ex, err := s.opts.Service.Explain(in.Ref)
 			if err != nil {
 				return nil, toAPIError(err)
 			}
-			return &body[explainBody]{Body: explainBody{Ref: ex.Ref, Gates: ex.Gates, Warnings: ex.Warnings}}, nil
+			return &body[*service.Explained]{Body: ex}, nil
 		})
 	huma.Register(api, get(api, "show-policy", "/policy", "List the policy gates"),
 		func(context.Context, *struct{}) (*body[*service.PolicyDoc], error) {
@@ -128,7 +166,7 @@ func (s *server) registerReads(api huma.API) {
 		})
 	huma.Register(api, get(api, "check", "/check", "Report problems in the repository, like check --json"),
 		func(_ context.Context, in *checkInput) (*body[check.Report], error) {
-			rep, err := s.opts.Service.Check(in.Stale, in.Archived)
+			rep, err := s.checked(in.Stale, in.Archived)
 			if err != nil {
 				return nil, toAPIError(err)
 			}

@@ -35,9 +35,10 @@ type Options struct {
 }
 
 type server struct {
-	opts Options
-	mu   sync.Mutex
-	head headCache
+	opts   Options
+	mu     sync.Mutex
+	head   headCache
+	checks checkCache
 }
 
 func New(opts Options) http.Handler {
@@ -130,6 +131,7 @@ func (s *server) write(fn func(*service.Service) (*service.Appended, error)) (*w
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	res, err := fn(s.opts.Service)
+	s.forgetChecks()
 	if err != nil {
 		return nil, toAPIError(err)
 	}

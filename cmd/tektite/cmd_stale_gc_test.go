@@ -59,6 +59,24 @@ func TestCLI_Stale(t *testing.T) {
 	})
 }
 
+func TestCLI_StaleLookups(t *testing.T) {
+	t.Run("Evidence at the same commit shares one history lookup", func(t *testing.T) {
+		s := evidenceSandbox(t)
+		prov := "provenance:\n  actor: human:jesus\n  commit: 3f2a9c1\n"
+		s.node("shot-a-5de", idB, "evidence", "auth-retry-3fa", "evidences: [auth-retry-3fa]\nclaim: a\nfiles: [src/retry.go]\n"+prov, "")
+		s.node("shot-b-7aa", idC, "evidence", "auth-retry-3fa", "evidences: [auth-retry-3fa]\nclaim: b\nfiles: [src/retry.go]\n"+prov, "")
+		s.node("shot-c-9bb", e1, "evidence", "auth-retry-3fa", "evidences: [auth-retry-3fa]\nclaim: c\nfiles: [src/other.go]\n"+prov, "")
+		lookups := 0
+		s.commits = func(string, []string) []string {
+			lookups++
+			return []string{"a1b2c3d"}
+		}
+		if got := staleCodes(t, s, "--stale"); len(got) != 3 || lookups != 2 {
+			t.Errorf("findings = %d, lookups = %d", len(got), lookups)
+		}
+	})
+}
+
 func gcSandbox(t *testing.T) (*sandbox, string, string) {
 	s := evidenceSandbox(t)
 	kept, lost := strings.Repeat("a", 64)+".txt", strings.Repeat("b", 64)+".txt"

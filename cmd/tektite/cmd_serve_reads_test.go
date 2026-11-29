@@ -130,9 +130,7 @@ func TestCLI_ServeReads(t *testing.T) {
 		live.sameAsCLI(t, "/api/v1/next?kind=any", s.tektite("next", "--json", "--kind", ""))
 		live.sameAsCLI(t, "/api/v1/check", s.tektite("check", "--json"))
 		live.sameAsCLI(t, "/api/v1/check?archived=true", s.tektite("check", "--json", "--archived"))
-		if code, doc := live.get(t, "/api/v1/next?kind=plan&limit=1"); code != http.StatusOK && doc.(map[string]any)["kind"] != "not_found" {
-			t.Errorf("next plan = %d %v", code, doc)
-		}
+		live.sameAsCLI(t, "/api/v1/next?kind=plan", s.tektite("next", "--json", "--kind", "plan"))
 		empty := newSandbox(t)
 		empty.env = map[string]string{"TKT_ACTOR": "human:ana"}
 		quiet := empty.serve(empty.root, "--addr", "127.0.0.1:0", "--actor", "human:ana")
