@@ -40,7 +40,7 @@ func (a *app) serveCmd() *cobra.Command {
 			if !loopback {
 				a.printf(a.err, "warning: listening on %s, and tektite does not authenticate requests\n", ln.Addr())
 			}
-			handler := server.New(server.Options{Service: svc, Actor: actor, AllowRun: allowRun, CORSOrigin: corsOrigin, Version: version, Head: a.headOf(svc.Repo.Root), AnyHost: !loopback})
+			handler := server.New(server.Options{Service: svc, Actor: actor, AllowRun: allowRun, CORSOrigin: corsOrigin, Version: version, Head: a.headOf(svc.Repo.Root), AnyHost: !loopback, Context: a.ctx})
 			srv := &http.Server{Handler: handler, ReadHeaderTimeout: 10 * time.Second}
 			a.printf(a.out, "listening on http://%s as %s\n", ln.Addr(), actor)
 			return serveUntilDone(a.ctx, srv, ln)

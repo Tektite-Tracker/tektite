@@ -1,6 +1,7 @@
 package server
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"net"
@@ -32,6 +33,10 @@ type Options struct {
 	Version    string
 	Head       func() string
 	AnyHost    bool
+
+	Context   context.Context
+	Poll      time.Duration
+	KeepAlive time.Duration
 }
 
 type server struct {
@@ -39,10 +44,18 @@ type server struct {
 	mu     sync.Mutex
 	head   headCache
 	checks checkCache
+
+	hub       *hub
+	keepAlive time.Duration
 }
 
 func New(opts Options) http.Handler {
-	s := &server{opts: opts, head: headCache{get: opts.Head}}
+	ctx := opts.Context
+	if ctx == nil {
+		ctx = context.Background()
+	}
+	s := &server{opts: opts, head: headCache{get: opts.Head}, keepAlive: cmp.Or(opts.KeepAlive, defaultKeepAlive)}
+	s.hub = newHub(ctx, opts.Service.Repo.Dir(), opts.Poll)
 	mux := http.NewServeMux()
 	cfg := huma.DefaultConfig("tektite", opts.Version)
 	cfg.OpenAPIPath = "/openapi"
@@ -53,6 +66,7 @@ func New(opts Options) http.Handler {
 	s.register(api)
 	s.registerReads(api)
 	s.registerWrites(api)
+	mux.HandleFunc("GET "+apiPrefix+"/changes", s.changes)
 	return s.guard(mux)
 }
 
