@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
 
-export const refs = () => JSON.parse(process.env.E2E_REFS ?? '{}') as Record<'spec' | 'plan' | 'retry' | 'policy' | 'shipped', string>;
+export const refs = () => JSON.parse(process.env.E2E_REFS ?? '{}') as Record<'spec' | 'plan' | 'approveMe' | 'retry' | 'policy' | 'shipped', string>;
 
 export { expect, test };

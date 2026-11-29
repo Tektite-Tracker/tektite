@@ -1,10 +1,8 @@
-import { Trans } from '@lingui/react/macro';
 import { createFileRoute } from '@tanstack/react-router';
+import { parseInboxSearch } from '@/domains/inbox/utils/parsers';
+import { InboxPage } from './-InboxPage';
 
 export const Route = createFileRoute('/inbox')({
-  component: () => (
-    <h1>
-      <Trans>Inbox</Trans>
-    </h1>
-  ),
+  validateSearch: parseInboxSearch,
+  component: InboxPage,
 });
