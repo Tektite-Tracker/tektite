@@ -36,3 +36,40 @@ export const parseApiError = (error: unknown): ParsedError => {
   }
   return { kind: '', message: typeof error === 'string' ? error : '', hint: '', gates: [] };
 };
+
+export type WikilinkPart = { text: string } | { target: string; label: string };
+
+const wikilinkPattern = /\[\[([^\][|#\n]+)(?:#[^\][|\n]*)?(?:\|([^\][\n]*))?\]\]/g;
+
+export const splitWikilinks = (text: string): WikilinkPart[] => {
+  const parts: WikilinkPart[] = [];
+  let last = 0;
+  for (const match of text.matchAll(wikilinkPattern)) {
+    const target = (match[1] ?? '').trim();
+    if (target === '') continue;
+    if (match.index > last) parts.push({ text: text.slice(last, match.index) });
+    parts.push({ target, label: (match[2] ?? '').trim() || target });
+    last = match.index + match[0].length;
+  }
+  if (last < text.length) parts.push({ text: text.slice(last) });
+  return parts;
+};
+
+export type DiffLineKind = 'add' | 'remove' | 'context' | 'hunk' | 'meta';
+export type DiffLine = { kind: DiffLineKind; text: string };
+
+export const parseUnifiedDiff = (diff: string): DiffLine[] => {
+  if (diff === '') return [];
+  const lines = diff.replace(/\n$/, '').split('\n');
+  let inHunk = false;
+  return lines.map((line): DiffLine => {
+    if (line.startsWith('@@')) {
+      inHunk = true;
+      return { kind: 'hunk', text: line };
+    }
+    if (!inHunk && (line.startsWith('+++') || line.startsWith('---') || line.startsWith('diff ') || line.startsWith('index '))) return { kind: 'meta', text: line };
+    if (line.startsWith('+')) return { kind: 'add', text: line.slice(1) };
+    if (line.startsWith('-')) return { kind: 'remove', text: line.slice(1) };
+    return { kind: 'context', text: line.startsWith(' ') ? line.slice(1) : line };
+  });
+};

@@ -38,6 +38,10 @@ msgstr "Command palette"
 msgid "Connecting to the server"
 msgstr "Connecting to the server"
 
+#: src/shared/components/DiffView/DiffView.tsx
+msgid "Differences"
+msgstr "Differences"
+
 #: src/routes/evidence.tsx
 #: src/shared/navigation/screens.ts
 msgid "Evidence"
@@ -90,6 +94,10 @@ msgstr "Missing: {list}"
 #: src/shared/navigation/screens.ts
 msgid "My work"
 msgstr "My work"
+
+#: src/shared/components/DiffView/DiffView.tsx
+msgid "No differences"
+msgstr "No differences"
 
 #: src/shared/commands/CommandPalette.tsx
 msgid "Nothing matches"

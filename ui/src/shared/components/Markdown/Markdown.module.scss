@@ -1,0 +1,53 @@
+.markdown {
+  min-width: 0;
+  line-height: var(--leading-normal);
+  overflow-wrap: anywhere;
+
+  :where(h1, h2, h3, h4) {
+    margin: var(--space-5) 0 var(--space-2);
+    line-height: var(--leading-tight);
+  }
+
+  :where(p, ul, ol, pre, blockquote, table) {
+    margin: 0 0 var(--space-3);
+  }
+
+  :where(code) {
+    padding: 0 var(--space-1);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-hover);
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+
+  :where(pre) {
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    overflow-x: auto;
+  }
+
+  :where(pre code) {
+    padding: 0;
+    background: none;
+  }
+
+  :where(blockquote) {
+    padding-inline-start: var(--space-3);
+    border-inline-start: 3px solid var(--color-border-strong);
+    color: var(--color-text-muted);
+  }
+
+  :where(table) {
+    border-collapse: collapse;
+  }
+
+  :where(th, td) {
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--color-border);
+  }
+
+  :where(a) {
+    color: var(--color-accent);
+  }
+}
