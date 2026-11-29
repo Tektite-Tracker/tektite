@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
+    "test": "vitest run",
     "lint": "eslint",
     "lint:fix": "eslint --fix",
     "test:lint-rules": "node scripts/check-lint-rules.mjs"
@@ -30,7 +31,8 @@
     "sass": "^1.108.2",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
-    "vite": "^8.4.0"
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@11.2.2",
   "engines": {
