@@ -107,7 +107,7 @@ func (s *Service) Approve(in ApproveInput) (*Appended, error) {
 		}
 		current := c.snap.State(c.nf.Ref).EffectiveRevision()
 		if in.Revision > 0 && in.Revision != current {
-			return step{}, usageError("%s is at revision %d, so revision %d cannot be approved", c.nf.Ref, current, in.Revision)
+			return step{}, newError(KindConflict, "review the current revision with `tektite show` and approve it", "%s is at revision %d, so revision %d cannot be approved", c.nf.Ref, current, in.Revision)
 		}
 		return step{fields: []node.Field{{Key: "revision", Value: current}}}, nil
 	}})
