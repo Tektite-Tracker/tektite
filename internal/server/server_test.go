@@ -31,6 +31,29 @@ type fixture struct {
 }
 
 func newFixture(t *testing.T, actor, cors string, tweak ...func(*server.Options)) *fixture {
+	return newFixtureGit(t, actor, cors, nil, tweak...)
+}
+
+type countingGit struct {
+	service.NoGit
+	mu    sync.Mutex
+	calls int
+}
+
+func (g *countingGit) CommitsSince(string, []string) ([]string, error) {
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	g.calls++
+	return []string{"a1b2c3d"}, nil
+}
+
+func (g *countingGit) count() int {
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	return g.calls
+}
+
+func newFixtureGit(t *testing.T, actor, cors string, git service.Git, tweak ...func(*server.Options)) *fixture {
 	t.Helper()
 	root := t.TempDir()
 	nodes := filepath.Join(root, ".tektite", "nodes")
@@ -40,6 +63,7 @@ func newFixture(t *testing.T, actor, cors string, tweak ...func(*server.Options)
 	for name, src := range map[string]string{
 		"plan-p-3f2.md":   "---\nid: " + planID + "\nkind: plan\ntitle: A plan\n---\nBody\n",
 		"ticket-a-3f1.md": "---\nid: " + ticketID + "\nkind: ticket\ntitle: A ticket\nparent: plan-p-3f2\n---\nBody\n",
+		"shot-5de.md":     "---\nid: 01HZ3K8Q5W2X9N4T7V6B1C0D05\nkind: evidence\ntitle: A shot\nparent: ticket-a-3f1\nevidences: [ticket-a-3f1]\nclaim: shot\nprovenance:\n  actor: human:ana\n  commit: 3f2a9c1\n---\nproof\n",
 	} {
 		if err := os.WriteFile(filepath.Join(nodes, name), []byte(src), 0o644); err != nil {
 			t.Fatal(err)
@@ -49,7 +73,7 @@ func newFixture(t *testing.T, actor, cors string, tweak ...func(*server.Options)
 	if err != nil {
 		t.Fatal(err)
 	}
-	svc := &service.Service{Repo: repo, Now: time.Now, Rand: rand.Reader, Getenv: func(string) string { return "" }}
+	svc := &service.Service{Repo: repo, Now: time.Now, Rand: rand.Reader, Getenv: func(string) string { return "" }, Git: git}
 	opts := server.Options{Service: svc, Actor: actor, CORSOrigin: cors, Version: "1.2.3", Head: func() string { return "abc1234" }}
 	for _, fn := range tweak {
 		fn(&opts)
@@ -322,6 +346,33 @@ func TestServer(t *testing.T) {
 			if !strings.HasPrefix(e, "---\ntype: note\nactor: human:ana\n") || !strings.Contains(e, "note ") {
 				t.Errorf("damaged event:\n%s", e)
 			}
+		}
+	})
+}
+
+func TestServerStaleCheck(t *testing.T) {
+	t.Run("A stale check is reused for a moment and dropped by a write", func(t *testing.T) {
+		git := &countingGit{}
+		f := newFixtureGit(t, "human:ana", "", git)
+		for range 3 {
+			if res, data := f.do(http.MethodGet, "/api/v1/check?stale=true", "", nil); res.StatusCode != http.StatusOK || !strings.Contains(string(data), "TKT-W115") {
+				t.Fatalf("check = %d %s", res.StatusCode, data)
+			}
+		}
+		if got := git.count(); got != 1 {
+			t.Errorf("history lookups = %d, want 1", got)
+		}
+		if res, data := f.do(http.MethodPost, "/api/v1/nodes/ticket-a-3f1/notes", `{"text":"x"}`, nil); res.StatusCode != http.StatusOK {
+			t.Fatalf("note = %d %s", res.StatusCode, data)
+		}
+		f.do(http.MethodGet, "/api/v1/check?stale=true", "", nil)
+		if got := git.count(); got != 2 {
+			t.Errorf("history lookups after a write = %d, want 2", got)
+		}
+		f.do(http.MethodGet, "/api/v1/check", "", nil)
+		f.do(http.MethodGet, "/api/v1/check", "", nil)
+		if got := git.count(); got != 2 {
+			t.Errorf("a plain check must not read history, lookups = %d", got)
 		}
 	})
 }

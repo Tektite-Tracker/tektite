@@ -35,9 +35,10 @@ type Options struct {
 }
 
 type server struct {
-	opts Options
-	mu   sync.Mutex
-	head headCache
+	opts   Options
+	mu     sync.Mutex
+	head   headCache
+	checks checkCache
 }
 
 func New(opts Options) http.Handler {
@@ -50,6 +51,7 @@ func New(opts Options) http.Handler {
 	cfg.CreateHooks = nil
 	api := humago.New(mux, cfg)
 	s.register(api)
+	s.registerReads(api)
 	return s.guard(mux)
 }
 
@@ -129,6 +131,7 @@ func (s *server) write(fn func(*service.Service) (*service.Appended, error)) (*w
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	res, err := fn(s.opts.Service)
+	s.forgetChecks()
 	if err != nil {
 		return nil, toAPIError(err)
 	}

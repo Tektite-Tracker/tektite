@@ -48,7 +48,7 @@ func (e *Env) approval(nf *store.NodeFile, g Gate, at time.Time) (Result, bool) 
 		events = before(events, at)
 	}
 	met, why := event.Fold(events, event.Options{}).Approved()
-	res := Result{Name: g.Name, Rule: g.Rule, Blocks: ActionClaim, Met: met}
+	res := Result{Name: g.Name, Rule: g.Rule, Blocks: g.Action(), Met: met}
 	if met {
 		res.Reason = fmt.Sprintf("plan %s is %s", plan.Ref, why)
 	} else {
@@ -68,7 +68,7 @@ func before(events []*parse.Event, at time.Time) []*parse.Event {
 }
 
 func (e *Env) evidence(nf *store.NodeFile, g Gate) Result {
-	res := Result{Name: g.Name, Rule: g.Rule, Blocks: ActionDone}
+	res := Result{Name: g.Name, Rule: g.Rule, Blocks: g.Action()}
 	all := e.Snap.EvidenceFor(e.Graph, nf.Ref)
 	failing := 0
 	for _, ev := range all {
@@ -118,7 +118,7 @@ func (e *Env) OpenItems(nf *store.NodeFile) []string {
 
 func (e *Env) items(nf *store.NodeFile, g Gate) Result {
 	open := e.OpenItems(nf)
-	res := Result{Name: g.Name, Rule: g.Rule, Blocks: ActionDone, Met: len(open) == 0, Items: open}
+	res := Result{Name: g.Name, Rule: g.Rule, Blocks: g.Action(), Met: len(open) == 0, Items: open}
 	if res.Met {
 		res.Reason = fmt.Sprintf("%s has no open items", nf.Ref)
 	} else {
