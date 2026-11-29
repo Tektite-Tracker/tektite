@@ -14,7 +14,7 @@ trap cleanup EXIT
 (cd "$root" && go build -ldflags "-X main.version=$version" -o "$work/tektite" ./cmd/tektite)
 mkdir "$work/project"
 cd "$work/project"
-"$work/tektite" init >/dev/null
+"$work/tektite" init </dev/null >/dev/null
 "$work/tektite" serve --addr 127.0.0.1:0 --actor human:openapi >"$work/serve.log" 2>&1 &
 pid=$!
 base=""
