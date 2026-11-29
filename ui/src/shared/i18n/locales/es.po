@@ -30,6 +30,10 @@ msgstr ""
 msgid "Collapse the sidebar"
 msgstr ""
 
+#: src/shared/commands/CommandPalette.tsx
+msgid "Command palette"
+msgstr ""
+
 #: src/shared/connection/ConnectionGate.tsx
 msgid "Connecting to the server"
 msgstr ""
@@ -46,6 +50,10 @@ msgstr ""
 #: src/routes/gaps.tsx
 #: src/shared/navigation/screens.ts
 msgid "Gaps"
+msgstr ""
+
+#: src/shared/navigation/useScreenCommands.ts
+msgid "Go to {label}"
 msgstr ""
 
 #: src/routes/-NotFound.tsx
@@ -71,6 +79,10 @@ msgstr ""
 msgid "My work"
 msgstr ""
 
+#: src/shared/commands/CommandPalette.tsx
+msgid "Nothing matches"
+msgstr ""
+
 #: src/routes/-NotFound.tsx
 msgid "Nothing matches this address."
 msgstr ""
@@ -84,12 +96,20 @@ msgstr ""
 msgid "Policy"
 msgstr ""
 
+#: src/shared/commands/CommandPalette.tsx
+msgid "Results"
+msgstr ""
+
 #: src/shared/connection/ConnectionGate.tsx
 msgid "Retry"
 msgstr ""
 
 #: src/shared/navigation/Sidebar.tsx
 msgid "Screens"
+msgstr ""
+
+#: src/shared/commands/CommandPalette.tsx
+msgid "Search screens and nodes"
 msgstr ""
 
 #: src/shared/components/AppFrame/AppFrame.tsx

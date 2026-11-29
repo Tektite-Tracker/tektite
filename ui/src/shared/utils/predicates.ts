@@ -12,3 +12,8 @@ export const isAffectedByChange = (queryKey: readonly unknown[], refs: readonly 
   if (head._id === statusId) return false;
   return ref === undefined || refs.some((touched) => touched.includes(ref));
 };
+
+type HotkeyEvent = { key: string; metaKey: boolean; ctrlKey: boolean; altKey: boolean; shiftKey: boolean };
+
+export const isPaletteHotkey = (event: HotkeyEvent) =>
+  event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey) && !event.altKey && !event.shiftKey;
