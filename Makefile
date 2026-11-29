@@ -1,4 +1,4 @@
-.PHONY: lint test build docs docs-check openapi openapi-check e2e
+.PHONY: lint test build docs docs-check openapi openapi-check e2e release-check
 
 bin/custom-gcl: .custom-gcl.yml $(wildcard tools/commentlint/*.go)
 	golangci-lint custom
@@ -31,3 +31,6 @@ openapi-check:
 
 e2e:
 	cd ui && pnpm install --frozen-lockfile && pnpm exec playwright install chromium && pnpm e2e
+
+release-check:
+	scripts/next-version_test.sh

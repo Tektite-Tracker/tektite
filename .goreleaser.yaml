@@ -47,6 +47,7 @@ changelog:
       - '^docs:'
       - '^test:'
       - '^chore:'
+      - '^[a-z]+\(ui\)!?:'
       - '^Merge pull request'
 
 brews:
