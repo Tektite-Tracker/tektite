@@ -58,7 +58,7 @@ func (h *hub) subscribe() chan change {
 	if len(h.subs) == 1 {
 		ctx, cancel := context.WithCancel(h.ctx)
 		h.stop = cancel
-		go h.watch(ctx)
+		go h.watch(ctx, h.scan())
 	}
 	return ch
 }
@@ -105,8 +105,7 @@ func (h *hub) scan() map[string]fileSig {
 	return out
 }
 
-func (h *hub) watch(ctx context.Context) {
-	prev := h.scan()
+func (h *hub) watch(ctx context.Context, prev map[string]fileSig) {
 	tick := time.NewTicker(h.poll)
 	defer tick.Stop()
 	pending := map[string]bool{}
