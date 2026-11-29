@@ -1,5 +1,6 @@
 import { useLingui } from '@lingui/react/macro';
 import { Link } from '@tanstack/react-router';
+import { Icon } from '@/shared/components/Icon/Icon';
 import { Button } from '@/shared/components/Button/Button';
 import { screens, type ScreenPath } from './screens';
 import styles from './Sidebar.module.scss';
@@ -25,7 +26,7 @@ export function Sidebar({ title, badges = {}, collapsed, onToggleCollapsed }: Pr
           return (
             <li key={screen.to}>
               <Link to={screen.to} className={styles.link} title={label} aria-label={badge ? `${label} (${badge})` : label}>
-                <span className={styles.glyph} aria-hidden="true">{label.charAt(0)}</span>
+                <Icon name={screen.icon} />
                 <span className={styles.label}>{label}</span>
                 {badge ? <span className={styles.badge}>{badge}</span> : null}
               </Link>
