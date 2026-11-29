@@ -25,3 +25,5 @@ jobs:
       - run: make build
       - name: check the generated CLI reference is current
         run: make docs-check
+      - name: check the committed OpenAPI document matches what tektite serve emits
+        run: make openapi-check
