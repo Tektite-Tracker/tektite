@@ -132,6 +132,13 @@ func Parse(src []byte) (*Policy, *MalformedError) {
 	return &p, nil
 }
 
+func (g Gate) Action() string {
+	if g.Rule == RuleApproval {
+		return ActionClaim
+	}
+	return ActionDone
+}
+
 func (g Gate) Applies(nf *store.NodeFile) bool {
 	if len(g.Kinds) > 0 && !containsTrimmed(g.Kinds, nf.Node.Kind) {
 		return false

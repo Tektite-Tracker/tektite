@@ -1,0 +1,1 @@
+Scenarios 'Listing nodes', 'Showing a node', 'An unknown or ambiguous reference', 'Context, next and check' and 'Policy' covered by subtests of TestCLI_ServeReads, which compare each endpoint's JSON with the matching CLI --json output. make lint, make test and make build pass. Events and diff endpoints are left to the beyond-the-CLI ticket.

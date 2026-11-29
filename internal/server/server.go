@@ -50,6 +50,7 @@ func New(opts Options) http.Handler {
 	cfg.CreateHooks = nil
 	api := humago.New(mux, cfg)
 	s.register(api)
+	s.registerReads(api)
 	return s.guard(mux)
 }
 
