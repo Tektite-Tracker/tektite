@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -35,6 +36,7 @@ type sandbox struct {
 	dirty       bool
 	commits     func(since string, paths []string) []string
 	commitOf    map[string]string
+	headDirs    sync.Map
 }
 
 func newSandbox(t *testing.T) *sandbox {

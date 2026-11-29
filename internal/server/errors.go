@@ -24,6 +24,10 @@ type apiError struct {
 	Gates   []policy.Result `json:"gates,omitempty"`
 }
 
+func init() {
+	huma.NewError = newError
+}
+
 func (e *apiError) Error() string  { return e.Message }
 func (e *apiError) GetStatus() int { return e.Status }
 

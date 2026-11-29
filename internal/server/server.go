@@ -2,10 +2,13 @@ package server
 
 import (
 	"context"
+	"encoding/json"
+	"net"
 	"net/http"
 	"path/filepath"
 	"strings"
 	"sync"
+	"time"
 
 	"github.com/danielgtaylor/huma/v2"
 	"github.com/danielgtaylor/huma/v2/adapters/humago"
@@ -18,6 +21,7 @@ const (
 	APIVersion = "v1"
 	apiPrefix  = "/api/v1"
 	specPath   = "/openapi.json"
+	headTTL    = time.Second
 )
 
 type Options struct {
@@ -27,16 +31,17 @@ type Options struct {
 	CORSOrigin string
 	Version    string
 	Head       func() string
+	AnyHost    bool
 }
 
 type server struct {
 	opts Options
 	mu   sync.Mutex
+	head headCache
 }
 
 func New(opts Options) http.Handler {
-	s := &server{opts: opts}
-	huma.NewError = newError
+	s := &server{opts: opts, head: headCache{get: opts.Head}}
 	mux := http.NewServeMux()
 	cfg := huma.DefaultConfig("tektite", opts.Version)
 	cfg.OpenAPIPath = "/openapi"
@@ -48,13 +53,22 @@ func New(opts Options) http.Handler {
 	return s.guard(mux)
 }
 
-func (s *server) guard(next http.Handler) http.Handler {
+func (s *server) guard(mux *http.ServeMux) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path != specPath && !strings.HasPrefix(r.URL.Path, apiPrefix+"/") {
-			http.NotFound(w, r)
+		if !s.opts.AnyHost && !loopbackHost(r.Host) {
+			writeError(w, http.StatusForbidden, "forbidden", "requests must use a loopback host name", "address the server as localhost or 127.0.0.1")
 			return
 		}
-		if origin := r.Header.Get("Origin"); origin != "" && origin == s.opts.CORSOrigin {
+		origin := r.Header.Get("Origin")
+		if origin != "" && origin != s.opts.CORSOrigin {
+			writeError(w, http.StatusForbidden, "forbidden", "requests from this origin are not allowed", "start the server with --cors-origin "+origin+" to allow it")
+			return
+		}
+		if r.URL.Path != specPath && !strings.HasPrefix(r.URL.Path, apiPrefix+"/") {
+			writeError(w, http.StatusNotFound, service.KindNotFound.String(), "no such path: "+r.URL.Path, "endpoints live under "+apiPrefix+" and the OpenAPI document is at "+specPath)
+			return
+		}
+		if origin != "" {
 			h := w.Header()
 			h.Add("Vary", "Origin")
 			h.Set("Access-Control-Allow-Origin", origin)
@@ -65,8 +79,50 @@ func (s *server) guard(next http.Handler) http.Handler {
 				return
 			}
 		}
-		next.ServeHTTP(w, r)
+		if _, pattern := mux.Handler(r); pattern == "" {
+			rec := &statusRecorder{header: http.Header{}, code: http.StatusOK}
+			h, _ := mux.Handler(r)
+			h.ServeHTTP(rec, r)
+			if allow := rec.header.Get("Allow"); allow != "" {
+				w.Header().Set("Allow", allow)
+			}
+			kind := service.KindNotFound.String()
+			if rec.code == http.StatusMethodNotAllowed {
+				kind = service.KindUsage.String()
+			}
+			writeError(w, rec.code, kind, strings.ToLower(http.StatusText(rec.code))+": "+r.Method+" "+r.URL.Path, "see "+specPath+" for the endpoints")
+			return
+		}
+		mux.ServeHTTP(w, r)
 	})
+}
+
+type statusRecorder struct {
+	header http.Header
+	code   int
+}
+
+func (r *statusRecorder) Header() http.Header         { return r.header }
+func (r *statusRecorder) Write(p []byte) (int, error) { return len(p), nil }
+func (r *statusRecorder) WriteHeader(code int)        { r.code = code }
+
+func loopbackHost(hostport string) bool {
+	host, _, err := net.SplitHostPort(hostport)
+	if err != nil {
+		host = hostport
+	}
+	host = strings.Trim(host, "[]")
+	if strings.EqualFold(host, "localhost") {
+		return true
+	}
+	ip := net.ParseIP(host)
+	return ip != nil && ip.IsLoopback()
+}
+
+func writeError(w http.ResponseWriter, status int, kind, msg, hint string) {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(status)
+	_ = json.NewEncoder(w).Encode(&apiError{Status: status, Kind: kind, Message: msg, Hint: hint})
 }
 
 func (s *server) write(fn func(*service.Service) (*service.Appended, error)) (*writeOutput, error) {
@@ -77,6 +133,22 @@ func (s *server) write(fn func(*service.Service) (*service.Appended, error)) (*w
 		return nil, toAPIError(err)
 	}
 	return &writeOutput{Body: toWriteBody(res)}, nil
+}
+
+type headCache struct {
+	mu   sync.Mutex
+	at   time.Time
+	head string
+	get  func() string
+}
+
+func (c *headCache) value() string {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.get != nil && time.Since(c.at) > headTTL {
+		c.head, c.at = c.get(), time.Now()
+	}
+	return c.head
 }
 
 type statusBody struct {
@@ -132,7 +204,7 @@ func (s *server) register(api huma.API) {
 		func(context.Context, *struct{}) (*statusOutput, error) {
 			return &statusOutput{Body: statusBody{
 				APIVersion: APIVersion, Version: s.opts.Version, Repository: filepath.Base(s.opts.Service.Repo.Root),
-				Commit: s.opts.Head(), Actor: s.opts.Actor, AllowRun: s.opts.AllowRun,
+				Commit: s.head.value(), Actor: s.opts.Actor, AllowRun: s.opts.AllowRun,
 			}}, nil
 		})
 	huma.Register(api, huma.Operation{OperationID: "add-note", Method: http.MethodPost, Path: apiPrefix + "/nodes/{ref}/notes", Summary: "Add a note to a node"},

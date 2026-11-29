@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
 	"regexp"
 	"strings"
@@ -55,6 +56,10 @@ func (s *sandbox) serve(cwd string, args ...string) liveServer {
 			getenv:  func(k string) string { return s.env[k] },
 			gitUser: func() string { return s.git },
 			gitHead: func() string { return "abc1234" },
+			gitHeadIn: func(dir string) string {
+				s.headDirs.Store(dir, true)
+				return "def5678"
+			},
 		})
 	}()
 	live := liveServer{out: out, err: errw}
@@ -147,6 +152,75 @@ func TestCLI_Serve(t *testing.T) {
 			t.Errorf("actor = %v", got)
 		}
 		live.stop()
+	})
+
+	t.Run("The commit comes from the served repository", func(t *testing.T) {
+		s := newSandbox(t)
+		live := s.serve(s.root, "--addr", "127.0.0.1:0", "--actor", "human:ana")
+		if got := live.status(t)["commit"]; got != "def5678" {
+			t.Errorf("commit = %v", got)
+		}
+		if _, ok := s.headDirs.Load(s.root); !ok {
+			t.Error("git was not asked about the served repository")
+		}
+		live.stop()
+	})
+
+	t.Run("A busy address is a plain error", func(t *testing.T) {
+		s := newSandbox(t)
+		ln, err := net.Listen("tcp", "127.0.0.1:0")
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer func() { _ = ln.Close() }()
+		got := s.tektite("serve", "--addr", ln.Addr().String(), "--actor", "human:ana")
+		if got.code != exitError || !strings.Contains(got.stderr, "listen on") {
+			t.Errorf("busy = %+v", got)
+		}
+		if got := s.tektite("serve", "--addr", "not-an-address", "--actor", "human:ana"); got.code != exitUsage {
+			t.Errorf("bad address = %+v", got)
+		}
+	})
+
+	t.Run("Shutting down finishes the writes in progress", func(t *testing.T) {
+		started, release := make(chan struct{}), make(chan struct{})
+		srv := &http.Server{Handler: http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+			close(started)
+			<-release
+			_, _ = w.Write([]byte("written"))
+		})}
+		ln, err := net.Listen("tcp", "127.0.0.1:0")
+		if err != nil {
+			t.Fatal(err)
+		}
+		ctx, cancel := context.WithCancel(context.Background())
+		stopped := make(chan error, 1)
+		go func() { stopped <- serveUntilDone(ctx, srv, ln) }()
+		body := make(chan string, 1)
+		go func() {
+			res, err := http.Get("http://" + ln.Addr().String())
+			if err != nil {
+				body <- err.Error()
+				return
+			}
+			defer func() { _ = res.Body.Close() }()
+			data, _ := io.ReadAll(res.Body)
+			body <- string(data)
+		}()
+		<-started
+		cancel()
+		select {
+		case err := <-stopped:
+			t.Fatalf("stopped before the write finished: %v", err)
+		case <-time.After(100 * time.Millisecond):
+		}
+		close(release)
+		if got := <-body; got != "written" {
+			t.Errorf("response = %q", got)
+		}
+		if err := <-stopped; err != nil {
+			t.Errorf("shutdown = %v", err)
+		}
 	})
 
 	t.Run("Shutting down", func(t *testing.T) {

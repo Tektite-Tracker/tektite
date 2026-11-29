@@ -30,7 +30,7 @@ type fixture struct {
 	ts   *httptest.Server
 }
 
-func newFixture(t *testing.T, actor, cors string) *fixture {
+func newFixture(t *testing.T, actor, cors string, tweak ...func(*server.Options)) *fixture {
 	t.Helper()
 	root := t.TempDir()
 	nodes := filepath.Join(root, ".tektite", "nodes")
@@ -50,7 +50,11 @@ func newFixture(t *testing.T, actor, cors string) *fixture {
 		t.Fatal(err)
 	}
 	svc := &service.Service{Repo: repo, Now: time.Now, Rand: rand.Reader, Getenv: func(string) string { return "" }}
-	h := server.New(server.Options{Service: svc, Actor: actor, CORSOrigin: cors, Version: "1.2.3", Head: func() string { return "abc1234" }})
+	opts := server.Options{Service: svc, Actor: actor, CORSOrigin: cors, Version: "1.2.3", Head: func() string { return "abc1234" }}
+	for _, fn := range tweak {
+		fn(&opts)
+	}
+	h := server.New(opts)
 	ts := httptest.NewServer(h)
 	t.Cleanup(ts.Close)
 	return &fixture{t: t, root: root, ts: ts}
@@ -66,6 +70,10 @@ func (f *fixture) do(method, path, body string, headers map[string]string) (*htt
 		req.Header.Set("Content-Type", "application/json")
 	}
 	for k, v := range headers {
+		if k == "Host" {
+			req.Host = v
+			continue
+		}
 		req.Header.Set(k, v)
 	}
 	res, err := http.DefaultClient.Do(req)
@@ -119,6 +127,59 @@ func TestServer(t *testing.T) {
 		res, _ = f.do(http.MethodOptions, "/api/v1/nodes/x/notes", "", map[string]string{"Origin": "http://localhost:5173", "Access-Control-Request-Method": "POST"})
 		if res.StatusCode != http.StatusNoContent || res.Header.Get("Access-Control-Allow-Methods") == "" {
 			t.Errorf("preflight = %d %v", res.StatusCode, res.Header)
+		}
+	})
+
+	t.Run("A request for another host is refused", func(t *testing.T) {
+		f := newFixture(t, "human:ana", "")
+		res, data := f.do(http.MethodPost, "/api/v1/nodes/ticket-a-3f1/notes", `{"text":"x"}`, map[string]string{"Host": "evil.example"})
+		var doc map[string]any
+		_ = json.Unmarshal(data, &doc)
+		if res.StatusCode != http.StatusForbidden || doc["kind"] != "forbidden" {
+			t.Errorf("foreign host = %d %s", res.StatusCode, data)
+		}
+		if evs := f.events("ticket-a-3f1"); len(evs) != 0 {
+			t.Errorf("events = %v", evs)
+		}
+		for _, host := range []string{"localhost:7878", "127.0.0.1:1", "[::1]:1"} {
+			if res, _ := f.do(http.MethodGet, "/api/v1/status", "", map[string]string{"Host": host}); res.StatusCode != http.StatusOK {
+				t.Errorf("host %s = %d", host, res.StatusCode)
+			}
+		}
+		open := newFixture(t, "human:ana", "", func(o *server.Options) { o.AnyHost = true })
+		if res, _ := open.do(http.MethodGet, "/api/v1/status", "", map[string]string{"Host": "tektite.lan:7878"}); res.StatusCode != http.StatusOK {
+			t.Errorf("any host = %d", res.StatusCode)
+		}
+	})
+
+	t.Run("A request from another origin is refused", func(t *testing.T) {
+		f := newFixture(t, "human:ana", "http://localhost:5173")
+		res, data := f.do(http.MethodPost, "/api/v1/nodes/ticket-a-3f1/notes", `{"text":"x"}`, map[string]string{"Origin": "http://evil.example"})
+		var doc map[string]any
+		_ = json.Unmarshal(data, &doc)
+		if res.StatusCode != http.StatusForbidden || doc["kind"] != "forbidden" || res.Header.Get("Access-Control-Allow-Origin") != "" {
+			t.Errorf("foreign origin = %d %s", res.StatusCode, data)
+		}
+		if evs := f.events("ticket-a-3f1"); len(evs) != 0 {
+			t.Errorf("events = %v", evs)
+		}
+	})
+
+	t.Run("Unknown paths and wrong methods use the error body", func(t *testing.T) {
+		f := newFixture(t, "human:ana", "")
+		for _, c := range []struct {
+			method, path string
+			status       int
+		}{
+			{http.MethodGet, "/api/v1/nope", http.StatusNotFound},
+			{http.MethodGet, "/elsewhere", http.StatusNotFound},
+			{http.MethodDelete, "/api/v1/status", http.StatusMethodNotAllowed},
+		} {
+			res, data := f.do(c.method, c.path, "", nil)
+			var doc map[string]any
+			if err := json.Unmarshal(data, &doc); err != nil || res.StatusCode != c.status || doc["kind"] == nil || doc["message"] == "" || doc["hint"] == nil {
+				t.Errorf("%s %s = %d %s", c.method, c.path, res.StatusCode, data)
+			}
 		}
 	})
 

@@ -34,12 +34,13 @@ func (a *app) serveCmd() *cobra.Command {
 			a.warn(warningTexts(warnings))
 			ln, err := net.Listen("tcp", addr)
 			if err != nil {
-				return usage("listen on %s: %v", addr, err)
+				return listenError(addr, err)
 			}
-			if !isLoopback(ln.Addr()) {
+			loopback := isLoopback(ln.Addr())
+			if !loopback {
 				a.printf(a.err, "warning: listening on %s, and tektite does not authenticate requests\n", ln.Addr())
 			}
-			handler := server.New(server.Options{Service: svc, Actor: actor, AllowRun: allowRun, CORSOrigin: corsOrigin, Version: version, Head: a.gitHead})
+			handler := server.New(server.Options{Service: svc, Actor: actor, AllowRun: allowRun, CORSOrigin: corsOrigin, Version: version, Head: a.headOf(svc.Repo.Root), AnyHost: !loopback})
 			srv := &http.Server{Handler: handler, ReadHeaderTimeout: 10 * time.Second}
 			a.printf(a.out, "listening on http://%s as %s\n", ln.Addr(), actor)
 			return serveUntilDone(a.ctx, srv, ln)
@@ -50,6 +51,22 @@ func (a *app) serveCmd() *cobra.Command {
 	cmd.Flags().BoolVar(&allowRun, "allow-run", false, "let clients run shell commands to record evidence")
 	cmd.Flags().StringVar(&corsOrigin, "cors-origin", "", "allow cross-origin calls from this origin, none by default")
 	return cmd
+}
+
+func (a *app) headOf(dir string) func() string {
+	if a.gitHeadIn == nil {
+		return a.gitHead
+	}
+	return func() string { return a.gitHeadIn(dir) }
+}
+
+func listenError(addr string, err error) error {
+	var addrErr *net.AddrError
+	var dnsErr *net.DNSError
+	if errors.As(err, &addrErr) || errors.As(err, &dnsErr) {
+		return usage("listen on %s: %v", addr, err)
+	}
+	return fmt.Errorf("listen on %s: %w", addr, err)
 }
 
 func isLoopback(addr net.Addr) bool {

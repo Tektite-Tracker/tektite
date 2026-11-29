@@ -41,6 +41,7 @@ type env struct {
 	interactive  bool
 	gitUser      func() string
 	gitHead      func() string
+	gitHeadIn    func(dir string) string
 	gitDirty     func() bool
 	gitLog       func(since string, paths []string) ([]string, error)
 	gitCommitsOf func(root string, paths []string) map[string]string

@@ -19,6 +19,10 @@ func main() {
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
+	go func() {
+		<-ctx.Done()
+		stop()
+	}()
 	git := gitcli.Git{Dir: cwd}
 	code := run(os.Args[1:], env{
 		ctx:          ctx,
