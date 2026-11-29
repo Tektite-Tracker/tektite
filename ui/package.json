@@ -4,13 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "dev": "pnpm codegen && vite",
+    "build": "pnpm codegen && tsc --noEmit && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit",
+    "codegen": "openapi-ts",
+    "typecheck": "pnpm codegen && tsc --noEmit",
     "test": "vitest run",
-    "lint": "eslint",
-    "lint:fix": "eslint --fix",
+    "lint": "pnpm codegen && eslint",
+    "lint:fix": "pnpm codegen && eslint --fix",
     "i18n:extract": "lingui extract --clean",
     "i18n:check": "lingui extract --clean && (git status --porcelain -- src/shared/i18n/locales | grep -q . && echo 'Catalogs are out of date: run pnpm i18n:extract and commit' && exit 1 || exit 0)",
     "test:lint-rules": "node scripts/check-lint-rules.mjs"
@@ -18,12 +19,14 @@
   "dependencies": {
     "@lingui/core": "^6.12.0",
     "@lingui/react": "^6.12.0",
+    "@tanstack/react-query": "^5.108.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@babel/core": "^8.1.4",
     "@eslint/js": "^9.39.5",
+    "@hey-api/openapi-ts": "^0.99.0",
     "@lingui/babel-plugin-lingui-macro": "^6.12.0",
     "@lingui/cli": "^6.12.0",
     "@lingui/conf": "^6.12.0",
