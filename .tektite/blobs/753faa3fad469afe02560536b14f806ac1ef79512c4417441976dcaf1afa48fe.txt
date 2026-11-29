@@ -1,0 +1,1 @@
+Scenario 'Gate results for a node' covered by the subtest of the same name in cmd_policy_test.go; make lint, make test and make build pass.
