@@ -1,15 +1,16 @@
 @mixin light-colors {
   color-scheme: light;
-  --color-bg: #ffffff;
+
+  --color-bg: #fff;
   --color-surface: #f7f7f8;
-  --color-surface-raised: #ffffff;
+  --color-surface-raised: #fff;
   --color-surface-hover: #eeeef0;
   --color-surface-selected: #e4e8fb;
   --color-border: #dcdce0;
   --color-border-strong: #b9b9c1;
   --color-text: #1c1c21;
   --color-text-muted: #5e5e69;
-  --color-text-on-accent: #ffffff;
+  --color-text-on-accent: #fff;
   --color-accent: #3b4fd8;
   --color-accent-hover: #2f40b3;
   --color-focus: #3b4fd8;
@@ -24,6 +25,7 @@
 
 @mixin dark-colors {
   color-scheme: dark;
+
   --color-bg: #111114;
   --color-surface: #18181c;
   --color-surface-raised: #1f1f24;
@@ -33,7 +35,7 @@
   --color-border-strong: #4a4a55;
   --color-text: #ececf0;
   --color-text-muted: #a0a0ad;
-  --color-text-on-accent: #ffffff;
+  --color-text-on-accent: #fff;
   --color-accent: #7b8cff;
   --color-accent-hover: #95a2ff;
   --color-focus: #95a2ff;

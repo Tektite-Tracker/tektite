@@ -23,6 +23,7 @@
 
   &[data-focus-visible] {
     @include mixins.focus-ring;
+
     outline-offset: -2px;
   }
 

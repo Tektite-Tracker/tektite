@@ -43,6 +43,7 @@ jobs:
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
+      - run: pnpm lint:styles
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm i18n:check

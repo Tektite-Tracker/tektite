@@ -20,7 +20,7 @@ Every `utils/` folder (shared or in a domain) is flat and holds only these files
 
 ## Checks
 
-`pnpm lint` enforces all of the above (`no-restricted-imports` plus the local `tektite/layout` rule in `eslint-rules/layout.js`). `pnpm test` runs Vitest over `src/**/utils/*.test.ts` only, in plain node with no DOM; there are no component tests and no coverage script, and it passes when there are no tests yet. Run `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build` before pushing.
+`pnpm lint` enforces all of the above (`no-restricted-imports` plus the local `tektite/layout` rule in `eslint-rules/layout.js`). `pnpm test` runs Vitest over `src/**/utils/*.test.ts` only, in plain node with no DOM; there are no component tests and no coverage script, and it passes when there are no tests yet. Run `pnpm lint`, `pnpm lint:styles`, `pnpm typecheck`, `pnpm test` and `pnpm build` before pushing.
 
 ## i18n
 
@@ -37,6 +37,10 @@ Lingui with source locale `en` and locales `en` and `es`. `src/shared/i18n/` own
 ## Design tokens
 
 `src/shared/styles/tokens.scss` defines colors, spacing, type scale, radii, shadows and z-index as CSS custom properties on `:root`. Light is the default, dark follows `prefers-color-scheme`, and `data-theme="light"` or `data-theme="dark"` on `<html>` overrides it. Component styles use `var(--...)` only, never raw colors or sizes. `_mixins.scss` has `focus-ring`, `visually-hidden` and the mobile-first breakpoints `from-tablet` and `from-desktop`; import it with `@use '@/shared/styles/mixins'`.
+
+## Styles lint
+
+`pnpm lint:styles` runs Stylelint (`stylelint.config.js`, `stylelint-config-standard-scss`) over `src/**/*.scss`, and `pnpm lint:styles:fix` applies its fixes. It rejects literal colors, spacing, radii, shadows and z-index values (use the `var(--...)` tokens; `tokens.scss`, `_themes.scss` and `_mixins.scss` are exempt), `!important`, ID selectors, nesting deeper than three levels and class names that are not camelCase. `:global`, `:local` and `composes` are accepted. CI runs it in the ui job.
 
 ## Primitives
 
