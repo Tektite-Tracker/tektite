@@ -1,0 +1,15 @@
+.notice {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 32rem;
+  padding: 1rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.retry {
+  justify-self: start;
+}
