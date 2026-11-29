@@ -1,0 +1,1 @@
+Convention: feat(ui)/fix(ui)/chore(ui) are ignored by scripts/next-version.sh (even with !) and excluded from release notes; scripts/next-version_test.sh passes via make release-check (also run in the check job). ci.yml has a changes job gating check, ui and e2e, and setup-node caches pnpm. Documented in AGENTS.md and ui/AGENTS.md.

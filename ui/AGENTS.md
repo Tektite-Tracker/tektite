@@ -38,6 +38,10 @@ Lingui with source locale `en` and locales `en` and `es`. `src/shared/i18n/` own
 
 `src/shared/styles/tokens.scss` defines colors, spacing, type scale, radii, shadows and z-index as CSS custom properties on `:root`. Light is the default, dark follows `prefers-color-scheme`, and `data-theme="light"` or `data-theme="dark"` on `<html>` overrides it. Component styles use `var(--...)` only, never raw colors or sizes. `_mixins.scss` has `focus-ring`, `visually-hidden` and the mobile-first breakpoints `from-tablet` and `from-desktop`; import it with `@use '@/shared/styles/mixins'`.
 
+## Releases and CI
+
+UI commits and PR titles carry the `ui` scope (`feat(ui):`, `chore(ui):`), which the release script ignores, so the UI never releases the Go binary; see the root `AGENTS.md`. In `.github/workflows/ci.yml` a `changes` job compares the PR against its base: `check` (Go) is skipped when only `ui/` and `.tektite/` changed, and `ui` and `e2e` are skipped unless `ui/`, `openapi.json`, the Go code or the workflow changed. Skipped jobs count as passing for required checks. The ui and e2e jobs cache pnpm's store through `setup-node` and e2e caches the Playwright browsers.
+
 ## Settings
 
 `shared/settings` holds the per-device settings (theme system, light or dark; density comfortable or compact; language en or es) in `localStorage` under `tektite.settings`, validated by `parseSettings`. `loadSettings` runs before the first render in `main.tsx`; `updateSettings` persists, sets `data-theme`, `data-density` and `lang` on `<html>` and switches the Lingui locale, which falls back to the English source text for any message without a translation. `useSettings` reads them, `SettingsDialog` edits them (opened from the sidebar button or the palette) and `useSettingsCommands` adds the theme, language and open-settings palette commands. Node content is never translated. Keep `es.po` filled in when adding messages.
