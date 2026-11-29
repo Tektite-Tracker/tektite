@@ -26,6 +26,7 @@ tektite [flags]
 * [tektite context](tektite_context.md)	 - Build a prompt-ready context bundle for a node
 * [tektite diff](tektite_diff.md)	 - Show a unified diff between two revisions of a plan
 * [tektite docs](tektite_docs.md)	 - List documentation topics or print one
+* [tektite events](tektite_events.md)	 - List events across nodes, newest first
 * [tektite fmt](tektite_fmt.md)	 - Assign missing ids and normalise frontmatter
 * [tektite gc](tektite_gc.md)	 - Remove data nothing refers to anymore
 * [tektite heartbeat](tektite_heartbeat.md)	 - Extend your lease on a node

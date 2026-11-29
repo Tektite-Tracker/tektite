@@ -1,0 +1,1 @@
+Scenarios 'Listing events', 'The commit of an event', 'Filtering events', 'Paging events' and 'Archived nodes are included on request' covered by TestCLI_Events subtests; also checked against real git (committed events show their hash, a new one shows none). make lint, make test and make build pass.

@@ -48,6 +48,7 @@ type Git interface {
 	Head() string
 	Dirty() bool
 	CommitsSince(since string, paths []string) ([]string, error)
+	CommitsOf(root string, paths []string) map[string]string
 }
 
 type NoGit struct{}
@@ -58,6 +59,7 @@ func (NoGit) Dirty() bool  { return false }
 func (NoGit) CommitsSince(string, []string) ([]string, error) {
 	return nil, nil
 }
+func (NoGit) CommitsOf(string, []string) map[string]string { return map[string]string{} }
 
 type Service struct {
 	Repo   *store.Repo

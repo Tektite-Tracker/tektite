@@ -16,18 +16,19 @@ func main() {
 	}
 	git := gitcli.Git{Dir: cwd}
 	os.Exit(run(os.Args[1:], env{
-		in:          os.Stdin,
-		out:         os.Stdout,
-		err:         os.Stderr,
-		cwd:         cwd,
-		now:         time.Now,
-		rand:        rand.Reader,
-		getenv:      os.Getenv,
-		interactive: interactive(os.Stdin, os.Stdout),
-		gitUser:     git.User,
-		gitHead:     git.Head,
-		gitDirty:    git.Dirty,
-		gitLog:      git.CommitsSince,
+		in:           os.Stdin,
+		out:          os.Stdout,
+		err:          os.Stderr,
+		cwd:          cwd,
+		now:          time.Now,
+		rand:         rand.Reader,
+		getenv:       os.Getenv,
+		interactive:  interactive(os.Stdin, os.Stdout),
+		gitUser:      git.User,
+		gitHead:      git.Head,
+		gitDirty:     git.Dirty,
+		gitLog:       git.CommitsSince,
+		gitCommitsOf: git.CommitsOf,
 	}))
 }
 
