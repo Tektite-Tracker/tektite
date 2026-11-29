@@ -38,6 +38,10 @@ msgstr ""
 msgid "Connecting to the server"
 msgstr ""
 
+#: src/shared/components/DiffView/DiffView.tsx
+msgid "Differences"
+msgstr ""
+
 #: src/routes/evidence.tsx
 #: src/shared/navigation/screens.ts
 msgid "Evidence"
@@ -89,6 +93,10 @@ msgstr ""
 #: src/routes/my-work.tsx
 #: src/shared/navigation/screens.ts
 msgid "My work"
+msgstr ""
+
+#: src/shared/components/DiffView/DiffView.tsx
+msgid "No differences"
 msgstr ""
 
 #: src/shared/commands/CommandPalette.tsx

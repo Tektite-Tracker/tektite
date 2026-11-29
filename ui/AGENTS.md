@@ -38,6 +38,10 @@ Lingui with source locale `en` and locales `en` and `es`. `src/shared/i18n/` own
 
 `src/shared/styles/tokens.scss` defines colors, spacing, type scale, radii, shadows and z-index as CSS custom properties on `:root`. Light is the default, dark follows `prefers-color-scheme`, and `data-theme="light"` or `data-theme="dark"` on `<html>` overrides it. Component styles use `var(--...)` only, never raw colors or sizes. `_mixins.scss` has `focus-ring`, `visually-hidden` and the mobile-first breakpoints `from-tablet` and `from-desktop`; import it with `@use '@/shared/styles/mixins'`.
 
+## Markdown and diffs
+
+`shared/components/Markdown` renders a node body with react-markdown and GFM. Raw HTML is shown as text, never run, and unsafe URLs are dropped. `[[target]]`, `[[target|label]]` and `[[target#anchor]]` in prose (not in code) become wikilinks that the caller renders through `renderWikilink`, so shared stays free of node routing. `shared/components/DiffView` shows the unified diff string the API returns line by line (added, removed, context, hunk), parsed by `parseUnifiedDiff` in `shared/utils/parsers.ts`.
+
 ## Styles lint
 
 `pnpm lint:styles` runs Stylelint (`stylelint.config.js`, `stylelint-config-standard-scss`) over `src/**/*.scss`, and `pnpm lint:styles:fix` applies its fixes. It rejects literal colors, spacing, radii, shadows and z-index values (use the `var(--...)` tokens; `tokens.scss`, `_themes.scss` and `_mixins.scss` are exempt), `!important`, ID selectors, nesting deeper than three levels and class names that are not camelCase. `:global`, `:local` and `composes` are accepted. CI runs it in the ui job.
