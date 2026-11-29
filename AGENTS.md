@@ -13,6 +13,7 @@ Guide for anyone, human or agent, changing this repo. See README.md for what tek
 - `cmd/tektite`: the CLI entry point.
 - `spec/`: Gherkin feature files, the source of truth for behaviour.
 - `testdata/`: golden fixtures.
+- `ui/`: the web UI, a self-contained pnpm package (Vite, React 19, TypeScript, SCSS modules). It depends only on the committed `openapi.json`, is never embedded in the Go binary and nothing in Go imports it.
 - `tools/commentlint`: the golangci-lint plugin that enforces the comment policy.
 
 ## Commands
@@ -21,6 +22,7 @@ Guide for anyone, human or agent, changing this repo. See README.md for what tek
 - `make test`: `go test ./...`.
 - `make build`: builds `bin/tektite`.
 - `scripts/spec-coverage.sh`: lists spec scenarios that no test names.
+- In `ui/`: `pnpm install`, `pnpm dev`, `pnpm lint`, `pnpm typecheck` and `pnpm build`. Run lint, typecheck and build before pushing UI changes.
 
 Run lint, test and build before pushing.
 
