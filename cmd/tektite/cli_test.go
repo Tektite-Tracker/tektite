@@ -34,6 +34,7 @@ type sandbox struct {
 	head        string
 	dirty       bool
 	commits     func(since string, paths []string) []string
+	commitOf    map[string]string
 }
 
 func newSandbox(t *testing.T) *sandbox {
@@ -81,9 +82,10 @@ func (s *sandbox) tektiteIn(cwd, stdin string, args ...string) result {
 			}
 			return s.env[k]
 		},
-		gitUser:  func() string { return s.git },
-		gitHead:  func() string { return s.head },
-		gitDirty: func() bool { return s.dirty },
+		gitUser:     func() string { return s.git },
+		gitHead:     func() string { return s.head },
+		gitDirty:    func() bool { return s.dirty },
+		gitCommitOf: func(path string) string { return s.commitOf[filepath.ToSlash(path)] },
 		gitLog: func(since string, paths []string) ([]string, error) {
 			if s.commits == nil {
 				return nil, nil

@@ -28,6 +28,7 @@ func main() {
 		gitHead:     git.Head,
 		gitDirty:    git.Dirty,
 		gitLog:      git.CommitsSince,
+		gitCommitOf: git.CommitOf,
 	}))
 }
 

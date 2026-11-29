@@ -41,6 +41,7 @@ type env struct {
 	gitHead     func() string
 	gitDirty    func() bool
 	gitLog      func(since string, paths []string) ([]string, error)
+	gitCommitOf func(path string) string
 }
 
 type app struct {
@@ -193,11 +194,19 @@ type gitFuncs struct {
 	head  func() string
 	dirty func() bool
 	log   func(since string, paths []string) ([]string, error)
+	of    func(path string) string
 }
 
 func (g gitFuncs) User() string { return g.user() }
 func (g gitFuncs) Head() string { return g.head() }
 func (g gitFuncs) Dirty() bool  { return g.dirty() }
+
+func (g gitFuncs) CommitOf(path string) string {
+	if g.of == nil {
+		return ""
+	}
+	return g.of(path)
+}
 
 func (g gitFuncs) CommitsSince(since string, paths []string) ([]string, error) {
 	if g.log == nil {
@@ -216,7 +225,7 @@ func (a *app) svc() (*service.Service, error) {
 		Now:    a.now,
 		Rand:   a.rand,
 		Getenv: a.getenv,
-		Git:    gitFuncs{user: a.gitUser, head: a.gitHead, dirty: a.gitDirty, log: a.gitLog},
+		Git:    gitFuncs{user: a.gitUser, head: a.gitHead, dirty: a.gitDirty, log: a.gitLog, of: a.gitCommitOf},
 	}, nil
 }
 
@@ -294,6 +303,7 @@ func (a *app) newRoot() *cobra.Command {
 		a.newCmd(),
 		a.showCmd(),
 		a.lsCmd(),
+		a.eventsCmd(),
 		a.checkCmd(),
 		a.fmtCmd(),
 		a.gcCmd(),

@@ -52,3 +52,11 @@ func (g Git) User() string {
 	}
 	return string(out)
 }
+
+func (g Git) CommitOf(path string) string {
+	out, err := g.run("log", "-1", "--format=%h", "--", path)
+	if err != nil {
+		return ""
+	}
+	return strings.TrimSpace(string(out))
+}

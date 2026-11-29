@@ -3,6 +3,7 @@ package service
 import (
 	"fmt"
 	"os"
+	"path/filepath"
 	"strings"
 
 	"github.com/tektite-tracker/tektite/internal/bundle"
@@ -99,6 +100,50 @@ func (s *Service) List(in ListInput) ([]view.ListItem, error) {
 		filter.UnderRef = root.Ref
 	}
 	return view.List(snap, filter, s.Now()), nil
+}
+
+const defaultEventLimit = 50
+
+type EventsInput struct {
+	Actor  string
+	Kind   string
+	Type   string
+	Under  string
+	Before string
+	Limit  int
+	All    bool
+}
+
+func (s *Service) Events(in EventsInput) ([]view.EventItem, error) {
+	snap, err := s.load()
+	if err != nil {
+		return nil, err
+	}
+	if in.All {
+		snap = snap.IncludeArchived()
+	}
+	if in.Limit < 0 {
+		return nil, usageError("--limit must not be negative")
+	}
+	filter := view.EventFilter{Actor: in.Actor, Kind: in.Kind, Type: in.Type, Before: in.Before, Limit: in.Limit}
+	if filter.Limit == 0 {
+		filter.Limit = defaultEventLimit
+	}
+	if in.Under != "" {
+		root, err := snap.Resolve(in.Under)
+		if err != nil {
+			return nil, fmt.Errorf("--under: %w", err)
+		}
+		filter.UnderRef = root.Ref
+	}
+	items, found := view.Events(snap, filter)
+	if !found {
+		return nil, newError(KindNotFound, "pass the id of an event from a previous page", "--before: no event %q", in.Before)
+	}
+	for i := range items {
+		items[i].Commit = s.git().CommitOf(filepath.Join(s.Repo.Root, filepath.FromSlash(items[i].Path)))
+	}
+	return items, nil
 }
 
 func (s *Service) Context(ref string, budget int, archived bool) (*bundle.Bundle, error) {
