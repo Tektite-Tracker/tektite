@@ -1,0 +1,39 @@
+@use '@/shared/styles/mixins';
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  display: grid;
+  place-items: end center;
+  background: var(--color-overlay);
+
+  @include mixins.from-tablet {
+    place-items: center;
+  }
+}
+
+.modal {
+  width: 100%;
+  max-width: 32rem;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-lg);
+
+  @include mixins.from-tablet {
+    border-radius: var(--radius-lg);
+  }
+}
+
+.dialog {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  outline: none;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-lg);
+  line-height: var(--leading-tight);
+}

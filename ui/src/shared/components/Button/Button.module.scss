@@ -1,0 +1,38 @@
+@use '@/shared/styles/mixins';
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.5rem;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+
+  &[data-hovered] {
+    background: var(--color-surface-hover);
+  }
+
+  &[data-pressed] {
+    background: var(--color-surface-selected);
+  }
+
+  &[data-focus-visible] {
+    @include mixins.focus-ring;
+  }
+
+  &[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  @include mixins.from-desktop {
+    min-height: 2rem;
+  }
+}
