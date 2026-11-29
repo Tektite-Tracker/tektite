@@ -35,6 +35,9 @@ type Entry struct {
 	Actor    string       `json:"actor"`
 	Applied  bool         `json:"applied"`
 	Override string       `json:"override,omitempty"`
+	Forced   bool         `json:"forced,omitempty"`
+	Reason   string       `json:"reason,omitempty"`
+	Released string       `json:"released,omitempty"`
 }
 
 type State struct {

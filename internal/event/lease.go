@@ -75,12 +75,28 @@ func applyHeartbeat(st *State, e *parse.Event, entry *Entry) {
 }
 
 func applyRelease(st *State, e *parse.Event, entry *Entry) {
+	if forced, _ := e.Fields["force"].(bool); forced {
+		applyForcedRelease(st, e, entry)
+		return
+	}
 	if st.Lease == nil || st.Lease.Holder != entry.Actor {
 		entry.Applied = false
 		st.Diagnostics = append(st.Diagnostics, note(parse.CodeIgnoredLeaseEvent,
 			fmt.Sprintf("release %q by %s is ignored because they hold no lease", e.ID, entry.Actor)))
 		return
 	}
+	st.Lease = nil
+}
+
+func applyForcedRelease(st *State, e *parse.Event, entry *Entry) {
+	reason := strings.TrimSpace(e.String("reason"))
+	if !IsHuman(entry.Actor) || reason == "" || st.Lease == nil {
+		entry.Applied = false
+		st.Diagnostics = append(st.Diagnostics, note(parse.CodeIgnoredLeaseEvent,
+			fmt.Sprintf("forced release %q by %s is ignored because it needs a human, a reason and a lease to release", e.ID, entry.Actor)))
+		return
+	}
+	entry.Forced, entry.Reason, entry.Released = true, reason, st.Lease.Holder
 	st.Lease = nil
 }
 

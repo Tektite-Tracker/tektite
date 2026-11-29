@@ -7,6 +7,7 @@ import (
 
 	"github.com/tektite-tracker/tektite/internal/event"
 	"github.com/tektite-tracker/tektite/internal/service"
+	"github.com/tektite-tracker/tektite/parse"
 )
 
 func parseTTLFlag(v string) (time.Duration, error) {
@@ -46,7 +47,8 @@ func (a *app) claimCmd() *cobra.Command {
 }
 
 func (a *app) leaseCmd(typ, short string) *cobra.Command {
-	var actor string
+	var actor, reason string
+	var force bool
 	cmd := &cobra.Command{
 		Use:   typ + " <ref>",
 		Short: short,
@@ -56,9 +58,13 @@ func (a *app) leaseCmd(typ, short string) *cobra.Command {
 			if err != nil {
 				return err
 			}
-			return a.reportEvent(svc.Lease(service.LeaseInput{Verb: typ, Ref: args[0], Actor: actor}))
+			return a.reportEvent(svc.Lease(service.LeaseInput{Verb: typ, Ref: args[0], Actor: actor, Force: force, Reason: reason}))
 		},
 	}
 	addActorFlag(cmd, &actor)
+	if typ == parse.EventRelease {
+		cmd.Flags().BoolVar(&force, "force", false, "release a lease held by someone else, humans only")
+		cmd.Flags().StringVar(&reason, "reason", "", "why the lease is forced, required with --force")
+	}
 	return cmd
 }
