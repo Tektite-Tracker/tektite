@@ -39,6 +39,8 @@ Or download a binary for Linux, macOS or Windows from the [releases page](https:
 
 ## Quickstart
 
+Your agent runs these for you. Try them by hand once to see what it will do.
+
 ```sh
 tektite init
 spec=$(tektite new spec "Retry failed uploads")
@@ -54,13 +56,13 @@ tektite check
 
 ## A typical day
 
-You write what you want, an agent does it, and you check the proof.
+You talk to your coding agent. It runs tektite for you, through the MCP server or the CLI, once `tektite init` has added the snippet to your AGENTS.md or CLAUDE.md.
 
-1. Write the spec: `tektite new spec "Retry failed uploads"`, then edit the file it prints under `.tektite/nodes/`. A spec is just markdown, so describe the goal and what done looks like in your own words.
-2. Have the agent draft a plan and tickets with `tektite new`. Review the plan in a pull request, or compare revisions with `tektite revisions` and `tektite diff`, then approve it: `tektite approve <plan> --actor human:you`. With the plan gate on, agents cannot claim tickets until you do. Changing the plan voids the approval.
-3. Start your agent. It runs `tektite next --claim`, works, and attaches evidence as it goes.
-4. See what happened: `tektite ls --status open`, `tektite show <ref>` for notes and evidence, `tektite ls --needs review` for work waiting on you, and `git log -p .tektite` for the full history.
-5. Run `tektite check` before merging. It reports policy violations and malformed files in the existing data, and `--stale` flags evidence that later commits may have outdated.
+1. Say what you want: "Write a spec for retrying failed uploads and break it into tickets." The agent creates the nodes. Read and edit the spec in your editor, since it is plain markdown.
+2. Review the plan like code, in a pull request or by asking "what changed in the plan since I last looked?". Then approve it yourself in a terminal: `tektite approve <plan> --actor human:you`. This is the one step an agent cannot do for you, and it is what lets work start. Changing the plan voids the approval.
+3. Say "pick up the next ticket". The agent claims it, works, and attaches evidence such as a test run.
+4. Ask "what is done, what is blocked, and what needs me?". Or look yourself with `tektite ls --needs review`, `tektite show <ref>`, and `git log -p .tektite`.
+5. Run `tektite check` in CI or before merging. It reports policy violations and malformed files in the existing data, and `--stale` flags evidence that later commits may have outdated.
 
 ## What the files look like
 
