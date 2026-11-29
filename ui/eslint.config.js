@@ -1,5 +1,6 @@
 import js from '@eslint/js';
 import importPlugin from 'eslint-plugin-import';
+import lingui from 'eslint-plugin-lingui';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 import globals from 'globals';
@@ -13,6 +14,7 @@ export default tseslint.config(
   { ignores: ['dist/**', 'node_modules/**', 'src/shared/api/generated/**'] },
   js.configs.recommended,
   tseslint.configs.recommended,
+  lingui.configs['flat/recommended'],
   {
     files: ['**/*.{ts,tsx}'],
     languageOptions: { globals: globals.browser },

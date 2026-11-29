@@ -17,3 +17,7 @@ Every `utils/` folder (shared or in a domain) is flat and holds only these files
 ## Checks
 
 `pnpm lint` enforces all of the above (`no-restricted-imports` plus the local `tektite/layout` rule in `eslint-rules/layout.js`). `pnpm test` runs Vitest over `src/**/utils/*.test.ts` only, in plain node with no DOM; there are no component tests and no coverage script, and it passes when there are no tests yet. `pnpm test:lint-rules` lints sample files to prove each rule fails and passes, so a change to the ESLint config cannot silently weaken them. Run `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:lint-rules` and `pnpm build` before pushing.
+
+## i18n
+
+Lingui with source locale `en` and locales `en` and `es`. `src/shared/i18n/` owns the setup (`i18n.ts`, `I18nProvider`) and the committed `.po` catalogs in `src/shared/i18n/locales/`; the app root activates `en` before rendering. Write user-facing strings with the Lingui macros (`Trans`, `useLingui`) and run `pnpm i18n:extract` to update the catalogs. There is no compile step: the Vite plugin loads the `.po` files directly and splits one chunk per locale. `pnpm i18n:check` extracts and fails if the catalogs changed, so commit the catalogs with the code that changed them; CI runs it.
