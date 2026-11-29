@@ -38,6 +38,10 @@ Lingui with source locale `en` and locales `en` and `es`. `src/shared/i18n/` own
 
 `src/shared/styles/tokens.scss` defines colors, spacing, type scale, radii, shadows and z-index as CSS custom properties on `:root`. Light is the default, dark follows `prefers-color-scheme`, and `data-theme="light"` or `data-theme="dark"` on `<html>` overrides it. Component styles use `var(--...)` only, never raw colors or sizes. `_mixins.scss` has `focus-ring`, `visually-hidden` and the mobile-first breakpoints `from-tablet` and `from-desktop`; import it with `@use '@/shared/styles/mixins'`.
 
+## Settings
+
+`shared/settings` holds the per-device settings (theme system, light or dark; density comfortable or compact; language en or es) in `localStorage` under `tektite.settings`, validated by `parseSettings`. `loadSettings` runs before the first render in `main.tsx`; `updateSettings` persists, sets `data-theme`, `data-density` and `lang` on `<html>` and switches the Lingui locale, which falls back to the English source text for any message without a translation. `useSettings` reads them, `SettingsDialog` edits them (opened from the sidebar button or the palette) and `useSettingsCommands` adds the theme, language and open-settings palette commands. Node content is never translated. Keep `es.po` filled in when adding messages.
+
 ## Footer
 
 `shared/connection/StatusBar` fills the frame's footer slot with the connection state, the live or paused state of the change stream, the actor the server acts as and the API version. `ConnectionGate` provides the stream state through `shared/changes/updatesContext` (`useUpdates`), and `useSession` returns the actor, the API version and `isHuman` for screens that must disable human-only actions with a reason.

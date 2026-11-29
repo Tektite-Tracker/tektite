@@ -25,6 +25,10 @@ msgstr "Agents"
 msgid "API {apiVersion}"
 msgstr "API {apiVersion}"
 
+#: src/shared/settings/useSettingsCommands.ts
+msgid "appearance"
+msgstr "appearance"
+
 #: src/routes/board.tsx
 #: src/shared/navigation/screens.ts
 msgid "Board"
@@ -38,9 +42,17 @@ msgstr "Check that tektite serve is running, then retry."
 msgid "Collapse the sidebar"
 msgstr "Collapse the sidebar"
 
+#: src/shared/settings/SettingsDialog.tsx
+msgid "Comfortable"
+msgstr "Comfortable"
+
 #: src/shared/commands/CommandPalette.tsx
 msgid "Command palette"
 msgstr "Command palette"
+
+#: src/shared/settings/SettingsDialog.tsx
+msgid "Compact"
+msgstr "Compact"
 
 #: src/shared/connection/StatusBar.tsx
 msgid "Connected"
@@ -49,6 +61,14 @@ msgstr "Connected"
 #: src/shared/connection/ConnectionGate.tsx
 msgid "Connecting to the server"
 msgstr "Connecting to the server"
+
+#: src/shared/settings/SettingsDialog.tsx
+msgid "Dark"
+msgstr "Dark"
+
+#: src/shared/settings/SettingsDialog.tsx
+msgid "Density"
+msgstr "Density"
 
 #: src/shared/components/DiffView/DiffView.tsx
 msgid "Differences"
@@ -90,6 +110,22 @@ msgstr "Health"
 msgid "Inbox"
 msgstr "Inbox"
 
+#: src/shared/settings/SettingsDialog.tsx
+msgid "Language"
+msgstr "Language"
+
+#: src/shared/settings/useSettingsCommands.ts
+msgid "Language: English"
+msgstr "Language: English"
+
+#: src/shared/settings/useSettingsCommands.ts
+msgid "Language: Spanish"
+msgstr "Language: Spanish"
+
+#: src/shared/settings/SettingsDialog.tsx
+msgid "Light"
+msgstr "Light"
+
 #: src/shared/connection/StatusBar.tsx
 msgid "Live updates"
 msgstr "Live updates"
@@ -127,6 +163,10 @@ msgstr "Nothing matches"
 msgid "Nothing matches this address."
 msgstr "Nothing matches this address."
 
+#: src/shared/settings/useSettingsCommands.ts
+msgid "Open settings"
+msgstr "Open settings"
+
 #: src/routes/-NotFound.tsx
 msgid "Page not found"
 msgstr "Page not found"
@@ -135,6 +175,10 @@ msgstr "Page not found"
 #: src/shared/navigation/screens.ts
 msgid "Policy"
 msgstr "Policy"
+
+#: src/shared/settings/useSettingsCommands.ts
+msgid "Preferences"
+msgstr "Preferences"
 
 #: src/shared/commands/CommandPalette.tsx
 msgid "Results"
@@ -153,6 +197,11 @@ msgstr "Screens"
 msgid "Search screens and nodes"
 msgstr "Search screens and nodes"
 
+#: src/shared/navigation/Sidebar.tsx
+#: src/shared/settings/SettingsDialog.tsx
+msgid "Settings"
+msgstr "Settings"
+
 #: src/shared/components/AppFrame/AppFrame.tsx
 msgid "Skip to content"
 msgstr "Skip to content"
@@ -166,6 +215,10 @@ msgstr "Something went wrong"
 msgid "Specs"
 msgstr "Specs"
 
+#: src/shared/settings/SettingsDialog.tsx
+msgid "System"
+msgstr "System"
+
 #: src/shared/connection/ConnectionGate.tsx
 msgid "The server is unreachable"
 msgstr "The server is unreachable"
@@ -173,6 +226,22 @@ msgstr "The server is unreachable"
 #: src/shared/connection/ConnectionGate.tsx
 msgid "The server reports {serverVersion}, the UI supports {supported}."
 msgstr "The server reports {serverVersion}, the UI supports {supported}."
+
+#: src/shared/settings/SettingsDialog.tsx
+msgid "Theme"
+msgstr "Theme"
+
+#: src/shared/settings/useSettingsCommands.ts
+msgid "Theme: dark"
+msgstr "Theme: dark"
+
+#: src/shared/settings/useSettingsCommands.ts
+msgid "Theme: light"
+msgstr "Theme: light"
+
+#: src/shared/settings/useSettingsCommands.ts
+msgid "Theme: system"
+msgstr "Theme: system"
 
 #: src/shared/connection/ConnectionGate.tsx
 msgid "This server speaks an incompatible API version"

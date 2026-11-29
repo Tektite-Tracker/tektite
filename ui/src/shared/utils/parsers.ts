@@ -73,3 +73,32 @@ export const parseUnifiedDiff = (diff: string): DiffLine[] => {
     return { kind: 'context', text: line.startsWith(' ') ? line.slice(1) : line };
   });
 };
+
+export const themes = ['system', 'light', 'dark'] as const;
+export const densities = ['comfortable', 'compact'] as const;
+export const localeCodes = ['en', 'es'] as const;
+
+export type Settings = {
+  theme: (typeof themes)[number];
+  density: (typeof densities)[number];
+  locale: (typeof localeCodes)[number];
+};
+
+export const defaultSettings: Settings = { theme: 'system', density: 'comfortable', locale: 'en' };
+
+const pick = <T extends string>(allowed: readonly T[], value: unknown, fallback: T): T =>
+  typeof value === 'string' && (allowed as readonly string[]).includes(value) ? (value as T) : fallback;
+
+export const parseSettings = (raw: string | null): Settings => {
+  try {
+    const parsed: unknown = raw === null ? {} : JSON.parse(raw);
+    const record = typeof parsed === 'object' && parsed !== null ? (parsed as Record<string, unknown>) : {};
+    return {
+      theme: pick(themes, record.theme, defaultSettings.theme),
+      density: pick(densities, record.density, defaultSettings.density),
+      locale: pick(localeCodes, record.locale, defaultSettings.locale),
+    };
+  } catch {
+    return defaultSettings;
+  }
+};

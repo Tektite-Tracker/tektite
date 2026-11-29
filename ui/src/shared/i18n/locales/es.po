@@ -9,189 +9,258 @@ msgstr ""
 
 #: src/shared/connection/StatusBar.tsx
 msgid "Acting as {actor}"
-msgstr ""
+msgstr "Actuando como {actor}"
 
 #: src/routes/activity.tsx
 #: src/shared/navigation/screens.ts
 msgid "Activity"
-msgstr ""
+msgstr "Actividad"
 
 #: src/routes/agents.tsx
 #: src/shared/navigation/screens.ts
 msgid "Agents"
-msgstr ""
+msgstr "Agentes"
 
 #: src/shared/connection/StatusBar.tsx
 msgid "API {apiVersion}"
-msgstr ""
+msgstr "API {apiVersion}"
+
+#: src/shared/settings/useSettingsCommands.ts
+msgid "appearance"
+msgstr "apariencia"
 
 #: src/routes/board.tsx
 #: src/shared/navigation/screens.ts
 msgid "Board"
-msgstr ""
+msgstr "Tablero"
 
 #: src/shared/connection/ConnectionGate.tsx
 msgid "Check that tektite serve is running, then retry."
-msgstr ""
+msgstr "Comprueba que tektite serve esté en marcha y vuelve a intentarlo."
 
 #: src/shared/navigation/Sidebar.tsx
 msgid "Collapse the sidebar"
-msgstr ""
+msgstr "Contraer la barra lateral"
+
+#: src/shared/settings/SettingsDialog.tsx
+msgid "Comfortable"
+msgstr "Cómoda"
 
 #: src/shared/commands/CommandPalette.tsx
 msgid "Command palette"
-msgstr ""
+msgstr "Paleta de comandos"
+
+#: src/shared/settings/SettingsDialog.tsx
+msgid "Compact"
+msgstr "Compacta"
 
 #: src/shared/connection/StatusBar.tsx
 msgid "Connected"
-msgstr ""
+msgstr "Conectado"
 
 #: src/shared/connection/ConnectionGate.tsx
 msgid "Connecting to the server"
-msgstr ""
+msgstr "Conectando con el servidor"
+
+#: src/shared/settings/SettingsDialog.tsx
+msgid "Dark"
+msgstr "Oscuro"
+
+#: src/shared/settings/SettingsDialog.tsx
+msgid "Density"
+msgstr "Densidad"
 
 #: src/shared/components/DiffView/DiffView.tsx
 msgid "Differences"
-msgstr ""
+msgstr "Diferencias"
 
 #: src/routes/evidence.tsx
 #: src/shared/navigation/screens.ts
 msgid "Evidence"
-msgstr ""
+msgstr "Evidencia"
 
 #: src/shared/navigation/Sidebar.tsx
 msgid "Expand the sidebar"
-msgstr ""
+msgstr "Expandir la barra lateral"
 
 #: src/shared/components/ErrorState/ErrorState.tsx
 msgid "Failing gates"
-msgstr ""
+msgstr "Puertas que fallan"
 
 #: src/routes/gaps.tsx
 #: src/shared/navigation/screens.ts
 msgid "Gaps"
-msgstr ""
+msgstr "Huecos"
 
 #: src/shared/navigation/useScreenCommands.ts
 msgid "Go to {label}"
-msgstr ""
+msgstr "Ir a {label}"
 
 #: src/routes/-NotFound.tsx
 msgid "Go to the Inbox"
-msgstr ""
+msgstr "Ir a la bandeja de entrada"
 
 #: src/routes/health.tsx
 #: src/shared/navigation/screens.ts
 msgid "Health"
-msgstr ""
+msgstr "Salud"
 
 #: src/routes/inbox.tsx
 #: src/shared/navigation/screens.ts
 msgid "Inbox"
-msgstr ""
+msgstr "Bandeja de entrada"
+
+#: src/shared/settings/SettingsDialog.tsx
+msgid "Language"
+msgstr "Idioma"
+
+#: src/shared/settings/useSettingsCommands.ts
+msgid "Language: English"
+msgstr "Idioma: inglés"
+
+#: src/shared/settings/useSettingsCommands.ts
+msgid "Language: Spanish"
+msgstr "Idioma: español"
+
+#: src/shared/settings/SettingsDialog.tsx
+msgid "Light"
+msgstr "Claro"
 
 #: src/shared/connection/StatusBar.tsx
 msgid "Live updates"
-msgstr ""
+msgstr "Actualizaciones en vivo"
 
 #: src/shared/components/Skeleton/Skeleton.tsx
 msgid "Loading"
-msgstr ""
+msgstr "Cargando"
 
 #: src/shared/components/AppFrame/AppFrame.tsx
 msgid "Menu"
-msgstr ""
+msgstr "Menú"
 
 #: src/shared/components/ErrorState/ErrorState.tsx
 msgid "Missing: {list}"
-msgstr ""
+msgstr "Falta: {list}"
 
 #: src/routes/my-work.tsx
 #: src/shared/navigation/screens.ts
 msgid "My work"
-msgstr ""
+msgstr "Mi trabajo"
 
 #: src/shared/components/DiffView/DiffView.tsx
 msgid "No differences"
-msgstr ""
+msgstr "Sin diferencias"
 
 #: src/shared/connection/StatusBar.tsx
 msgid "Not connected"
-msgstr ""
+msgstr "Sin conexión"
 
 #: src/shared/commands/CommandPalette.tsx
 msgid "Nothing matches"
-msgstr ""
+msgstr "Nada coincide"
 
 #: src/routes/-NotFound.tsx
 msgid "Nothing matches this address."
-msgstr ""
+msgstr "Nada coincide con esta dirección."
+
+#: src/shared/settings/useSettingsCommands.ts
+msgid "Open settings"
+msgstr "Abrir ajustes"
 
 #: src/routes/-NotFound.tsx
 msgid "Page not found"
-msgstr ""
+msgstr "Página no encontrada"
 
 #: src/routes/policy.tsx
 #: src/shared/navigation/screens.ts
 msgid "Policy"
-msgstr ""
+msgstr "Política"
+
+#: src/shared/settings/useSettingsCommands.ts
+msgid "Preferences"
+msgstr "Preferencias"
 
 #: src/shared/commands/CommandPalette.tsx
 msgid "Results"
-msgstr ""
+msgstr "Resultados"
 
 #: src/shared/components/ErrorState/ErrorState.tsx
 #: src/shared/connection/ConnectionGate.tsx
 msgid "Retry"
-msgstr ""
+msgstr "Reintentar"
 
 #: src/shared/navigation/Sidebar.tsx
 msgid "Screens"
-msgstr ""
+msgstr "Pantallas"
 
 #: src/shared/commands/CommandPalette.tsx
 msgid "Search screens and nodes"
-msgstr ""
+msgstr "Buscar pantallas y nodos"
+
+#: src/shared/navigation/Sidebar.tsx
+#: src/shared/settings/SettingsDialog.tsx
+msgid "Settings"
+msgstr "Ajustes"
 
 #: src/shared/components/AppFrame/AppFrame.tsx
 msgid "Skip to content"
-msgstr ""
+msgstr "Saltar al contenido"
 
 #: src/shared/components/ErrorState/ErrorState.tsx
 msgid "Something went wrong"
-msgstr ""
+msgstr "Algo salió mal"
 
 #: src/routes/specs.tsx
 #: src/shared/navigation/screens.ts
 msgid "Specs"
-msgstr ""
+msgstr "Especificaciones"
+
+#: src/shared/settings/SettingsDialog.tsx
+msgid "System"
+msgstr "Sistema"
 
 #: src/shared/connection/ConnectionGate.tsx
 msgid "The server is unreachable"
-msgstr ""
+msgstr "No se puede acceder al servidor"
 
 #: src/shared/connection/ConnectionGate.tsx
 msgid "The server reports {serverVersion}, the UI supports {supported}."
-msgstr ""
+msgstr "El servidor indica {serverVersion}; la interfaz admite {supported}."
+
+#: src/shared/settings/SettingsDialog.tsx
+msgid "Theme"
+msgstr "Tema"
+
+#: src/shared/settings/useSettingsCommands.ts
+msgid "Theme: dark"
+msgstr "Tema: oscuro"
+
+#: src/shared/settings/useSettingsCommands.ts
+msgid "Theme: light"
+msgstr "Tema: claro"
+
+#: src/shared/settings/useSettingsCommands.ts
+msgid "Theme: system"
+msgstr "Tema: sistema"
 
 #: src/shared/connection/ConnectionGate.tsx
 msgid "This server speaks an incompatible API version"
-msgstr ""
+msgstr "Este servidor usa una versión de API incompatible"
 
 #: src/shared/connection/ConnectionGate.tsx
 msgid "Update tektite or the UI."
-msgstr ""
+msgstr "Actualiza tektite o la interfaz."
 
 #: src/shared/connection/StatusBar.tsx
 msgid "Updates paused"
-msgstr ""
+msgstr "Actualizaciones en pausa"
 
 #: src/routes/views.tsx
 #: src/shared/navigation/screens.ts
 msgid "Views"
-msgstr ""
+msgstr "Vistas"
 
 #: src/routes/work.tsx
 #: src/shared/navigation/screens.ts
 msgid "Work"
-msgstr ""
+msgstr "Trabajo"
