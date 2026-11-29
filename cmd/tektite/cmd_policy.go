@@ -76,7 +76,7 @@ func (a *app) policyCmd() *cobra.Command {
 				if !g.Met {
 					state = "not met"
 				}
-				a.printf(a.out, "%s  %s  %s\n", g.Name, state, g.Reason)
+				a.printf(a.out, "%s  %s  %s  (blocks %s)\n", g.Name, state, g.Reason, g.Blocks)
 				for _, it := range g.Items {
 					a.printf(a.out, "  - %s\n", it)
 				}

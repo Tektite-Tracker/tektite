@@ -394,6 +394,40 @@ func TestCLI_Policy(t *testing.T) {
 		}
 	})
 
+	t.Run("Gate results for a node", func(t *testing.T) {
+		s := policySandbox(t, "- [ ] retry banner missing <!-- g:01HZ3KB2 -->\n", gateApproval, gateEvidence, gateGaps)
+		s.evidence("0")
+		var doc struct {
+			Gates []struct {
+				Rule   string   `json:"rule"`
+				Blocks string   `json:"blocks"`
+				Met    bool     `json:"met"`
+				Items  []string `json:"items"`
+			} `json:"gates"`
+		}
+		decode(t, s.tektite("policy", "explain", "auth-retry-3fa", "--json").stdout, &doc)
+		type row struct {
+			blocks string
+			met    bool
+		}
+		got := map[string]row{}
+		for _, g := range doc.Gates {
+			got[g.Rule] = row{g.Blocks, g.Met}
+		}
+		want := map[string]row{"plan-approval": {"claim", false}, "passing-evidence": {"done", true}, "no-open-items": {"done", false}}
+		if len(got) != len(want) {
+			t.Fatalf("gates = %+v", doc.Gates)
+		}
+		for rule, w := range want {
+			if got[rule] != w {
+				t.Errorf("%s = %+v, want %+v", rule, got[rule], w)
+			}
+		}
+		if txt := s.tektite("policy", "explain", "auth-retry-3fa").stdout; !strings.Contains(txt, "(blocks claim)") || !strings.Contains(txt, "(blocks done)") {
+			t.Errorf("text =\n%s", txt)
+		}
+	})
+
 	t.Run("Explaining a node that no gate applies to", func(t *testing.T) {
 		s := policySandbox(t, "x", gateEvidence)
 		got := s.tektite("policy", "explain", "auth-plan-1ab")

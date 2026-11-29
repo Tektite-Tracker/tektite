@@ -61,7 +61,7 @@ $ tektite set-status cover-timeouts-4v3 done
 
 ## Inspecting and overriding
 
-`tektite policy explain <ref>` lists each gate that applies and whether it is met. `--json` on a blocked command prints `error`, `code`, `hint` and a `gates` list.
+`tektite policy explain <ref>` lists each gate that applies, the action it blocks (`claim` or `done`) and whether it is met. `--json` on a blocked command prints `error`, `code`, `hint` and a `gates` list.
 
 A human can pass `--override "reason"` to a completion gate. The reason is recorded and `check` shows it. An agent's override exits 5.
 
