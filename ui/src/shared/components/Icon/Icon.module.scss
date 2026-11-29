@@ -1,0 +1,15 @@
+.icon {
+  flex: none;
+  width: var(--icon-md);
+  height: var(--icon-md);
+
+  &[data-size='sm'] {
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+  }
+
+  &[data-size='lg'] {
+    width: var(--icon-lg);
+    height: var(--icon-lg);
+  }
+}
