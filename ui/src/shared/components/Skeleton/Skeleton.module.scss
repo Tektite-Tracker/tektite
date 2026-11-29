@@ -1,0 +1,42 @@
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+%shape {
+  display: block;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-hover);
+  animation: pulse 1.4s ease-in-out infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+.rows,
+.block {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.row {
+  @extend %shape;
+  height: 2rem;
+}
+
+.title {
+  @extend %shape;
+  width: 40%;
+  height: 1.5rem;
+}
+
+.line {
+  @extend %shape;
+  height: 1rem;
+
+  &:last-child {
+    width: 70%;
+  }
+}

@@ -47,6 +47,10 @@ msgstr "Evidence"
 msgid "Expand the sidebar"
 msgstr "Expand the sidebar"
 
+#: src/shared/components/ErrorState/ErrorState.tsx
+msgid "Failing gates"
+msgstr "Failing gates"
+
 #: src/routes/gaps.tsx
 #: src/shared/navigation/screens.ts
 msgid "Gaps"
@@ -70,9 +74,17 @@ msgstr "Health"
 msgid "Inbox"
 msgstr "Inbox"
 
+#: src/shared/components/Skeleton/Skeleton.tsx
+msgid "Loading"
+msgstr "Loading"
+
 #: src/shared/components/AppFrame/AppFrame.tsx
 msgid "Menu"
 msgstr "Menu"
+
+#: src/shared/components/ErrorState/ErrorState.tsx
+msgid "Missing: {list}"
+msgstr "Missing: {list}"
 
 #: src/routes/my-work.tsx
 #: src/shared/navigation/screens.ts
@@ -100,6 +112,7 @@ msgstr "Policy"
 msgid "Results"
 msgstr "Results"
 
+#: src/shared/components/ErrorState/ErrorState.tsx
 #: src/shared/connection/ConnectionGate.tsx
 msgid "Retry"
 msgstr "Retry"
@@ -115,6 +128,10 @@ msgstr "Search screens and nodes"
 #: src/shared/components/AppFrame/AppFrame.tsx
 msgid "Skip to content"
 msgstr "Skip to content"
+
+#: src/shared/components/ErrorState/ErrorState.tsx
+msgid "Something went wrong"
+msgstr "Something went wrong"
 
 #: src/routes/specs.tsx
 #: src/shared/navigation/screens.ts

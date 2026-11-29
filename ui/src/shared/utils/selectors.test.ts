@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { selectKindIcon, selectLeaseIcon, selectPriorityIcon, selectStatusIcon } from './selectors';
+import { selectKindIcon, selectLeaseIcon, selectPriorityIcon, selectStatusIcon, selectUnmetGates } from './selectors';
 
 describe('icon selectors', () => {
   it('picks an icon for every status, priority, kind and lease state', () => {
@@ -14,5 +14,11 @@ describe('icon selectors', () => {
     expect(selectStatusIcon('paused')).toBe('status-open');
     expect(selectPriorityIcon('urgent')).toBe('priority-medium');
     expect(selectKindIcon('epic')).toBe('kind-ticket');
+  });
+});
+
+describe('selectUnmetGates', () => {
+  it('A policy gate refuses an action', () => {
+    expect(selectUnmetGates([{ met: true, id: 1 }, { met: false, id: 2 }])).toEqual([{ met: false, id: 2 }]);
   });
 });
