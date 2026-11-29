@@ -15,8 +15,9 @@ import (
 )
 
 const (
-	anyKind       = "any"
-	staleCheckTTL = 2 * time.Second
+	anyKind           = "any"
+	defaultEventLimit = 50
+	staleCheckTTL     = 2 * time.Second
 )
 
 type checkCache struct {
@@ -53,6 +54,32 @@ type contextInput struct {
 type nextInput struct {
 	Kind  string `query:"kind" default:"ticket" doc:"only nodes of this kind, or any for every kind"`
 	Limit int    `query:"limit" default:"1" minimum:"1" doc:"how many nodes to return"`
+}
+
+type eventsInput struct {
+	Actor    string `query:"actor" doc:"only events by this actor"`
+	Kind     string `query:"kind" doc:"only events on nodes of this kind"`
+	Type     string `query:"type" doc:"only events of this type"`
+	Ancestor string `query:"ancestor" doc:"only events on this node and its descendants"`
+	Cursor   string `query:"cursor" doc:"the id of the last event of the previous page"`
+	Limit    int    `query:"limit" minimum:"0" doc:"page size, 50 when 0"`
+	Archived bool   `query:"archived" doc:"include events on archived nodes"`
+}
+
+type eventsBody struct {
+	Events []view.EventItem `json:"events"`
+	Cursor string           `json:"cursor,omitempty" doc:"pass as cursor to get the next page, absent on the last page"`
+}
+
+type diffInput struct {
+	Ref  string `path:"ref"`
+	From int    `query:"from" minimum:"1" required:"true" doc:"the older revision number"`
+	To   int    `query:"to" minimum:"1" required:"true" doc:"the newer revision number"`
+}
+
+type outputBody struct {
+	ContentType string `header:"Content-Type"`
+	Body        []byte
 }
 
 type checkInput struct {
@@ -171,5 +198,48 @@ func (s *server) registerReads(api huma.API) {
 				return nil, toAPIError(err)
 			}
 			return &body[check.Report]{Body: rep}, nil
+		})
+	huma.Register(api, get(api, "list-events", "/events", "List events across nodes, newest first, a page at a time"),
+		func(_ context.Context, in *eventsInput) (*body[eventsBody], error) {
+			limit := in.Limit
+			if limit == 0 {
+				limit = defaultEventLimit
+			}
+			items, err := s.opts.Service.Events(service.EventsInput{
+				Actor: in.Actor, Kind: in.Kind, Type: in.Type, Under: in.Ancestor, Before: in.Cursor, Limit: limit + 1, All: in.Archived,
+			})
+			if err != nil {
+				return nil, toAPIError(err)
+			}
+			out := eventsBody{Events: items}
+			if len(items) > limit {
+				out.Events = items[:limit]
+				out.Cursor = items[limit-1].ID
+			}
+			return &body[eventsBody]{Body: out}, nil
+		})
+	huma.Register(api, get(api, "list-revisions", "/nodes/{ref}/revisions", "List the revisions and approvals of a plan"),
+		func(_ context.Context, in *refInput) (*body[service.RevisionsDoc], error) {
+			doc, err := s.opts.Service.Revisions(in.Ref)
+			if err != nil {
+				return nil, toAPIError(err)
+			}
+			return &body[service.RevisionsDoc]{Body: doc}, nil
+		})
+	huma.Register(api, get(api, "diff-revisions", "/nodes/{ref}/diff", "Diff two revisions of a plan, like diff --json"),
+		func(_ context.Context, in *diffInput) (*body[service.DiffDoc], error) {
+			doc, err := s.opts.Service.Diff(in.Ref, in.From, in.To)
+			if err != nil {
+				return nil, toAPIError(err)
+			}
+			return &body[service.DiffDoc]{Body: doc}, nil
+		})
+	huma.Register(api, get(api, "evidence-output", "/nodes/{ref}/output", "Return the stored output of an evidence node"),
+		func(_ context.Context, in *refInput) (*outputBody, error) {
+			data, err := s.opts.Service.EvidenceOutput(in.Ref)
+			if err != nil {
+				return nil, toAPIError(err)
+			}
+			return &outputBody{ContentType: "text/plain; charset=utf-8", Body: data}, nil
 		})
 }

@@ -12,6 +12,7 @@ import (
 	"github.com/tektite-tracker/tektite/internal/node"
 	"github.com/tektite-tracker/tektite/internal/store"
 	"github.com/tektite-tracker/tektite/internal/view"
+	"github.com/tektite-tracker/tektite/parse"
 )
 
 func (s *Service) Show(ref string) (view.ShowDoc, error) {
@@ -200,4 +201,47 @@ func (s *Service) Check(stale, archived bool) (check.Report, error) {
 		return check.Report{}, fmt.Errorf("check: %w", err)
 	}
 	return rep, nil
+}
+
+type RevisionsDoc struct {
+	Ref       string                `json:"ref"`
+	Revisions []view.RevisionDetail `json:"revisions"`
+	Approvals []view.ApprovalItem   `json:"approvals"`
+}
+
+func (s *Service) Revisions(ref string) (RevisionsDoc, error) {
+	doc, err := s.Show(ref)
+	if err != nil {
+		return RevisionsDoc{}, err
+	}
+	snap, err := s.load()
+	if err != nil {
+		return RevisionsDoc{}, err
+	}
+	return RevisionsDoc{Ref: doc.Ref, Revisions: view.Revisions(snap.State(doc.Ref)), Approvals: doc.Approvals}, nil
+}
+
+func (s *Service) EvidenceOutput(ref string) ([]byte, error) {
+	snap, err := s.load()
+	if err != nil {
+		return nil, err
+	}
+	nf, err := snap.Resolve(ref)
+	if err != nil {
+		return nil, fmt.Errorf("output: %w", err)
+	}
+	if nf.Node.Kind != parse.KindEvidence {
+		return nil, newError(KindNotFound, "ask for the output of an evidence node", "%s is not an evidence node", nf.Ref)
+	}
+	for _, a := range store.EvidenceOfNode(nf).Attachments {
+		if name := store.BlobName(a); name != "" {
+			if data, err := os.ReadFile(s.Repo.BlobPath(name)); err == nil {
+				return data, nil
+			}
+		}
+	}
+	if body := strings.TrimSpace(nf.Node.Body); body != "" {
+		return []byte(nf.Node.Body), nil
+	}
+	return nil, newError(KindNotFound, "attach output with `tektite evidence --run`", "%s has no stored output", nf.Ref)
 }
