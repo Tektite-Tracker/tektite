@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isAffectedByChange, isCompatibleApiVersion, isPaletteHotkey } from './predicates';
+import { isAffectedByChange, isCompatibleApiVersion, isInteractiveTarget, isPaletteHotkey, isTypingTarget } from './predicates';
 
 describe('isCompatibleApiVersion', () => {
   it('The server speaks an incompatible API version', () => {
@@ -26,5 +26,20 @@ describe('isPaletteHotkey', () => {
     expect(isPaletteHotkey(base)).toBe(false);
     expect(isPaletteHotkey({ ...base, metaKey: true, shiftKey: true })).toBe(false);
     expect(isPaletteHotkey({ ...base, metaKey: true, key: 'j' })).toBe(false);
+  });
+});
+
+describe('isTypingTarget', () => {
+  it('Shortcuts do not fire while typing', () => {
+    expect(isTypingTarget({ tagName: 'INPUT' })).toBe(true);
+    expect(isTypingTarget({ tagName: 'TEXTAREA' })).toBe(true);
+    expect(isTypingTarget({ tagName: 'DIV', isContentEditable: true })).toBe(true);
+    expect(isTypingTarget({ tagName: 'BODY' })).toBe(false);
+    expect(isTypingTarget(null)).toBe(false);
+  });
+
+  it('Opening and leaving a row', () => {
+    expect(isInteractiveTarget({ tagName: 'DIV', closest: () => ({}) })).toBe(true);
+    expect(isInteractiveTarget({ tagName: 'BODY', closest: () => null })).toBe(false);
   });
 });
