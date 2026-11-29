@@ -7,6 +7,34 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: es\n"
 
-#: src/routes/App.tsx
+#: src/shared/connection/ConnectionGate.tsx
+msgid "Check that tektite serve is running, then retry."
+msgstr ""
+
+#: src/shared/connection/ConnectionGate.tsx
+msgid "Connecting to the server"
+msgstr ""
+
+#: src/shared/connection/ConnectionGate.tsx
+msgid "Retry"
+msgstr ""
+
+#: src/routes/index.tsx
 msgid "tektite"
+msgstr ""
+
+#: src/shared/connection/ConnectionGate.tsx
+msgid "The server is unreachable"
+msgstr ""
+
+#: src/shared/connection/ConnectionGate.tsx
+msgid "The server reports {serverVersion}, the UI supports {supported}."
+msgstr ""
+
+#: src/shared/connection/ConnectionGate.tsx
+msgid "This server speaks an incompatible API version"
+msgstr ""
+
+#: src/shared/connection/ConnectionGate.tsx
+msgid "Update tektite or the UI."
 msgstr ""

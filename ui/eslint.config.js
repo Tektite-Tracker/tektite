@@ -11,7 +11,7 @@ const restrict = (patterns, message) => ({ 'no-restricted-imports': ['error', { 
 
 
 export default tseslint.config(
-  { ignores: ['dist/**', 'node_modules/**', 'src/shared/api/generated/**'] },
+  { ignores: ['dist/**', 'node_modules/**', 'src/shared/api/generated/**', 'src/routeTree.gen.ts'] },
   js.configs.recommended,
   tseslint.configs.recommended,
   lingui.configs['flat/recommended'],
