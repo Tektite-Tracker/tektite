@@ -30,6 +30,10 @@ msgstr "Check that tektite serve is running, then retry."
 msgid "Collapse the sidebar"
 msgstr "Collapse the sidebar"
 
+#: src/shared/commands/CommandPalette.tsx
+msgid "Command palette"
+msgstr "Command palette"
+
 #: src/shared/connection/ConnectionGate.tsx
 msgid "Connecting to the server"
 msgstr "Connecting to the server"
@@ -47,6 +51,10 @@ msgstr "Expand the sidebar"
 #: src/shared/navigation/screens.ts
 msgid "Gaps"
 msgstr "Gaps"
+
+#: src/shared/navigation/useScreenCommands.ts
+msgid "Go to {label}"
+msgstr "Go to {label}"
 
 #: src/routes/-NotFound.tsx
 msgid "Go to the Inbox"
@@ -71,6 +79,10 @@ msgstr "Menu"
 msgid "My work"
 msgstr "My work"
 
+#: src/shared/commands/CommandPalette.tsx
+msgid "Nothing matches"
+msgstr "Nothing matches"
+
 #: src/routes/-NotFound.tsx
 msgid "Nothing matches this address."
 msgstr "Nothing matches this address."
@@ -84,6 +96,10 @@ msgstr "Page not found"
 msgid "Policy"
 msgstr "Policy"
 
+#: src/shared/commands/CommandPalette.tsx
+msgid "Results"
+msgstr "Results"
+
 #: src/shared/connection/ConnectionGate.tsx
 msgid "Retry"
 msgstr "Retry"
@@ -91,6 +107,10 @@ msgstr "Retry"
 #: src/shared/navigation/Sidebar.tsx
 msgid "Screens"
 msgstr "Screens"
+
+#: src/shared/commands/CommandPalette.tsx
+msgid "Search screens and nodes"
+msgstr "Search screens and nodes"
 
 #: src/shared/components/AppFrame/AppFrame.tsx
 msgid "Skip to content"
