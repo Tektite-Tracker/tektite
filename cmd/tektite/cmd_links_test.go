@@ -46,6 +46,15 @@ func TestCLI_Links(t *testing.T) {
 		}
 	})
 
+	t.Run("Links show their inverse", func(t *testing.T) {
+		s := linkSandbox(t)
+		s.event("ticket-a-3f1", "01HZ3M0A1B2C3D4E5F6G7H8J91", "link", "2026-11-27T09:00:00Z", "rel: blocks\ntarget: ticket-b-3f3\n")
+		got := s.links("ticket-b-3f3")
+		if len(got.Backlinks) != 1 || got.Backlinks[0].Rel != "blocked-by" || got.Backlinks[0].Ref != "ticket-a-3f1" {
+			t.Errorf("backlinks = %+v", got.Backlinks)
+		}
+	})
+
 	t.Run("A late link is added by event", func(t *testing.T) {
 		s := linkSandbox(t)
 		res := s.tektite("link", "ticket-a-3f1", "blocks", "ticket-b-3f3", "--json")

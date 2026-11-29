@@ -1,0 +1,1 @@
+Scenarios 'How long a node has waited', 'A plan waits since its last revision' and 'Links show their inverse' covered by subtests of the same names; make lint, make test and make build pass. Inverse backlinks already existed, so that scenario only needed a test.

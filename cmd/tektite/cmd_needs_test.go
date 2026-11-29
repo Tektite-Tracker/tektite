@@ -49,6 +49,35 @@ func TestCLI_ListNeeds(t *testing.T) {
 		}
 	})
 
+	t.Run("How long a node has waited", func(t *testing.T) {
+		s := policySandbox(t, "x")
+		s.event("auth-retry-3fa", e1, "set-status", "2026-11-27T09:00:00Z", "status: review\n")
+		s.event("auth-retry-3fa", e2, "set-status", "2026-11-27T10:00:00Z", "status: active\n")
+		s.event("auth-retry-3fa", "01HZ3M0A1B2C3D4E5F6G7H8J93", "set-status", "2026-11-27T10:00:00Z", "status: review\n")
+		var list []struct {
+			Ref          string `json:"ref"`
+			WaitingSince string `json:"waiting_since"`
+		}
+		decode(t, s.tektite("ls", "--json", "--needs", "review").stdout, &list)
+		if len(list) != 1 || list[0].WaitingSince != "2026-11-27T10:00:00Z" {
+			t.Errorf("list = %+v", list)
+		}
+	})
+
+	t.Run("A plan waits since its last revision", func(t *testing.T) {
+		s := policySandbox(t, "x", gateApproval)
+		s.event("auth-plan-1ab", e1, "revision", "2026-11-27T09:00:00Z", "number: 1\n")
+		s.event("auth-plan-1ab", e2, "revision", "2026-11-27T10:30:00Z", "number: 2\n")
+		var list []struct {
+			Ref          string `json:"ref"`
+			WaitingSince string `json:"waiting_since"`
+		}
+		decode(t, s.tektite("ls", "--json", "--needs", "approval").stdout, &list)
+		if len(list) != 1 || list[0].Ref != "auth-plan-1ab" || list[0].WaitingSince != "2026-11-27T10:30:00Z" {
+			t.Errorf("list = %+v", list)
+		}
+	})
+
 	t.Run("An unknown needs value is a usage error", func(t *testing.T) {
 		s := policySandbox(t, "x")
 		if got := s.tektite("ls", "--needs", "lunch"); got.code != exitUsage {
