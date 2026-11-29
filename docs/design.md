@@ -39,5 +39,5 @@ Why tektite works the way it does. The Gherkin files in `spec/` are the source o
 - Dependencies: cobra for the CLI, `yaml.v3` for frontmatter, goldmark for body parsing (block IDs, wikilinks).
 
 - File names are fixed at creation. A title change never renames a file. References resolve by hash suffix, so a stale slug still works.
-- The event types are a closed list: set-status, claim, heartbeat, release, note, link, unlink, revision, attach, close, approve. An override is a field on set-status.
+- The event types are a closed list: set-status, claim, heartbeat, release, note, link, unlink, revision, attach, close, approve. An override is a field on set-status. A forced release is `release` with `force: true` and a `reason`, honoured only for a human actor.
 - Kind schemas live in `.tektite/schemas/<kind>.md` (`required`, `statuses`, `parent_kinds`, template body). They warn in `tektite check` and seed `tektite new`, and never block reads.

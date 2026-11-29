@@ -136,15 +136,36 @@ func (s *Service) Revise(in ReviseInput) (*Revised, error) {
 }
 
 type LeaseInput struct {
-	Verb  string
-	Ref   string
-	Actor string
+	Verb   string
+	Ref    string
+	Actor  string
+	Force  bool
+	Reason string
 }
 
 func (s *Service) Lease(in LeaseInput) (*Appended, error) {
 	needLive := in.Verb == parse.EventHeartbeat
+	reason := strings.TrimSpace(in.Reason)
+	if (in.Force || reason != "") && in.Verb != parse.EventRelease {
+		return nil, usageError("--force and --reason only apply to release")
+	}
+	if in.Force && reason == "" {
+		return nil, usageError("--force needs a --reason")
+	}
+	if !in.Force && reason != "" {
+		return nil, usageError("--reason needs --force")
+	}
 	return s.appendEvent(eventInput{typ: in.Verb, query: in.Ref, actorFlag: in.Actor, prepare: func(c context) (step, error) {
 		l := c.snap.State(c.nf.Ref).Lease
+		if in.Force {
+			if !event.IsHuman(c.actor) {
+				return step{}, newError(KindPolicy, "run it as a human, for example with --actor human:name", "force release on %s is blocked: only a human can force, got %q", c.nf.Ref, c.actor)
+			}
+			if l == nil {
+				return step{}, newError(KindConflict, "", "%s is not claimed", c.nf.Ref)
+			}
+			return step{fields: []node.Field{{Key: "force", Value: true}, {Key: "reason", Value: reason}}}, nil
+		}
 		switch {
 		case l == nil:
 			return step{}, newError(KindConflict, "claim the node first with `tektite claim`", "%s is not claimed", c.nf.Ref)

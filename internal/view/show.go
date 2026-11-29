@@ -15,6 +15,9 @@ type HistoryItem struct {
 	At       string `json:"at"`
 	Applied  bool   `json:"applied"`
 	Override string `json:"override,omitempty"`
+	Forced   bool   `json:"forced,omitempty"`
+	Reason   string `json:"reason,omitempty"`
+	Released string `json:"released,omitempty"`
 }
 
 type NoteItem struct {
@@ -139,7 +142,7 @@ func BuildShow(snap *store.Snapshot, nf *store.NodeFile, now time.Time) ShowDoc 
 			doc.Notes = append(doc.Notes, NoteItem{ID: h.Event.ID, Actor: h.Actor, At: parse.FormatTime(h.Event.At), Body: h.Event.Body})
 		}
 		doc.History = append(doc.History, HistoryItem{
-			ID: h.Event.ID, Type: h.Event.Type, Actor: h.Actor, At: parse.FormatTime(h.Event.At), Applied: h.Applied, Override: h.Override,
+			ID: h.Event.ID, Type: h.Event.Type, Actor: h.Actor, At: parse.FormatTime(h.Event.At), Applied: h.Applied, Override: h.Override, Forced: h.Forced, Reason: h.Reason, Released: h.Released,
 		})
 	}
 	return doc

@@ -276,6 +276,14 @@ func (s *Server) leaseTools() []tool {
 			return svc.Claim(service.ClaimInput{Ref: in.Ref, Actor: in.Actor, TTL: ttl, Revision: in.Revision})
 		})},
 		lease(parse.EventHeartbeat, "Extend your lease on a node."),
-		lease(parse.EventRelease, "Release your lease on a node."),
+		{"tektite_release", "Release your lease on a node, or force-release another actor's lease as a human.", []param{refParam, actorParam, {"force", "boolean", "release a lease held by someone else, humans only", false}, {"reason", "string", "why the lease is forced, required with force", false}}, bind(func(svc *service.Service, in struct {
+			Ref    string `json:"ref"`
+			Actor  string `json:"actor"`
+			Force  bool   `json:"force"`
+			Reason string `json:"reason"`
+		},
+		) (any, error) {
+			return svc.Lease(service.LeaseInput{Verb: parse.EventRelease, Ref: in.Ref, Actor: in.Actor, Force: in.Force, Reason: in.Reason})
+		})},
 	}
 }

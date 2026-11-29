@@ -107,6 +107,9 @@ func (a *app) printShow(d view.ShowDoc) {
 			if h.Override != "" {
 				line += fmt.Sprintf(" (override: %s)", h.Override)
 			}
+			if h.Forced {
+				line += fmt.Sprintf(" (forced, lease of %s released: %s)", h.Released, h.Reason)
+			}
 			a.printf(a.out, "%s\n", line)
 		}
 	}
