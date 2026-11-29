@@ -7,6 +7,10 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: es\n"
 
+#: src/shared/connection/StatusBar.tsx
+msgid "Acting as {actor}"
+msgstr ""
+
 #: src/routes/activity.tsx
 #: src/shared/navigation/screens.ts
 msgid "Activity"
@@ -15,6 +19,10 @@ msgstr ""
 #: src/routes/agents.tsx
 #: src/shared/navigation/screens.ts
 msgid "Agents"
+msgstr ""
+
+#: src/shared/connection/StatusBar.tsx
+msgid "API {apiVersion}"
 msgstr ""
 
 #: src/routes/board.tsx
@@ -32,6 +40,10 @@ msgstr ""
 
 #: src/shared/commands/CommandPalette.tsx
 msgid "Command palette"
+msgstr ""
+
+#: src/shared/connection/StatusBar.tsx
+msgid "Connected"
 msgstr ""
 
 #: src/shared/connection/ConnectionGate.tsx
@@ -78,6 +90,10 @@ msgstr ""
 msgid "Inbox"
 msgstr ""
 
+#: src/shared/connection/StatusBar.tsx
+msgid "Live updates"
+msgstr ""
+
 #: src/shared/components/Skeleton/Skeleton.tsx
 msgid "Loading"
 msgstr ""
@@ -97,6 +113,10 @@ msgstr ""
 
 #: src/shared/components/DiffView/DiffView.tsx
 msgid "No differences"
+msgstr ""
+
+#: src/shared/connection/StatusBar.tsx
+msgid "Not connected"
 msgstr ""
 
 #: src/shared/commands/CommandPalette.tsx
@@ -160,6 +180,10 @@ msgstr ""
 
 #: src/shared/connection/ConnectionGate.tsx
 msgid "Update tektite or the UI."
+msgstr ""
+
+#: src/shared/connection/StatusBar.tsx
+msgid "Updates paused"
 msgstr ""
 
 #: src/routes/views.tsx

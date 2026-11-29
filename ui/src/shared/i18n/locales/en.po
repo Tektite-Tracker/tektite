@@ -7,6 +7,10 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+#: src/shared/connection/StatusBar.tsx
+msgid "Acting as {actor}"
+msgstr "Acting as {actor}"
+
 #: src/routes/activity.tsx
 #: src/shared/navigation/screens.ts
 msgid "Activity"
@@ -16,6 +20,10 @@ msgstr "Activity"
 #: src/shared/navigation/screens.ts
 msgid "Agents"
 msgstr "Agents"
+
+#: src/shared/connection/StatusBar.tsx
+msgid "API {apiVersion}"
+msgstr "API {apiVersion}"
 
 #: src/routes/board.tsx
 #: src/shared/navigation/screens.ts
@@ -33,6 +41,10 @@ msgstr "Collapse the sidebar"
 #: src/shared/commands/CommandPalette.tsx
 msgid "Command palette"
 msgstr "Command palette"
+
+#: src/shared/connection/StatusBar.tsx
+msgid "Connected"
+msgstr "Connected"
 
 #: src/shared/connection/ConnectionGate.tsx
 msgid "Connecting to the server"
@@ -78,6 +90,10 @@ msgstr "Health"
 msgid "Inbox"
 msgstr "Inbox"
 
+#: src/shared/connection/StatusBar.tsx
+msgid "Live updates"
+msgstr "Live updates"
+
 #: src/shared/components/Skeleton/Skeleton.tsx
 msgid "Loading"
 msgstr "Loading"
@@ -98,6 +114,10 @@ msgstr "My work"
 #: src/shared/components/DiffView/DiffView.tsx
 msgid "No differences"
 msgstr "No differences"
+
+#: src/shared/connection/StatusBar.tsx
+msgid "Not connected"
+msgstr "Not connected"
 
 #: src/shared/commands/CommandPalette.tsx
 msgid "Nothing matches"
@@ -161,6 +181,10 @@ msgstr "This server speaks an incompatible API version"
 #: src/shared/connection/ConnectionGate.tsx
 msgid "Update tektite or the UI."
 msgstr "Update tektite or the UI."
+
+#: src/shared/connection/StatusBar.tsx
+msgid "Updates paused"
+msgstr "Updates paused"
 
 #: src/routes/views.tsx
 #: src/shared/navigation/screens.ts

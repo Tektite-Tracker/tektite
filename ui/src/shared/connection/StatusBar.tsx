@@ -1,0 +1,26 @@
+import { useLingui } from '@lingui/react/macro';
+import { useUpdates } from '@/shared/changes/updatesContext';
+import styles from './StatusBar.module.scss';
+import { useConnection } from './useConnection';
+import { useSession } from './useSession';
+
+export function StatusBar() {
+  const { t } = useLingui();
+  const connection = useConnection();
+  const updates = useUpdates();
+  const { actor, apiVersion } = useSession();
+  const connected = connection.state === 'connected';
+
+  return (
+    <div className={styles.bar}>
+      <span className={styles.item} data-state={connected ? 'ok' : 'warn'}>
+        {connected ? t`Connected` : t`Not connected`}
+      </span>
+      <span className={styles.item} data-state={updates === 'live' ? 'ok' : 'warn'} role="status">
+        {updates === 'live' ? t`Live updates` : t`Updates paused`}
+      </span>
+      <span className={styles.item}>{t`Acting as ${actor}`}</span>
+      <span className={styles.item}>{t`API ${apiVersion}`}</span>
+    </div>
+  );
+}

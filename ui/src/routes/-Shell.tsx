@@ -7,6 +7,7 @@ import { statusOptions } from '@/shared/api/generated/@tanstack/react-query.gen'
 import { AppFrame } from '@/shared/components/AppFrame/AppFrame';
 import { CommandPalette } from '@/shared/commands/CommandPalette';
 import { useCommandHotkey } from '@/shared/commands/useCommandHotkey';
+import { StatusBar } from '@/shared/connection/StatusBar';
 import { Sidebar } from '@/shared/navigation/Sidebar';
 import { useCollapsed } from '@/shared/navigation/useCollapsed';
 import { useScreenCommands } from '@/shared/navigation/useScreenCommands';
@@ -35,6 +36,7 @@ export function Shell() {
       closeOn={pathname}
       sidebarCollapsed={collapsed}
       sidebar={<Sidebar title={status.data?.repository ?? ''} badges={{ '/inbox': inbox }} collapsed={collapsed} onToggleCollapsed={toggleCollapsed} />}
+      footer={<StatusBar />}
       header={Header && headerMatch ? <Header params={headerMatch.params as Record<string, string>} /> : null}
     >
       <Outlet />

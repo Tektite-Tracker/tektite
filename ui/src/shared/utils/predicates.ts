@@ -27,3 +27,5 @@ export const isTypingTarget = (target: FocusTarget | null) =>
 
 export const isInteractiveTarget = (target: FocusTarget | null) =>
   target !== null && (isTypingTarget(target) || Boolean(target.closest?.('button, a, [role="option"], [role="menuitem"], [role="tab"]')));
+
+export const isHumanActor = (actor: string) => actor.startsWith('human:');
