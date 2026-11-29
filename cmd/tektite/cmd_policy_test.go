@@ -172,8 +172,19 @@ func TestCLI_Policy(t *testing.T) {
 		if got := s.as(agent, "claim", "auth-retry-3fa"); got.code != 0 {
 			t.Errorf("claim = %+v", got)
 		}
-		if got := s.as("human:jesus", "approve", "auth-plan-1ab", "--revision", "1"); got.code != exitUsage {
+	})
+
+	t.Run("The plan moved on", func(t *testing.T) {
+		s := policySandbox(t, "x", gateApproval)
+		s.actorEvent("auth-plan-1ab", e1, "revision", "human:jesus", "2026-11-27T10:00:00Z", "number: 1\n")
+		s.actorEvent("auth-plan-1ab", e2, "revision", "human:jesus", "2026-11-27T10:30:00Z", "number: 2\n")
+		before := countEvents(t, s, "auth-plan-1ab")
+		got := s.as("human:jesus", "approve", "auth-plan-1ab", "--revision", "1")
+		if got.code != exitConflict || !strings.Contains(got.stderr, "is at revision 2, so revision 1 cannot be approved") {
 			t.Errorf("stale revision = %+v", got)
+		}
+		if n := countEvents(t, s, "auth-plan-1ab"); n != before {
+			t.Errorf("events = %d, want %d", n, before)
 		}
 	})
 
