@@ -99,3 +99,59 @@ func TestCLI_GC(t *testing.T) {
 		}
 	})
 }
+
+func TestCLI_CheckFindingFields(t *testing.T) {
+	type finding struct {
+		Code     string   `json:"code"`
+		Ref      string   `json:"ref"`
+		Path     string   `json:"path"`
+		Evidence string   `json:"evidence"`
+		Files    []string `json:"files"`
+		Commits  []string `json:"commits"`
+	}
+	type doc struct {
+		Problems []finding `json:"problems"`
+	}
+
+	t.Run("Check problems name their node", func(t *testing.T) {
+		s := newSandbox(t)
+		s.node("one-d3f", idA, "spec", "", "", "x")
+		s.node("two-9e1", idA, "spec", "", "", "y")
+		var d doc
+		decode(t, s.tektite("check", "--json").stdout, &d)
+		refs := []string{}
+		for _, p := range d.Problems {
+			if p.Code == "TKT-E101" {
+				if p.Path == "" {
+					t.Errorf("finding has no path: %+v", p)
+				}
+				refs = append(refs, p.Ref)
+			}
+		}
+		slices.Sort(refs)
+		if !slices.Equal(refs, []string{"one-d3f", "two-9e1"}) {
+			t.Errorf("refs = %v", refs)
+		}
+	})
+
+	t.Run("Stale evidence is a structured finding", func(t *testing.T) {
+		s := evidenceSandbox(t)
+		prov := "provenance:\n  actor: human:jesus\n  commit: 3f2a9c1\n"
+		s.node("recorded-shot-5de", idB, "evidence", "auth-retry-3fa", "evidences: [auth-retry-3fa]\nclaim: recorded\nfiles: [src/retry.go]\n"+prov, "")
+		s.commits = func(since string, paths []string) []string {
+			return []string{"a1b2c3d", "e4f5a6b"}
+		}
+		var d doc
+		decode(t, s.tektite("check", "--json", "--stale").stdout, &d)
+		var got []finding
+		for _, p := range d.Problems {
+			if p.Code == "TKT-W115" {
+				got = append(got, p)
+			}
+		}
+		if len(got) != 1 || got[0].Ref != "recorded-shot-5de" || got[0].Evidence != "recorded-shot-5de" ||
+			!slices.Equal(got[0].Files, []string{"src/retry.go"}) || !slices.Equal(got[0].Commits, []string{"a1b2c3d", "e4f5a6b"}) {
+			t.Errorf("findings = %+v", got)
+		}
+	})
+}

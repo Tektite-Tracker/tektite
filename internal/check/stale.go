@@ -20,11 +20,16 @@ func (c *run) staleEvidence() {
 		if commit == "" {
 			continue
 		}
-		commits, err := c.opts.Log(commit, relatedFiles(nf))
+		files := relatedFiles(nf)
+		commits, err := c.opts.Log(commit, files)
 		if err != nil || len(commits) == 0 {
 			continue
 		}
 		c.add(parse.SeverityWarning, CodeEvidenceStale, nf.Path, 0, fmt.Sprintf("%s is possibly stale: recorded at %s, %d later commits touched related files (%s)", nf.Ref, commit, len(commits), strings.Join(commits, ", ")))
+		last := &c.out[len(c.out)-1]
+		last.Evidence = nf.Ref
+		last.Files = files
+		last.Commits = commits
 	}
 }
 
