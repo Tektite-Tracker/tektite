@@ -1,0 +1,1 @@
+Scenarios 'Lease start and length', 'Revisions and approvals are shown' and 'The diff is available to every front end' covered by subtests of the same names; make lint, make test and make build pass.

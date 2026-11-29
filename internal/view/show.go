@@ -63,6 +63,19 @@ type OpenItem struct {
 	Evidence string `json:"evidence,omitempty"`
 }
 
+type RevisionItem struct {
+	Number  int    `json:"number"`
+	Actor   string `json:"actor"`
+	At      string `json:"at"`
+	Current bool   `json:"current"`
+}
+
+type ApprovalItem struct {
+	Actor    string `json:"actor"`
+	At       string `json:"at"`
+	Revision int    `json:"revision"`
+}
+
 type ShowDoc struct {
 	Ref          string             `json:"ref"`
 	ID           string             `json:"id"`
@@ -81,6 +94,8 @@ type ShowDoc struct {
 	Children     []string           `json:"children"`
 	Links        []LinkItem         `json:"links"`
 	Backlinks    []BacklinkItem     `json:"backlinks"`
+	Revisions    []RevisionItem     `json:"revisions"`
+	Approvals    []ApprovalItem     `json:"approvals"`
 	Evidence     []EvidenceItem     `json:"evidence"`
 	OpenItems    []OpenItem         `json:"open_items,omitempty"`
 	Notes        []NoteItem         `json:"notes"`
@@ -98,11 +113,17 @@ func BuildShow(snap *store.Snapshot, nf *store.NodeFile, now time.Time) ShowDoc 
 	doc := ShowDoc{
 		Ref: nf.Ref, ID: nf.Node.ID, Kind: nf.Node.Kind, Title: nf.Node.Title, Parent: nf.ParentOrRaw(),
 		Status: st.Status, Claim: ClaimOf(st, now), Path: nf.Path, Archived: nf.Archived, Fields: nf.Node.Fields, Body: nf.Node.Body, Revision: st.Revision, BuiltAgainst: st.BuiltAgainst,
-		Ancestors: ancestors, Children: children, Links: []LinkItem{}, Backlinks: []BacklinkItem{}, Evidence: []EvidenceItem{}, Notes: []NoteItem{}, History: []HistoryItem{},
+		Ancestors: ancestors, Children: children, Links: []LinkItem{}, Revisions: []RevisionItem{}, Approvals: []ApprovalItem{}, Backlinks: []BacklinkItem{}, Evidence: []EvidenceItem{}, Notes: []NoteItem{}, History: []HistoryItem{},
 		Diagnostics: append(append([]parse.Diagnostic{}, nf.Diags...), st.Diagnostics...),
 	}
 	if st.Revision > 0 {
 		doc.Body = st.Body
+	}
+	for _, r := range st.Revisions {
+		doc.Revisions = append(doc.Revisions, RevisionItem{Number: r.Number, Actor: r.Actor, At: parse.FormatTime(r.At), Current: r.Number == st.Revision})
+	}
+	for _, a := range st.Approvals {
+		doc.Approvals = append(doc.Approvals, ApprovalItem{Actor: a.Actor, At: parse.FormatTime(a.At), Revision: a.Revision})
 	}
 	graph := snap.BuildGraph()
 	for _, l := range graph.Out[nf.Ref] {

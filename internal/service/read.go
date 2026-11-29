@@ -7,6 +7,7 @@ import (
 
 	"github.com/tektite-tracker/tektite/internal/bundle"
 	"github.com/tektite-tracker/tektite/internal/check"
+	"github.com/tektite-tracker/tektite/internal/event"
 	"github.com/tektite-tracker/tektite/internal/node"
 	"github.com/tektite-tracker/tektite/internal/store"
 	"github.com/tektite-tracker/tektite/internal/view"
@@ -22,6 +23,35 @@ func (s *Service) Show(ref string) (view.ShowDoc, error) {
 		return view.ShowDoc{}, fmt.Errorf("show: %w", err)
 	}
 	return view.BuildShow(snap, nf, s.Now()), nil
+}
+
+type DiffDoc struct {
+	Diff string `json:"diff"`
+	From int    `json:"from"`
+	Ref  string `json:"ref"`
+	To   int    `json:"to"`
+}
+
+func (s *Service) Diff(ref string, from, to int) (DiffDoc, error) {
+	snap, err := s.load()
+	if err != nil {
+		return DiffDoc{}, err
+	}
+	nf, err := snap.Resolve(ref)
+	if err != nil {
+		return DiffDoc{}, fmt.Errorf("diff: %w", err)
+	}
+	st := snap.State(nf.Ref)
+	var revs [2]event.Revision
+	for i, n := range [2]int{from, to} {
+		r, ok := st.RevisionNumbered(n)
+		if !ok {
+			return DiffDoc{}, newError(KindNotFound, fmt.Sprintf("run `tektite revisions %s` to list them", nf.Ref), "%s has no revision %d", nf.Ref, n)
+		}
+		revs[i] = r
+	}
+	text := event.UnifiedDiff(fmt.Sprintf("%s revision %d", nf.Ref, from), fmt.Sprintf("%s revision %d", nf.Ref, to), revs[0].Body, revs[1].Body)
+	return DiffDoc{Diff: text, From: from, Ref: nf.Ref, To: to}, nil
 }
 
 type ListInput struct {

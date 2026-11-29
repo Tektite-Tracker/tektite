@@ -100,6 +100,51 @@ func TestCLI_Revisions(t *testing.T) {
 		}
 	})
 
+	t.Run("The diff is available to every front end", func(t *testing.T) {
+		s := planSandbox(t)
+		s.revise("Line one\nLine two")
+		s.revise("Line one\nLine 2")
+		text := s.tektite("diff", "retry-plan-9de", "1", "2").stdout
+		var js struct {
+			Diff string `json:"diff"`
+			From int    `json:"from"`
+			To   int    `json:"to"`
+		}
+		decode(t, s.tektite("diff", "retry-plan-9de", "1", "2", "--json").stdout, &js)
+		if text == "" || js.Diff != text || js.From != 1 || js.To != 2 {
+			t.Errorf("json = %+v, text = %q", js, text)
+		}
+	})
+
+	t.Run("Revisions and approvals are shown", func(t *testing.T) {
+		s := planSandbox(t)
+		s.revise("Line one")
+		s.revise("Line one\nLine two")
+		if got := s.as("human:ana", "approve", "retry-plan-9de", "--revision", "2"); got.code != 0 {
+			t.Fatalf("approve = %+v", got)
+		}
+		var doc struct {
+			Revisions []struct {
+				Number  int    `json:"number"`
+				Actor   string `json:"actor"`
+				At      string `json:"at"`
+				Current bool   `json:"current"`
+			} `json:"revisions"`
+			Approvals []struct {
+				Actor    string `json:"actor"`
+				At       string `json:"at"`
+				Revision int    `json:"revision"`
+			} `json:"approvals"`
+		}
+		decode(t, s.tektite("show", "retry-plan-9de", "--json").stdout, &doc)
+		if len(doc.Revisions) != 2 || doc.Revisions[0].Number != 1 || doc.Revisions[1].Number != 2 || !doc.Revisions[1].Current || doc.Revisions[0].Actor == "" || doc.Revisions[0].At == "" {
+			t.Errorf("revisions = %+v", doc.Revisions)
+		}
+		if len(doc.Approvals) != 1 || doc.Approvals[0].Actor != "human:ana" || doc.Approvals[0].Revision != 2 || doc.Approvals[0].At == "" {
+			t.Errorf("approvals = %+v", doc.Approvals)
+		}
+	})
+
 	t.Run("A plan without revisions keeps its file body", func(t *testing.T) {
 		s := planSandbox(t)
 		if doc := s.plan("retry-plan-9de"); doc.Body != "Original plan body." || doc.Revision != 0 {
