@@ -1,0 +1,41 @@
+import { useLingui } from '@lingui/react/macro';
+import { Link } from '@tanstack/react-router';
+import { Button } from '@/shared/components/Button/Button';
+import { screens, type ScreenPath } from './screens';
+import styles from './Sidebar.module.scss';
+
+type Props = {
+  title: string;
+  badges?: Partial<Record<ScreenPath, number>>;
+  collapsed: boolean;
+  onToggleCollapsed: () => void;
+};
+
+export function Sidebar({ title, badges = {}, collapsed, onToggleCollapsed }: Props) {
+  const { t, i18n } = useLingui();
+  const toggleLabel = collapsed ? t`Expand the sidebar` : t`Collapse the sidebar`;
+
+  return (
+    <nav className={styles.nav} aria-label={t`Screens`} data-collapsed={collapsed || undefined}>
+      <p className={styles.title}>{title}</p>
+      <ul className={styles.list}>
+        {screens.map((screen) => {
+          const label = i18n._(screen.label);
+          const badge = badges[screen.to];
+          return (
+            <li key={screen.to}>
+              <Link to={screen.to} className={styles.link} title={label} aria-label={badge ? `${label} (${badge})` : label}>
+                <span className={styles.glyph} aria-hidden="true">{label.charAt(0)}</span>
+                <span className={styles.label}>{label}</span>
+                {badge ? <span className={styles.badge}>{badge}</span> : null}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+      <Button onPress={onToggleCollapsed} aria-expanded={!collapsed}>
+        {toggleLabel}
+      </Button>
+    </nav>
+  );
+}

@@ -1,13 +1,13 @@
-import { createRootRoute, Outlet } from '@tanstack/react-router';
-import { AppFrame } from '@/shared/components/AppFrame/AppFrame';
+import { createRootRoute } from '@tanstack/react-router';
 import { ConnectionGate } from '@/shared/connection/ConnectionGate';
+import { NotFound } from './-NotFound';
+import { Shell } from './-Shell';
 
 export const Route = createRootRoute({
   component: () => (
     <ConnectionGate>
-      <AppFrame>
-        <Outlet />
-      </AppFrame>
+      <Shell />
     </ConnectionGate>
   ),
+  notFoundComponent: NotFound,
 });
