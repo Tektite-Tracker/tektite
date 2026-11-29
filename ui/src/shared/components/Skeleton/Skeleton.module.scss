@@ -23,17 +23,20 @@
 
 .row {
   @extend %shape;
+
   height: 2rem;
 }
 
 .title {
   @extend %shape;
+
   width: 40%;
   height: 1.5rem;
 }
 
 .line {
   @extend %shape;
+
   height: 1rem;
 
   &:last-child {

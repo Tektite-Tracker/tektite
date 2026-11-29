@@ -21,6 +21,7 @@
 
   &[data-focused] {
     @include mixins.focus-ring;
+
     outline-offset: 0;
   }
 

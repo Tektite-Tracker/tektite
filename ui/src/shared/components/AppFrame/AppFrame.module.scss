@@ -74,6 +74,7 @@ $detail-width: 24rem;
 
   &:focus {
     transform: none;
+
     @include mixins.focus-ring;
   }
 }

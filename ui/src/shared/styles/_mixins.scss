@@ -16,13 +16,13 @@
 }
 
 @mixin from-tablet {
-  @media (min-width: 48rem) {
+  @media (width >= 48rem) {
     @content;
   }
 }
 
 @mixin from-desktop {
-  @media (min-width: 64rem) {
+  @media (width >= 64rem) {
     @content;
   }
 }

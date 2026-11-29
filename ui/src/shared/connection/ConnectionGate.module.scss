@@ -1,8 +1,8 @@
 .notice {
   display: grid;
-  gap: 0.5rem;
+  gap: var(--space-2);
   max-width: 32rem;
-  padding: 1rem;
+  padding: var(--space-4);
 }
 
 .heading {
