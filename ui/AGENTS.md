@@ -21,3 +21,7 @@ Every `utils/` folder (shared or in a domain) is flat and holds only these files
 ## i18n
 
 Lingui with source locale `en` and locales `en` and `es`. `src/shared/i18n/` owns the setup (`i18n.ts`, `I18nProvider`) and the committed `.po` catalogs in `src/shared/i18n/locales/`; the app root activates `en` before rendering. Write user-facing strings with the Lingui macros (`Trans`, `useLingui`) and run `pnpm i18n:extract` to update the catalogs. There is no compile step: the Vite plugin loads the `.po` files directly and splits one chunk per locale. `pnpm i18n:check` extracts and fails if the catalogs changed, so commit the catalogs with the code that changed them; CI runs it.
+
+## API client
+
+`pnpm codegen` runs Hey API (`openapi-ts.config.ts`) on the repo-root `../openapi.json`, the only input and read in place, never copied, so no server is needed. It writes types, the fetch client, the SDK and TanStack Query hooks to `src/shared/api/generated/`, which is gitignored, ignored by ESLint and never edited by hand. `pnpm dev`, `build`, `typecheck` and `lint` run it first, so CI needs no extra step. The base URL comes from `VITE_API_URL` and defaults to `http://127.0.0.1:7878` (`src/shared/api/client.ts`). After the API changes, run `make openapi` at the repo root, commit `openapi.json`, then `pnpm codegen`.
