@@ -42,6 +42,10 @@ Lingui with source locale `en` and locales `en` and `es`. `src/shared/i18n/` own
 
 `shared/components/List` is the dense grouped list: one `ListBox` per collapsible group under a heading button with the count, single selection held by the caller, and `useListShortcuts` for `j`/`k` (skipped while typing) and `Enter` on the selected row (skipped when focus is on an interactive element). `shared/components/MasterDetail` puts a detail pane beside the list from desktop, and `Properties` is the label/value sidebar for node pages. Movement is `moveSelection` in `shared/utils/transforms.ts`.
 
+## Loading, empty and error states
+
+`shared/components/Skeleton` (`SkeletonRows`, `SkeletonBlock`) are content-shaped placeholders, never a full-page spinner. `EmptyState` says why a list is empty and offers one next action. `ErrorState` shows the server's message and hint, the unmet gates of a policy refusal (name, reason, missing items) and a retry; `parseApiError` in `shared/utils/parsers.ts` turns whatever a query or mutation threw into that shape. `QueryBoundary` wraps a query result and picks the skeleton, the error, the empty state or the content. The root route's `errorComponent` (`routes/-RouteError.tsx`) is the route-level boundary.
+
 ## Page layout
 
 `shared/components/AppFrame` is the app frame: sidebar, header, main, optional detail pane and footer slots, with a skip-to-content link and landmarks (`aside`, `header`, `main`, `footer`). One DOM structure, mobile first: below the desktop breakpoint the sidebar is a drawer opened by a Menu button in the header (closed with Escape or a tap outside), from desktop it is a column, and the detail pane only shows from desktop. Only `main` scrolls. The root route wraps the outlet in it inside `ConnectionGate`; what goes in the slots is for the navigation, footer and page tickets.

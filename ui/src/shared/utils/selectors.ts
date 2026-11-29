@@ -35,3 +35,5 @@ export const selectMatchScore = (query: string, label: string, keywords: readonl
   }
   return total;
 };
+
+export const selectUnmetGates = <T extends { met: boolean }>(gates: readonly T[]) => gates.filter((gate) => !gate.met);

@@ -1,0 +1,1 @@
+ui: pnpm lint, typecheck, test (18 passed), build and i18n:check pass. Vitest scenarios: A request fails, A policy gate refuses an action.
