@@ -52,6 +52,7 @@ func New(opts Options) http.Handler {
 	api := humago.New(mux, cfg)
 	s.register(api)
 	s.registerReads(api)
+	s.registerWrites(api)
 	return s.guard(mux)
 }
 
@@ -128,12 +129,9 @@ func writeError(w http.ResponseWriter, status int, kind, msg, hint string) {
 }
 
 func (s *server) write(fn func(*service.Service) (*service.Appended, error)) (*writeOutput, error) {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	res, err := fn(s.opts.Service)
-	s.forgetChecks()
+	res, err := locked(s, fn)
 	if err != nil {
-		return nil, toAPIError(err)
+		return nil, err
 	}
 	return &writeOutput{Body: toWriteBody(res)}, nil
 }
