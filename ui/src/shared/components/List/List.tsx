@@ -43,6 +43,7 @@ export function List<T extends { key: string }>({ label, groups, renderRow, text
               <ListBox
                 aria-label={group.label}
                 selectionMode="single"
+                selectionBehavior="replace"
                 disallowEmptySelection={false}
                 selectedKeys={selected !== null && group.items.some((item) => item.key === selected) ? [selected] : []}
                 onSelectionChange={(keys) => {

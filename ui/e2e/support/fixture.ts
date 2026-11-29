@@ -1,7 +1,18 @@
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+
+const policyFile = `---
+version: 1
+gates:
+  - name: plans require human approval before work
+    rule: plan-approval
+  - name: tickets require passing evidence before done
+    rule: passing-evidence
+    kinds: [ticket]
+---
+`;
 
 const human = 'human:e2e';
 const agent = 'agent:e2e';
@@ -18,14 +29,18 @@ export const createFixtureRepo = (bin: string) => {
 
   execFileSync('git', ['init', '-q', root]);
   run(human, 'init', '--no-agent-snippet');
+  mkdirSync(join(root, '.tektite'), { recursive: true });
+  writeFileSync(join(root, '.tektite', 'policy.md'), policyFile);
 
   const spec = create('spec', 'Uploads');
   const plan = create('plan', 'Retry uploads', spec);
+  const approveMe = create('plan', 'Approve me', spec);
   const retry = create('ticket', 'Retry failed uploads', plan, 'priority=high');
   const policy = create('ticket', 'Retry policy', plan, 'priority=medium');
   const shipped = create('ticket', 'Chunk large uploads', plan, 'priority=low');
   create('gap', 'No upload timeout', spec);
 
+  run(human, 'approve', plan);
   run(agent, 'claim', retry);
   run(human, 'set-status', policy, 'active');
   run(human, 'set-status', shipped, 'review');
@@ -34,5 +49,5 @@ export const createFixtureRepo = (bin: string) => {
     input: 'chunked 10 files\n',
   });
 
-  return { root, refs: { spec, plan, retry, policy, shipped } };
+  return { root, refs: { spec, plan, approveMe, retry, policy, shipped } };
 };

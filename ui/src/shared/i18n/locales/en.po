@@ -7,6 +7,10 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+#: src/domains/inbox/components/InboxDetail.tsx
+msgid "A reason is required"
+msgstr "A reason is required"
+
 #: src/shared/connection/StatusBar.tsx
 msgid "Acting as {actor}"
 msgstr "Acting as {actor}"
@@ -21,6 +25,10 @@ msgstr "Activity"
 msgid "Agents"
 msgstr "Agents"
 
+#: src/domains/inbox/components/InboxFilters.tsx
+msgid "All"
+msgstr "All"
+
 #: src/shared/connection/StatusBar.tsx
 msgid "API {apiVersion}"
 msgstr "API {apiVersion}"
@@ -28,6 +36,18 @@ msgstr "API {apiVersion}"
 #: src/shared/settings/useSettingsCommands.ts
 msgid "appearance"
 msgstr "appearance"
+
+#: src/routes/-InboxPage.tsx
+msgid "Approval"
+msgstr "Approval"
+
+#: src/domains/inbox/components/InboxDetail.tsx
+msgid "Approve"
+msgstr "Approve"
+
+#: src/domains/inbox/components/InboxDetail.tsx
+msgid "Approve revision {revision}"
+msgstr "Approve revision {revision}"
 
 #: src/routes/board.tsx
 #: src/shared/navigation/screens.ts
@@ -87,14 +107,34 @@ msgstr "Expand the sidebar"
 msgid "Failing gates"
 msgstr "Failing gates"
 
+#: src/domains/inbox/components/InboxRow.tsx
+msgid "Fails: {names}"
+msgstr "Fails: {names}"
+
+#: src/domains/inbox/components/InboxFilters.tsx
+msgid "Filters"
+msgstr "Filters"
+
+#: src/domains/inbox/components/InboxFilters.tsx
+msgid "Gap"
+msgstr "Gap"
+
 #: src/routes/gaps.tsx
 #: src/shared/navigation/screens.ts
 msgid "Gaps"
 msgstr "Gaps"
 
+#: src/domains/inbox/components/InboxDetail.tsx
+msgid "Gates"
+msgstr "Gates"
+
 #: src/shared/navigation/useScreenCommands.ts
 msgid "Go to {label}"
 msgstr "Go to {label}"
+
+#: src/routes/-InboxPage.tsx
+msgid "Go to My work"
+msgstr "Go to My work"
 
 #: src/routes/-NotFound.tsx
 msgid "Go to the Inbox"
@@ -105,10 +145,19 @@ msgstr "Go to the Inbox"
 msgid "Health"
 msgstr "Health"
 
-#: src/routes/inbox.tsx
+#: src/routes/-InboxPage.tsx
 #: src/shared/navigation/screens.ts
 msgid "Inbox"
 msgstr "Inbox"
+
+#: src/domains/inbox/components/InboxDetail.tsx
+#: src/domains/inbox/components/InboxFilters.tsx
+msgid "Kind"
+msgstr "Kind"
+
+#: src/domains/inbox/components/InboxFilters.tsx
+msgid "Labels (comma separated)"
+msgstr "Labels (comma separated)"
 
 #: src/shared/settings/SettingsDialog.tsx
 msgid "Language"
@@ -121,6 +170,10 @@ msgstr "Language: English"
 #: src/shared/settings/useSettingsCommands.ts
 msgid "Language: Spanish"
 msgstr "Language: Spanish"
+
+#: src/domains/inbox/components/InboxDetail.tsx
+msgid "Latest evidence"
+msgstr "Latest evidence"
 
 #: src/shared/settings/SettingsDialog.tsx
 msgid "Light"
@@ -138,6 +191,10 @@ msgstr "Loading"
 msgid "Menu"
 msgstr "Menu"
 
+#: src/domains/inbox/components/InboxDetail.tsx
+msgid "met"
+msgstr "met"
+
 #: src/shared/components/ErrorState/ErrorState.tsx
 msgid "Missing: {list}"
 msgstr "Missing: {list}"
@@ -151,9 +208,21 @@ msgstr "My work"
 msgid "No differences"
 msgstr "No differences"
 
+#: src/domains/inbox/components/InboxDetail.tsx
+msgid "No evidence yet"
+msgstr "No evidence yet"
+
+#: src/domains/inbox/components/InboxDetail.tsx
+msgid "No gates apply"
+msgstr "No gates apply"
+
 #: src/shared/connection/StatusBar.tsx
 msgid "Not connected"
 msgstr "Not connected"
+
+#: src/routes/-InboxPage.tsx
+msgid "Nothing is waiting on a human right now."
+msgstr "Nothing is waiting on a human right now."
 
 #: src/shared/commands/CommandPalette.tsx
 msgid "Nothing matches"
@@ -163,13 +232,41 @@ msgstr "Nothing matches"
 msgid "Nothing matches this address."
 msgstr "Nothing matches this address."
 
+#: src/routes/-InboxPage.tsx
+msgid "Nothing needs your attention"
+msgstr "Nothing needs your attention"
+
+#: src/domains/inbox/components/InboxDetail.tsx
+msgid "Only a human session can do this"
+msgstr "Only a human session can do this"
+
 #: src/shared/settings/useSettingsCommands.ts
 msgid "Open settings"
 msgstr "Open settings"
 
+#: src/routes/-InboxPage.tsx
+msgid "Override"
+msgstr "Override"
+
+#: src/domains/inbox/components/InboxDetail.tsx
+msgid "Override and mark done"
+msgstr "Override and mark done"
+
+#: src/domains/inbox/components/InboxDetail.tsx
+msgid "Override the gate"
+msgstr "Override the gate"
+
 #: src/routes/-NotFound.tsx
 msgid "Page not found"
 msgstr "Page not found"
+
+#: src/domains/inbox/components/InboxDetail.tsx
+msgid "Parent"
+msgstr "Parent"
+
+#: src/domains/inbox/components/InboxFilters.tsx
+msgid "Plan"
+msgstr "Plan"
 
 #: src/routes/policy.tsx
 #: src/shared/navigation/screens.ts
@@ -180,6 +277,18 @@ msgstr "Policy"
 msgid "Preferences"
 msgstr "Preferences"
 
+#: src/routes/-InboxPage.tsx
+msgid "Preview"
+msgstr "Preview"
+
+#: src/domains/inbox/components/InboxDetail.tsx
+msgid "Properties"
+msgstr "Properties"
+
+#: src/domains/inbox/components/InboxDetail.tsx
+msgid "Reason"
+msgstr "Reason"
+
 #: src/shared/commands/CommandPalette.tsx
 msgid "Results"
 msgstr "Results"
@@ -188,6 +297,14 @@ msgstr "Results"
 #: src/shared/connection/ConnectionGate.tsx
 msgid "Retry"
 msgstr "Retry"
+
+#: src/routes/-InboxPage.tsx
+msgid "Review"
+msgstr "Review"
+
+#: src/domains/inbox/components/InboxDetail.tsx
+msgid "Revision"
+msgstr "Revision"
 
 #: src/shared/navigation/Sidebar.tsx
 msgid "Screens"
@@ -214,6 +331,10 @@ msgstr "Something went wrong"
 #: src/shared/navigation/screens.ts
 msgid "Specs"
 msgstr "Specs"
+
+#: src/domains/inbox/components/InboxDetail.tsx
+msgid "Status"
+msgstr "Status"
 
 #: src/shared/settings/SettingsDialog.tsx
 msgid "System"
@@ -247,6 +368,14 @@ msgstr "Theme: system"
 msgid "This server speaks an incompatible API version"
 msgstr "This server speaks an incompatible API version"
 
+#: src/domains/inbox/components/InboxFilters.tsx
+msgid "Ticket"
+msgstr "Ticket"
+
+#: src/domains/inbox/components/InboxFilters.tsx
+msgid "Under (spec or plan reference)"
+msgstr "Under (spec or plan reference)"
+
 #: src/shared/connection/ConnectionGate.tsx
 msgid "Update tektite or the UI."
 msgstr "Update tektite or the UI."
@@ -259,6 +388,14 @@ msgstr "Updates paused"
 #: src/shared/navigation/screens.ts
 msgid "Views"
 msgstr "Views"
+
+#: src/domains/inbox/components/InboxRow.tsx
+msgid "waiting {waited}"
+msgstr "waiting {waited}"
+
+#: src/routes/-InboxPage.tsx
+msgid "Waiting on a human"
+msgstr "Waiting on a human"
 
 #: src/routes/work.tsx
 #: src/shared/navigation/screens.ts
