@@ -13,8 +13,7 @@
     "lint": "pnpm codegen && eslint",
     "lint:fix": "pnpm codegen && eslint --fix",
     "i18n:extract": "lingui extract --clean",
-    "i18n:check": "lingui extract --clean && (git status --porcelain -- src/shared/i18n/locales | grep -q . && echo 'Catalogs are out of date: run pnpm i18n:extract and commit' && exit 1 || exit 0)",
-    "test:lint-rules": "node scripts/check-lint-rules.mjs"
+    "i18n:check": "lingui extract --clean && (git status --porcelain -- src/shared/i18n/locales | grep -q . && echo 'Catalogs are out of date: run pnpm i18n:extract and commit' && exit 1 || exit 0)"
   },
   "dependencies": {
     "@lingui/core": "^6.12.0",

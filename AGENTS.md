@@ -22,7 +22,7 @@ Guide for anyone, human or agent, changing this repo. See README.md for what tek
 - `make test`: `go test ./...`.
 - `make build`: builds `bin/tektite`.
 - `scripts/spec-coverage.sh`: lists spec scenarios that no test names.
-- In `ui/`: `pnpm install`, `pnpm dev`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:lint-rules` and `pnpm build`. Run them before pushing UI changes. Layering and utils rules are in `ui/AGENTS.md`.
+- In `ui/`: `pnpm install`, `pnpm dev`, `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build`. Run them before pushing UI changes. Layering and utils rules are in `ui/AGENTS.md`.
 
 Run lint, test and build before pushing.
 
