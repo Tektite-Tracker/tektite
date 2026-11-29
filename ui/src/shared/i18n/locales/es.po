@@ -7,7 +7,12 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: es\n"
 
+#: src/domains/my-work/components/MyWorkRow.tsx
+msgid "{left} left"
+msgstr "quedan {left}"
+
 #: src/domains/inbox/components/InboxDetail.tsx
+#: src/domains/my-work/components/MyWorkDetail.tsx
 msgid "A reason is required"
 msgstr "Se requiere un motivo"
 
@@ -20,6 +25,7 @@ msgstr "Actuando como {actor}"
 msgid "Activity"
 msgstr "Actividad"
 
+#: src/routes/-MyWorkPage.tsx
 #: src/routes/agents.tsx
 #: src/shared/navigation/screens.ts
 msgid "Agents"
@@ -58,6 +64,10 @@ msgstr "Tablero"
 msgid "Check that tektite serve is running, then retry."
 msgstr "Comprueba que tektite serve esté en marcha y vuelve a intentarlo."
 
+#: src/domains/my-work/components/MyWorkDetail.tsx
+msgid "Claim"
+msgstr "Reclamar"
+
 #: src/shared/navigation/Sidebar.tsx
 msgid "Collapse the sidebar"
 msgstr "Contraer la barra lateral"
@@ -90,6 +100,10 @@ msgstr "Oscuro"
 msgid "Density"
 msgstr "Densidad"
 
+#: src/routes/-MyWorkPage.tsx
+msgid "Details"
+msgstr "Detalles"
+
 #: src/shared/components/DiffView/DiffView.tsx
 msgid "Differences"
 msgstr "Diferencias"
@@ -114,6 +128,10 @@ msgstr "Falla: {names}"
 #: src/domains/inbox/components/InboxFilters.tsx
 msgid "Filters"
 msgstr "Filtros"
+
+#: src/domains/my-work/components/MyWorkDetail.tsx
+msgid "Force release"
+msgstr "Liberar a la fuerza"
 
 #: src/domains/inbox/components/InboxFilters.tsx
 msgid "Gap"
@@ -140,10 +158,18 @@ msgstr "Ir a Mi trabajo"
 msgid "Go to the Inbox"
 msgstr "Ir a la bandeja de entrada"
 
+#: src/routes/-MyWorkPage.tsx
+msgid "Go to Work"
+msgstr "Ir a Trabajo"
+
 #: src/routes/health.tsx
 #: src/shared/navigation/screens.ts
 msgid "Health"
 msgstr "Salud"
+
+#: src/domains/my-work/components/MyWorkDetail.tsx
+msgid "Held by {holder} until {until}"
+msgstr "En poder de {holder} hasta las {until}"
 
 #: src/routes/-InboxPage.tsx
 #: src/shared/navigation/screens.ts
@@ -152,6 +178,7 @@ msgstr "Bandeja de entrada"
 
 #: src/domains/inbox/components/InboxDetail.tsx
 #: src/domains/inbox/components/InboxFilters.tsx
+#: src/domains/my-work/components/MyWorkDetail.tsx
 msgid "Kind"
 msgstr "Tipo"
 
@@ -175,6 +202,14 @@ msgstr "Idioma: español"
 msgid "Latest evidence"
 msgstr "Última evidencia"
 
+#: src/domains/my-work/components/MyWorkRow.tsx
+msgid "Lease expired"
+msgstr "Concesión expirada"
+
+#: src/domains/my-work/components/MyWorkDetail.tsx
+msgid "Lease holder"
+msgstr "Titular de la concesión"
+
 #: src/shared/settings/SettingsDialog.tsx
 msgid "Light"
 msgstr "Claro"
@@ -195,14 +230,22 @@ msgstr "Menú"
 msgid "met"
 msgstr "cumplida"
 
+#: src/routes/-MyWorkPage.tsx
+msgid "Mine"
+msgstr "Mío"
+
 #: src/shared/components/ErrorState/ErrorState.tsx
 msgid "Missing: {list}"
 msgstr "Falta: {list}"
 
-#: src/routes/my-work.tsx
+#: src/routes/-MyWorkPage.tsx
 #: src/shared/navigation/screens.ts
 msgid "My work"
 msgstr "Mi trabajo"
+
+#: src/routes/-MyWorkPage.tsx
+msgid "Next up"
+msgstr "A continuación"
 
 #: src/shared/components/DiffView/DiffView.tsx
 msgid "No differences"
@@ -216,9 +259,21 @@ msgstr "Aún sin evidencia"
 msgid "No gates apply"
 msgstr "No se aplica ninguna puerta"
 
+#: src/routes/-MyWorkPage.tsx
+msgid "No work is in progress"
+msgstr "No hay trabajo en curso"
+
+#: src/domains/my-work/components/MyWorkDetail.tsx
+msgid "Nobody"
+msgstr "Nadie"
+
 #: src/shared/connection/StatusBar.tsx
 msgid "Not connected"
 msgstr "Sin conexión"
+
+#: src/routes/-MyWorkPage.tsx
+msgid "Nothing is leased and nothing was touched recently."
+msgstr "Nada está reclamado y nada se ha tocado recientemente."
 
 #: src/routes/-InboxPage.tsx
 msgid "Nothing is waiting on a human right now."
@@ -239,6 +294,10 @@ msgstr "Nada requiere tu atención"
 #: src/domains/inbox/components/InboxDetail.tsx
 msgid "Only a human session can do this"
 msgstr "Solo una sesión humana puede hacer esto"
+
+#: src/domains/my-work/components/MyWorkDetail.tsx
+msgid "Only a human session can force-release a lease"
+msgstr "Solo una sesión humana puede liberar una concesión a la fuerza"
 
 #: src/shared/settings/useSettingsCommands.ts
 msgid "Open settings"
@@ -282,12 +341,26 @@ msgid "Preview"
 msgstr "Vista previa"
 
 #: src/domains/inbox/components/InboxDetail.tsx
+#: src/domains/my-work/components/MyWorkDetail.tsx
 msgid "Properties"
 msgstr "Propiedades"
 
 #: src/domains/inbox/components/InboxDetail.tsx
+#: src/domains/my-work/components/MyWorkDetail.tsx
 msgid "Reason"
 msgstr "Motivo"
+
+#: src/routes/-MyWorkPage.tsx
+msgid "Recent"
+msgstr "Reciente"
+
+#: src/domains/my-work/components/MyWorkDetail.tsx
+msgid "Release {title} from {holder}?"
+msgstr "¿Liberar {title} de {holder}?"
+
+#: src/domains/my-work/components/MyWorkDetail.tsx
+msgid "Release the lease"
+msgstr "Liberar la concesión"
 
 #: src/shared/commands/CommandPalette.tsx
 msgid "Results"
@@ -333,6 +406,7 @@ msgid "Specs"
 msgstr "Especificaciones"
 
 #: src/domains/inbox/components/InboxDetail.tsx
+#: src/domains/my-work/components/MyWorkDetail.tsx
 msgid "Status"
 msgstr "Estado"
 
@@ -401,3 +475,7 @@ msgstr "Esperando a una persona"
 #: src/shared/navigation/screens.ts
 msgid "Work"
 msgstr "Trabajo"
+
+#: src/routes/-MyWorkPage.tsx
+msgid "Work in progress"
+msgstr "Trabajo en curso"

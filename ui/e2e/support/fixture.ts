@@ -35,6 +35,7 @@ export const createFixtureRepo = (bin: string) => {
   const spec = create('spec', 'Uploads');
   const plan = create('plan', 'Retry uploads', spec);
   const approveMe = create('plan', 'Approve me', spec);
+  const releaseMe = create('ticket', 'Release me', plan, 'priority=low');
   const retry = create('ticket', 'Retry failed uploads', plan, 'priority=high');
   const policy = create('ticket', 'Retry policy', plan, 'priority=medium');
   const shipped = create('ticket', 'Chunk large uploads', plan, 'priority=low');
@@ -42,6 +43,8 @@ export const createFixtureRepo = (bin: string) => {
 
   run(human, 'approve', plan);
   run(agent, 'claim', retry);
+  run(agent, 'claim', releaseMe);
+  run(human, 'claim', policy);
   run(human, 'set-status', policy, 'active');
   run(human, 'set-status', shipped, 'review');
   execFileSync(bin, ['--root', root, 'attach-evidence', shipped, '--file', '-', '--claim', 'chunking works'], {
@@ -49,5 +52,5 @@ export const createFixtureRepo = (bin: string) => {
     input: 'chunked 10 files\n',
   });
 
-  return { root, refs: { spec, plan, approveMe, retry, policy, shipped } };
+  return { root, refs: { spec, plan, approveMe, releaseMe, retry, policy, shipped } };
 };

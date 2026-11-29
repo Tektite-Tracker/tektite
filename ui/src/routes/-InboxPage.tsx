@@ -11,7 +11,7 @@ import { InboxDetail } from '@/domains/inbox/components/InboxDetail';
 import { InboxFilters } from '@/domains/inbox/components/InboxFilters';
 import { InboxRow } from '@/domains/inbox/components/InboxRow';
 import { useInbox } from '@/domains/inbox/hooks/useInbox';
-import { useNow } from '@/domains/inbox/hooks/useNow';
+import { useNow } from '@/shared/time/useNow';
 import { toInboxSearch, type InboxFilters as Filters } from '@/domains/inbox/utils/parsers';
 import { refOfKey, type Need } from '@/domains/inbox/utils/transforms';
 
