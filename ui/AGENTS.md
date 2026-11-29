@@ -1,0 +1,19 @@
+# UI guide
+
+Rules for changing `ui/`. The architecture brief is the Web UI spec (`web-ui-m87`); this file only records what the tooling enforces.
+
+## Layers
+
+`src/routes` imports `src/domains` and `src/shared`. `src/domains/<name>` imports `src/shared` and itself. `src/shared` imports nothing above it. A domain never imports another domain or a route, and shared never imports a domain or a route. Use the `@` alias to reach a different folder, never a relative path that goes up two folders from a domain.
+
+## Domain shape
+
+`src/domains/<name>/` holds only `components/`, `hooks/` and `utils/`.
+
+## Utils
+
+Every `utils/` folder (shared or in a domain) is flat and holds only these files, each with an optional `.test.ts` beside it: `predicates.ts`, `filters.ts`, `selectors.ts`, `transforms.ts`, `comparators.ts`, `groupers.ts`, `formatters.ts`, `parsers.ts`. Any other name is a lint error. Adding a ninth kind is a deliberate decision, discussed first.
+
+## Checks
+
+`pnpm lint` enforces all of the above (`no-restricted-imports` plus the local `tektite/layout` rule in `eslint-rules/layout.js`). `pnpm test:lint-rules` lints sample files to prove each rule fails and passes, so a change to the ESLint config cannot silently weaken them. Run `pnpm lint`, `pnpm typecheck`, `pnpm test:lint-rules` and `pnpm build` before pushing.

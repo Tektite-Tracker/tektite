@@ -4,6 +4,10 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
+import { layout } from './eslint-rules/layout.js';
+
+const restrict = (patterns, message) => ({ 'no-restricted-imports': ['error', { patterns: [{ group: patterns, message }] }] });
+
 
 export default tseslint.config(
   { ignores: ['dist/**', 'node_modules/**', 'src/shared/api/generated/**'] },
@@ -26,5 +30,22 @@ export default tseslint.config(
         },
       ],
     },
+  },
+  {
+    files: ['*.js', 'eslint-rules/**/*.js', 'scripts/**/*.mjs'],
+    languageOptions: { globals: globals.node },
+  },
+  {
+    files: ['**/*.{ts,tsx}'],
+    plugins: { tektite: { rules: { layout } } },
+    rules: { 'tektite/layout': 'error' },
+  },
+  {
+    files: ['src/shared/**/*.{ts,tsx}'],
+    rules: restrict(['@/domains/**', '@/routes/**', '**/domains/**', '**/routes/**'], 'shared never imports a domain or a route'),
+  },
+  {
+    files: ['src/domains/**/*.{ts,tsx}'],
+    rules: restrict(['@/routes/**', '**/routes/**', '../../*'], 'a domain imports only shared and itself: no routes, and use the @ alias instead of going up two folders'),
   },
 );
