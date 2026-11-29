@@ -45,6 +45,10 @@ type Diagnostic struct {
 	Field    string   `json:"field,omitempty"`
 }
 
+func Deprecated(message string) Diagnostic {
+	return Diagnostic{Code: CodeDeprecatedName, Severity: SeverityNote, Message: message}
+}
+
 func severityOf(code string) Severity {
 	switch code[4] {
 	case 'E':

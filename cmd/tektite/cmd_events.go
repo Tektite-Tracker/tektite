@@ -7,7 +7,6 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/tektite-tracker/tektite/internal/service"
-	"github.com/tektite-tracker/tektite/parse"
 )
 
 type appended struct {
@@ -117,11 +116,11 @@ func (a *app) closeItemCmd(use, short string, deprecated bool) *cobra.Command {
 			if err != nil {
 				return err
 			}
-			res, err := svc.CloseItem(service.CloseItemInput{Ref: args[0], Evidence: evidence, Actor: actor})
-			if err == nil && deprecated {
-				res.Warnings = append(res.Warnings, parse.Diagnostic{Code: parse.CodeDeprecatedName, Severity: parse.SeverityNote, Message: "close-gap is deprecated, use close-item"})
+			in := service.CloseItemInput{Ref: args[0], Evidence: evidence, Actor: actor}
+			if deprecated {
+				return a.reportEvent(svc.CloseGap(in))
 			}
-			return a.reportEvent(res, err)
+			return a.reportEvent(svc.CloseItem(in))
 		},
 	}
 	addActorFlag(cmd, &actor)

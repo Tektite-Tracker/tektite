@@ -27,6 +27,8 @@ const (
 	RuleNoGaps   = "no-open-gaps"
 )
 
+const RenamedRuleNote = `policy rule "no-open-gaps" is now "no-open-items", rename it`
+
 var rules = map[string]bool{RuleApproval: true, RuleEvidence: true, RuleNoItems: true, RuleNoGaps: true}
 
 var hints = map[string]string{

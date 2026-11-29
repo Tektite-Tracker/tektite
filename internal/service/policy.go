@@ -24,7 +24,7 @@ func (s *Service) loadPolicy() (*policy.Policy, []parse.Diagnostic, error) {
 		return nil, nil, fmt.Errorf("load policy: %w", err)
 	}
 	if p != nil && p.Renamed {
-		return p, []parse.Diagnostic{{Code: parse.CodeDeprecatedName, Severity: parse.SeverityNote, Message: `policy rule "no-open-gaps" is now "no-open-items", rename it`}}, nil
+		return p, []parse.Diagnostic{parse.Deprecated(policy.RenamedRuleNote)}, nil
 	}
 	return p, nil, nil
 }
@@ -68,7 +68,7 @@ func (s *Service) gateClaim(c context, now time.Time) ([]parse.Diagnostic, error
 		return nil, err
 	}
 	if failed := policy.Failed(p.Claim(policy.NewEnv(c.snap), c.nf, c.actor, now)); len(failed) > 0 {
-		return nil, gateBlocked("claim", c.nf.Ref, failed, false)
+		return nil, gateBlocked(parse.EventClaim, c.nf.Ref, failed, false)
 	}
 	return warnings, nil
 }

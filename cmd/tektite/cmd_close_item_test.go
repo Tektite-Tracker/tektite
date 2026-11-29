@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-type gapsDoc struct {
+type openItemsDoc struct {
 	OpenItems []struct {
 		Block    string `json:"block"`
 		Closed   bool   `json:"closed"`
@@ -13,16 +13,16 @@ type gapsDoc struct {
 	} `json:"open_items"`
 }
 
-func gapSandbox(t *testing.T, exitCode string) *sandbox {
+func openItemSandbox(t *testing.T, exitCode string) *sandbox {
 	s := evidenceSandbox(t)
 	s.node("auth-retry-3fa", idA, "ticket", "", "", "- [ ] <!-- g:01HZ3KB2 --> missing retry on 429\n- [ ] <!-- t:01HZ3KB3 --> plain item\n- [ ] <!-- g:01HZ3KB4 --> second gap")
 	s.node("retry-banner-shot-5de", idB, "evidence", "auth-retry-3fa", "evidences: [auth-retry-3fa]\nclaim: retries on 429\nprovenance:\n  actor: human:jesus\n  commit: 3f2a9c1\n  exit_code: "+exitCode+"\n", "")
 	return s
 }
 
-func TestCLI_CloseGap(t *testing.T) {
+func TestCLI_CloseItem(t *testing.T) {
 	t.Run("Evidence can close an open item", func(t *testing.T) {
-		s := gapSandbox(t, "0")
+		s := openItemSandbox(t, "0")
 		res := s.tektite("close-gap", "auth-retry-3fa#01HZ3KB2", "--evidence", "retry-banner-shot-5de", "--json")
 		if res.code != 0 {
 			t.Fatalf("exit %d: %s", res.code, res.stderr)
@@ -38,7 +38,7 @@ func TestCLI_CloseGap(t *testing.T) {
 				t.Errorf("close event lacks %q:\n%s", want, event)
 			}
 		}
-		var shown gapsDoc
+		var shown openItemsDoc
 		decode(t, s.tektite("show", "auth-retry-3fa", "--json").stdout, &shown)
 		states := map[string]bool{}
 		for _, g := range shown.OpenItems {
@@ -56,7 +56,7 @@ func TestCLI_CloseGap(t *testing.T) {
 	})
 
 	t.Run("Failing evidence cannot close an open item", func(t *testing.T) {
-		s := gapSandbox(t, "1")
+		s := openItemSandbox(t, "1")
 		res := s.tektite("close-gap", "auth-retry-3fa#01HZ3KB2", "--evidence", "retry-banner-shot-5de")
 		if res.code != 2 {
 			t.Fatalf("want exit 2, got %d: %s", res.code, res.stderr)
@@ -67,7 +67,7 @@ func TestCLI_CloseGap(t *testing.T) {
 	})
 
 	t.Run("Only an open item of the node can be closed", func(t *testing.T) {
-		s := gapSandbox(t, "0")
+		s := openItemSandbox(t, "0")
 		if res := s.tektite("close-gap", "auth-retry-3fa#01HZ3KB2", "--evidence", "retry-banner-shot-5de"); res.code != 0 {
 			t.Fatalf("first close: exit %d: %s", res.code, res.stderr)
 		}
@@ -84,12 +84,12 @@ func TestCLI_CloseGap(t *testing.T) {
 	})
 
 	t.Run("Closing an open item", func(t *testing.T) {
-		s := gapSandbox(t, "0")
+		s := openItemSandbox(t, "0")
 		res := s.tektite("close-item", "auth-retry-3fa#01HZ3KB2", "--evidence", "retry-banner-shot-5de", "--json")
 		if res.code != 0 {
 			t.Fatalf("exit %d: %s", res.code, res.stderr)
 		}
-		var shown gapsDoc
+		var shown openItemsDoc
 		decode(t, s.tektite("show", "auth-retry-3fa", "--json").stdout, &shown)
 		if len(shown.OpenItems) != 2 || !shown.OpenItems[0].Closed || shown.OpenItems[0].Evidence != "retry-banner-shot-5de" {
 			t.Errorf("open items = %+v", shown.OpenItems)
@@ -97,7 +97,7 @@ func TestCLI_CloseGap(t *testing.T) {
 	})
 
 	t.Run("The old command still works for now", func(t *testing.T) {
-		s := gapSandbox(t, "0")
+		s := openItemSandbox(t, "0")
 		res := s.tektite("close-gap", "auth-retry-3fa#01HZ3KB2", "--evidence", "retry-banner-shot-5de")
 		if res.code != 0 || !strings.Contains(res.stderr, "close-gap is deprecated") {
 			t.Errorf("result = %+v", res)
@@ -113,7 +113,7 @@ func TestCLI_CloseGap(t *testing.T) {
 	})
 
 	t.Run("Output uses the new names", func(t *testing.T) {
-		s := gapSandbox(t, "0")
+		s := openItemSandbox(t, "0")
 		if out := s.tektite("show", "auth-retry-3fa").stdout; !strings.Contains(out, "open item 01HZ3KB2") || strings.Contains(out, "gap 01HZ3KB2") {
 			t.Errorf("show =\n%s", out)
 		}

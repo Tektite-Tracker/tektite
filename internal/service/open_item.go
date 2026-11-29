@@ -40,6 +40,14 @@ func (s *Service) CloseItem(in CloseItemInput) (*Appended, error) {
 	}})
 }
 
+func (s *Service) CloseGap(in CloseItemInput) (*Appended, error) {
+	res, err := s.CloseItem(in)
+	if err == nil {
+		res.Warnings = append(res.Warnings, parse.Deprecated("close-gap is deprecated, use close-item"))
+	}
+	return res, err
+}
+
 func openItemID(c context, blockID string) (string, error) {
 	closed := c.snap.ClosedBlocks(c.nf.Ref)
 	for _, b := range c.nf.Node.Blocks {
