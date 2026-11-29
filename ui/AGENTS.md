@@ -33,3 +33,7 @@ Lingui with source locale `en` and locales `en` and `es`. `src/shared/i18n/` own
 ## Design tokens
 
 `src/shared/styles/tokens.scss` defines colors, spacing, type scale, radii, shadows and z-index as CSS custom properties on `:root`. Light is the default, dark follows `prefers-color-scheme`, and `data-theme="light"` or `data-theme="dark"` on `<html>` overrides it. Component styles use `var(--...)` only, never raw colors or sizes. `_mixins.scss` has `focus-ring`, `visually-hidden` and the mobile-first breakpoints `from-tablet` and `from-desktop`; import it with `@use '@/shared/styles/mixins'`.
+
+## Primitives
+
+`src/shared/components/<Name>/` holds thin React Aria Components wrappers, each with its own `.module.scss`: `Button`, `ListBox`, `Menu`, `Dialog`, `Tabs`, `Combobox` and the `Popover` they share. They take no `className`; state styling hangs off React Aria's data attributes (`data-hovered`, `data-pressed`, `data-selected`, `data-focus-visible`) and uses the design tokens only. Add a primitive when a screen needs it, not before.

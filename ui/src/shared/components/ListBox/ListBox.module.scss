@@ -1,0 +1,32 @@
+@use '@/shared/styles/mixins';
+
+.listbox {
+  display: grid;
+  padding: var(--space-1);
+  outline: none;
+}
+
+.item {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  outline: none;
+
+  &[data-hovered],
+  &[data-focused] {
+    background: var(--color-surface-hover);
+  }
+
+  &[data-selected] {
+    background: var(--color-surface-selected);
+  }
+
+  &[data-focus-visible] {
+    @include mixins.focus-ring;
+    outline-offset: -2px;
+  }
+
+  &[data-disabled] {
+    opacity: 0.5;
+  }
+}
