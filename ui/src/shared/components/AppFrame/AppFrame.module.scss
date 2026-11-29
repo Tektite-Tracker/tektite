@@ -1,0 +1,150 @@
+@use '@/shared/styles/mixins';
+
+$sidebar-width: 16rem;
+$detail-width: 24rem;
+
+.frame {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'header'
+    'main'
+    'footer';
+  height: 100dvh;
+
+  &[data-drawer-open]::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-overlay);
+    background: var(--color-overlay);
+  }
+
+  @include mixins.from-desktop {
+    grid-template-columns: $sidebar-width minmax(0, 1fr);
+    grid-template-areas:
+      'sidebar header'
+      'sidebar main'
+      'sidebar footer';
+
+    &:has(.detail) {
+      grid-template-columns: $sidebar-width minmax(0, 1fr) $detail-width;
+      grid-template-areas:
+        'sidebar header header'
+        'sidebar main detail'
+        'sidebar footer footer';
+    }
+
+    &:not(:has(.sidebar)) {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        'header'
+        'main'
+        'footer';
+    }
+
+    &:not(:has(.sidebar)):has(.detail) {
+      grid-template-columns: minmax(0, 1fr) $detail-width;
+      grid-template-areas:
+        'header header'
+        'main detail'
+        'footer footer';
+    }
+  }
+}
+
+.skip {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: var(--z-tooltip);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+    @include mixins.focus-ring;
+  }
+}
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: var(--z-modal);
+  width: min($sidebar-width, 85vw);
+  overflow: auto;
+  border-right: 1px solid var(--color-border);
+  background: var(--color-surface);
+  visibility: hidden;
+  transform: translateX(-100%);
+  transition:
+    transform 0.2s ease,
+    visibility 0.2s;
+
+  .frame[data-drawer-open] & {
+    visibility: visible;
+    transform: none;
+  }
+
+  @include mixins.from-desktop {
+    position: static;
+    grid-area: sidebar;
+    width: auto;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+}
+
+.header {
+  grid-area: header;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header > [aria-controls] {
+  @include mixins.from-desktop {
+    display: none;
+  }
+}
+
+.main {
+  grid-area: main;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-4);
+  outline: none;
+
+  @include mixins.from-tablet {
+    padding: var(--space-5);
+  }
+}
+
+.detail {
+  grid-area: detail;
+  display: none;
+  overflow: auto;
+  border-left: 1px solid var(--color-border);
+  background: var(--color-surface);
+
+  @include mixins.from-desktop {
+    display: block;
+  }
+}
+
+.footer {
+  grid-area: footer;
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
