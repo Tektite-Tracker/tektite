@@ -1,0 +1,1 @@
+ui: lint, lint:styles, typecheck, test (23 passed), build pass. Vitest: parseSettings (Choosing a theme, Choosing a language). A temporary Playwright spec, not committed, passed: dark theme and Spanish picked in the dialog survive a reload, and the palette switches theme in Spanish.

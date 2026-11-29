@@ -10,9 +10,10 @@ type Props = {
   badges?: Partial<Record<ScreenPath, number>>;
   collapsed: boolean;
   onToggleCollapsed: () => void;
+  onOpenSettings: () => void;
 };
 
-export function Sidebar({ title, badges = {}, collapsed, onToggleCollapsed }: Props) {
+export function Sidebar({ title, badges = {}, collapsed, onToggleCollapsed, onOpenSettings }: Props) {
   const { t, i18n } = useLingui();
   const toggleLabel = collapsed ? t`Expand the sidebar` : t`Collapse the sidebar`;
 
@@ -34,6 +35,10 @@ export function Sidebar({ title, badges = {}, collapsed, onToggleCollapsed }: Pr
           );
         })}
       </ul>
+      <Button onPress={onOpenSettings}>
+        <Icon name="settings" />
+        <span className={styles.label}>{t`Settings`}</span>
+      </Button>
       <Button onPress={onToggleCollapsed} aria-expanded={!collapsed}>
         {toggleLabel}
       </Button>

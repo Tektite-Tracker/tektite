@@ -8,6 +8,8 @@ import { AppFrame } from '@/shared/components/AppFrame/AppFrame';
 import { CommandPalette } from '@/shared/commands/CommandPalette';
 import { useCommandHotkey } from '@/shared/commands/useCommandHotkey';
 import { StatusBar } from '@/shared/connection/StatusBar';
+import { SettingsDialog } from '@/shared/settings/SettingsDialog';
+import { useSettingsCommands } from '@/shared/settings/useSettingsCommands';
 import { Sidebar } from '@/shared/navigation/Sidebar';
 import { useCollapsed } from '@/shared/navigation/useCollapsed';
 import { useScreenCommands } from '@/shared/navigation/useScreenCommands';
@@ -25,6 +27,9 @@ export function Shell() {
     setPaletteOpen(open);
     if (!open) setQuery('');
   }, []);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const openSettings = useCallback(() => setSettingsOpen(true), []);
+  useSettingsCommands(openSettings);
   useCommandHotkey(toggleCommandPalette);
   useScreenCommands();
   const nodeResults = useNodeSearch(query, paletteOpen);
@@ -35,11 +40,12 @@ export function Shell() {
     <AppFrame
       closeOn={pathname}
       sidebarCollapsed={collapsed}
-      sidebar={<Sidebar title={status.data?.repository ?? ''} badges={{ '/inbox': inbox }} collapsed={collapsed} onToggleCollapsed={toggleCollapsed} />}
+      sidebar={<Sidebar title={status.data?.repository ?? ''} badges={{ '/inbox': inbox }} collapsed={collapsed} onToggleCollapsed={toggleCollapsed} onOpenSettings={openSettings} />}
       footer={<StatusBar />}
       header={Header && headerMatch ? <Header params={headerMatch.params as Record<string, string>} /> : null}
     >
       <Outlet />
+      <SettingsDialog open={settingsOpen} onOpenChange={setSettingsOpen} />
       <CommandPalette open={paletteOpen} onOpenChange={changePaletteOpen} query={query} onQueryChange={setQuery} extra={nodeResults} />
     </AppFrame>
   );

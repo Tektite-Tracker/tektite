@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseApiError, parseChange, parseUnifiedDiff, splitWikilinks } from './parsers';
+import { parseApiError, parseChange, parseSettings, parseUnifiedDiff, splitWikilinks } from './parsers';
 
 describe('parseChange', () => {
   it('A file changes on disk', () => {
@@ -49,5 +49,18 @@ describe('parseUnifiedDiff', () => {
     ]);
     expect(parseUnifiedDiff('@@ -1 +1 @@\n----\n++++')).toEqual([{ kind: 'hunk', text: '@@ -1 +1 @@' }, { kind: 'remove', text: '---' }, { kind: 'add', text: '+++' }]);
     expect(parseUnifiedDiff('')).toEqual([]);
+  });
+});
+
+describe('parseSettings', () => {
+  it('Choosing a theme', () => {
+    expect(parseSettings(null)).toEqual({ theme: 'system', density: 'comfortable', locale: 'en' });
+    expect(parseSettings('{"theme":"dark","density":"compact","locale":"es"}')).toEqual({ theme: 'dark', density: 'compact', locale: 'es' });
+  });
+
+  it('Choosing a language', () => {
+    expect(parseSettings('{"theme":"neon","locale":"fr"}')).toEqual({ theme: 'system', density: 'comfortable', locale: 'en' });
+    expect(parseSettings('not json')).toEqual({ theme: 'system', density: 'comfortable', locale: 'en' });
+    expect(parseSettings('[1]')).toEqual({ theme: 'system', density: 'comfortable', locale: 'en' });
   });
 });

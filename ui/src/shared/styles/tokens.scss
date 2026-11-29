@@ -48,3 +48,10 @@
 :root[data-theme='dark'] {
   @include themes.dark-colors;
 }
+
+:root[data-density='compact'] {
+  --space-2: 0.375rem;
+  --space-3: 0.5rem;
+  --space-4: 0.75rem;
+  --space-5: 1rem;
+}
