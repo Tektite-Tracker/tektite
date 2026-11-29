@@ -38,6 +38,10 @@ Lingui with source locale `en` and locales `en` and `es`. `src/shared/i18n/` own
 
 `src/shared/styles/tokens.scss` defines colors, spacing, type scale, radii, shadows and z-index as CSS custom properties on `:root`. Light is the default, dark follows `prefers-color-scheme`, and `data-theme="light"` or `data-theme="dark"` on `<html>` overrides it. Component styles use `var(--...)` only, never raw colors or sizes. `_mixins.scss` has `focus-ring`, `visually-hidden` and the mobile-first breakpoints `from-tablet` and `from-desktop`; import it with `@use '@/shared/styles/mixins'`.
 
+## Footer
+
+`shared/connection/StatusBar` fills the frame's footer slot with the connection state, the live or paused state of the change stream, the actor the server acts as and the API version. `ConnectionGate` provides the stream state through `shared/changes/updatesContext` (`useUpdates`), and `useSession` returns the actor, the API version and `isHuman` for screens that must disable human-only actions with a reason.
+
 ## Markdown and diffs
 
 `shared/components/Markdown` renders a node body with react-markdown and GFM. Raw HTML is shown as text, never run, and unsafe URLs are dropped. `[[target]]`, `[[target|label]]` and `[[target#anchor]]` in prose (not in code) become wikilinks that the caller renders through `renderWikilink`, so shared stays free of node routing. `shared/components/DiffView` shows the unified diff string the API returns line by line (added, removed, context, hunk), parsed by `parseUnifiedDiff` in `shared/utils/parsers.ts`.

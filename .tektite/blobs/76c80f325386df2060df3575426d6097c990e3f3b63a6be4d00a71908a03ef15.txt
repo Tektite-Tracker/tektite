@@ -1,0 +1,1 @@
+ui: lint, lint:styles, typecheck, test (21 passed), build pass. Vitest scenario: The server acts as a non-human actor (isHumanActor). The footer reads the updates paused state from useChangeStream through a context.

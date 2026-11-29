@@ -1,6 +1,7 @@
 import { Trans } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
 import { supportedApiVersion } from '@/shared/utils/predicates';
+import { UpdatesContext } from '@/shared/changes/updatesContext';
 import { useChangeStream } from '@/shared/changes/useChangeStream';
 import styles from './ConnectionGate.module.scss';
 import { useConnection } from './useConnection';
@@ -17,8 +18,8 @@ function Incompatible({ serverVersion }: { serverVersion: string }) {
 }
 
 function Live({ children }: { children: ReactNode }) {
-  useChangeStream();
-  return children;
+  const updates = useChangeStream();
+  return <UpdatesContext.Provider value={updates}>{children}</UpdatesContext.Provider>;
 }
 
 export function ConnectionGate({ children }: { children: ReactNode }) {

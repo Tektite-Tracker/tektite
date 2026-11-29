@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isAffectedByChange, isCompatibleApiVersion, isInteractiveTarget, isPaletteHotkey, isTypingTarget } from './predicates';
+import { isAffectedByChange, isCompatibleApiVersion, isHumanActor, isInteractiveTarget, isPaletteHotkey, isTypingTarget } from './predicates';
 
 describe('isCompatibleApiVersion', () => {
   it('The server speaks an incompatible API version', () => {
@@ -41,5 +41,13 @@ describe('isTypingTarget', () => {
   it('Opening and leaving a row', () => {
     expect(isInteractiveTarget({ tagName: 'DIV', closest: () => ({}) })).toBe(true);
     expect(isInteractiveTarget({ tagName: 'BODY', closest: () => null })).toBe(false);
+  });
+});
+
+describe('isHumanActor', () => {
+  it('The server acts as a non-human actor', () => {
+    expect(isHumanActor('human:ana')).toBe(true);
+    expect(isHumanActor('agent:claude')).toBe(false);
+    expect(isHumanActor('')).toBe(false);
   });
 });
