@@ -139,6 +139,24 @@ func TestCLI_Claims(t *testing.T) {
 		}
 	})
 
+	t.Run("Lease start and length", func(t *testing.T) {
+		s := claimSandbox(t)
+		s.actorEvent("auth-retry-3fa", e1, "claim", "agent:a", "2026-11-27T11:50:00Z", "ttl: 30m\n")
+		var doc struct {
+			Claim struct {
+				Holder     string `json:"holder"`
+				StartedAt  string `json:"started_at"`
+				TTLSeconds int    `json:"ttl_seconds"`
+				ExpiresAt  string `json:"expires_at"`
+			} `json:"claim"`
+		}
+		decode(t, s.tektite("show", "auth-retry-3fa", "--json").stdout, &doc)
+		c := doc.Claim
+		if c.Holder != "agent:a" || c.StartedAt != "2026-11-27T11:50:00Z" || c.TTLSeconds != 1800 || c.ExpiresAt != "2026-11-27T12:20:00Z" {
+			t.Errorf("claim = %+v", c)
+		}
+	})
+
 	t.Run("Show and ls display the current claim", func(t *testing.T) {
 		s := claimSandbox(t)
 		s.actorEvent("auth-retry-3fa", e1, "claim", "agent:a", "2026-11-27T11:50:00Z", "ttl: 30m\n")
