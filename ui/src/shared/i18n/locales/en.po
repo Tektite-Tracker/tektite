@@ -7,29 +7,99 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+#: src/routes/activity.tsx
+#: src/shared/navigation/screens.ts
+msgid "Activity"
+msgstr "Activity"
+
+#: src/routes/agents.tsx
+#: src/shared/navigation/screens.ts
+msgid "Agents"
+msgstr "Agents"
+
+#: src/routes/board.tsx
+#: src/shared/navigation/screens.ts
+msgid "Board"
+msgstr "Board"
+
 #: src/shared/connection/ConnectionGate.tsx
 msgid "Check that tektite serve is running, then retry."
 msgstr "Check that tektite serve is running, then retry."
+
+#: src/shared/navigation/Sidebar.tsx
+msgid "Collapse the sidebar"
+msgstr "Collapse the sidebar"
 
 #: src/shared/connection/ConnectionGate.tsx
 msgid "Connecting to the server"
 msgstr "Connecting to the server"
 
+#: src/routes/evidence.tsx
+#: src/shared/navigation/screens.ts
+msgid "Evidence"
+msgstr "Evidence"
+
+#: src/shared/navigation/Sidebar.tsx
+msgid "Expand the sidebar"
+msgstr "Expand the sidebar"
+
+#: src/routes/gaps.tsx
+#: src/shared/navigation/screens.ts
+msgid "Gaps"
+msgstr "Gaps"
+
+#: src/routes/-NotFound.tsx
+msgid "Go to the Inbox"
+msgstr "Go to the Inbox"
+
+#: src/routes/health.tsx
+#: src/shared/navigation/screens.ts
+msgid "Health"
+msgstr "Health"
+
+#: src/routes/inbox.tsx
+#: src/shared/navigation/screens.ts
+msgid "Inbox"
+msgstr "Inbox"
+
 #: src/shared/components/AppFrame/AppFrame.tsx
 msgid "Menu"
 msgstr "Menu"
+
+#: src/routes/my-work.tsx
+#: src/shared/navigation/screens.ts
+msgid "My work"
+msgstr "My work"
+
+#: src/routes/-NotFound.tsx
+msgid "Nothing matches this address."
+msgstr "Nothing matches this address."
+
+#: src/routes/-NotFound.tsx
+msgid "Page not found"
+msgstr "Page not found"
+
+#: src/routes/policy.tsx
+#: src/shared/navigation/screens.ts
+msgid "Policy"
+msgstr "Policy"
 
 #: src/shared/connection/ConnectionGate.tsx
 msgid "Retry"
 msgstr "Retry"
 
+#: src/shared/navigation/Sidebar.tsx
+msgid "Screens"
+msgstr "Screens"
+
 #: src/shared/components/AppFrame/AppFrame.tsx
 msgid "Skip to content"
 msgstr "Skip to content"
 
-#: src/routes/index.tsx
-msgid "tektite"
-msgstr "tektite"
+#: src/routes/specs.tsx
+#: src/shared/navigation/screens.ts
+msgid "Specs"
+msgstr "Specs"
 
 #: src/shared/connection/ConnectionGate.tsx
 msgid "The server is unreachable"
@@ -46,3 +116,13 @@ msgstr "This server speaks an incompatible API version"
 #: src/shared/connection/ConnectionGate.tsx
 msgid "Update tektite or the UI."
 msgstr "Update tektite or the UI."
+
+#: src/routes/views.tsx
+#: src/shared/navigation/screens.ts
+msgid "Views"
+msgstr "Views"
+
+#: src/routes/work.tsx
+#: src/shared/navigation/screens.ts
+msgid "Work"
+msgstr "Work"
