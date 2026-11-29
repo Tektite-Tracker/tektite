@@ -162,23 +162,23 @@ Feature: Evidence
       Then the command exits with code 2
       And no evidence node is created
 
-  Rule: Evidence closes gaps and gates completion
+  Rule: Evidence closes open items and gates completion
 
-    Scenario: Evidence can close a gap block
-      Given a gap block "01HZ3KB2" and an evidence node targeting it
-      When an actor runs `tektite close-gap auth-retry-3fa#01HZ3KB2 --evidence retry-banner-shot-5de`
+    Scenario: Evidence can close an open item
+      Given an open item "01HZ3KB2" and an evidence node targeting it
+      When an actor runs `tektite close-item auth-retry-3fa#01HZ3KB2 --evidence retry-banner-shot-5de`
       Then a close event is appended referencing the evidence
-      And the block is shown as closed
+      And the item is shown as closed
 
-    Scenario: Failing evidence cannot close a gap block
-      Given a gap block "01HZ3KB2" and an evidence node with exit code 1
-      When an actor runs `tektite close-gap` with that evidence
+    Scenario: Failing evidence cannot close an open item
+      Given an open item "01HZ3KB2" and an evidence node with exit code 1
+      When an actor runs `tektite close-item` with that evidence
       Then the command exits with code 2
       And no event is appended
 
-    Scenario: Only an open gap block of the node can be closed
-      Given a node with an already closed gap block and a checklist item that is not a gap
-      When an actor runs `tektite close-gap` on either block or on an unknown block id
+    Scenario: Only an open item of the node can be closed
+      Given a node with an already closed open item and a checklist item that is not an open item
+      When an actor runs `tektite close-item` on either item or on an unknown block id
       Then the command exits with code 2
       And no event is appended
 

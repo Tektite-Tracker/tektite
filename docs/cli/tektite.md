@@ -21,7 +21,8 @@ tektite [flags]
 * [tektite attach-evidence](tektite_attach-evidence.md)	 - Attach a file or stdin as evidence to a node
 * [tektite check](tektite_check.md)	 - Report problems in the repository
 * [tektite claim](tektite_claim.md)	 - Claim a node with an expiring lease
-* [tektite close-gap](tektite_close-gap.md)	 - Close a gap block with evidence
+* [tektite close-gap](tektite_close-gap.md)	 - Deprecated alias of close-item
+* [tektite close-item](tektite_close-item.md)	 - Close an open item with evidence
 * [tektite context](tektite_context.md)	 - Build a prompt-ready context bundle for a node
 * [tektite diff](tektite_diff.md)	 - Show a unified diff between two revisions of a plan
 * [tektite docs](tektite_docs.md)	 - List documentation topics or print one

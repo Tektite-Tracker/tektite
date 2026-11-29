@@ -11,8 +11,8 @@ gates:
   - name: tickets require passing evidence before done
     rule: passing-evidence
     kinds: [ticket]
-  - name: no open gaps before done
-    rule: no-open-gaps
+  - name: no open items before done
+    rule: no-open-items
     kinds: [ticket]
 ---
 ```
@@ -47,14 +47,14 @@ hint: attach passing evidence with `tektite attach-evidence`; a human can pass -
 $ tektite attach-evidence add-backoff-1ej --run "go test ./..." --claim "backoff tests pass"
 ```
 
-## no-open-gaps
+## no-open-items
 
-Gaps are what was left open. Close them before done.
+Open items are the checklist items and gap nodes left open. Close them before done. The old rule name `no-open-gaps` is still accepted and `tektite check` notes that it should be renamed.
 
 ```console
 $ tektite set-status add-backoff-1ej done
 tektite: set-status on add-backoff-1ej is blocked by policy
-  gate "no open gaps before done": add-backoff-1ej has 1 open gap(s)
+  gate "no open items before done": add-backoff-1ej has 1 open item(s)
     - cover-timeouts-4v3: Cover timeouts
 $ tektite set-status cover-timeouts-4v3 done
 ```

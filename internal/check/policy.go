@@ -28,6 +28,9 @@ func (c *run) policy() {
 	if err != nil || p == nil {
 		return
 	}
+	if p.Renamed {
+		c.add(parse.SeverityNote, parse.CodeDeprecatedName, p.Path, 0, `policy rule "no-open-gaps" is now "no-open-items", rename it`)
+	}
 	env := &policy.Env{Snap: c.snap, Graph: c.graph}
 	for _, nf := range c.snap.Nodes {
 		paths := map[*parse.Event]string{}

@@ -23,6 +23,9 @@ func (s *Service) loadPolicy() (*policy.Policy, []parse.Diagnostic, error) {
 	if err != nil {
 		return nil, nil, fmt.Errorf("load policy: %w", err)
 	}
+	if p != nil && p.Renamed {
+		return p, []parse.Diagnostic{{Code: parse.CodeDeprecatedName, Severity: parse.SeverityNote, Message: `policy rule "no-open-gaps" is now "no-open-items", rename it`}}, nil
+	}
 	return p, nil, nil
 }
 

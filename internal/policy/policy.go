@@ -23,15 +23,16 @@ const (
 
 	RuleApproval = "plan-approval"
 	RuleEvidence = "passing-evidence"
+	RuleNoItems  = "no-open-items"
 	RuleNoGaps   = "no-open-gaps"
 )
 
-var rules = map[string]bool{RuleApproval: true, RuleEvidence: true, RuleNoGaps: true}
+var rules = map[string]bool{RuleApproval: true, RuleEvidence: true, RuleNoItems: true, RuleNoGaps: true}
 
 var hints = map[string]string{
 	RuleApproval: "ask a human to run `tektite approve` on the plan",
 	RuleEvidence: "attach passing evidence with `tektite attach-evidence`",
-	RuleNoGaps:   "close the open gaps",
+	RuleNoItems:  "close the open items",
 }
 
 func Hint(rule string) string {
@@ -49,6 +50,7 @@ type Policy struct {
 	Version int    `yaml:"version" json:"version"`
 	Gates   []Gate `yaml:"gates" json:"gates"`
 	Path    string `yaml:"-" json:"path"`
+	Renamed bool   `yaml:"-" json:"-"`
 }
 
 type MalformedError struct {
@@ -110,11 +112,15 @@ func Parse(src []byte) (*Policy, *MalformedError) {
 		case strings.TrimSpace(g.Name) == "":
 			return nil, &MalformedError{Msg: fmt.Sprintf("gate %d has no name", i+1)}
 		case !rules[g.Rule]:
-			return nil, &MalformedError{Msg: fmt.Sprintf("gate %q has unknown rule %q, expected one of %s, %s, %s", g.Name, g.Rule, RuleApproval, RuleEvidence, RuleNoGaps)}
+			return nil, &MalformedError{Msg: fmt.Sprintf("gate %q has unknown rule %q, expected one of %s, %s, %s", g.Name, g.Rule, RuleApproval, RuleEvidence, RuleNoItems)}
 		case seen[g.Name]:
 			return nil, &MalformedError{Msg: fmt.Sprintf("gate name %q is used twice", g.Name)}
 		}
 		seen[g.Name] = true
+		if g.Rule == RuleNoGaps {
+			p.Gates[i].Rule = RuleNoItems
+			p.Renamed = true
+		}
 	}
 	return &p, nil
 }

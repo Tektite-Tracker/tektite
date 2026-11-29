@@ -16,7 +16,7 @@ Feature: MCP server
     Scenario: Listing the tools
       When a client sends "tools/list"
       Then every tool has a name, a description and an object input schema
-      And the tools cover show, ls, next, context, check, new, set-status, note, link, unlink, claim, heartbeat, release, approve, revise, attach-evidence, rerun, close-gap and policy explain
+      And the tools cover show, ls, next, context, check, new, set-status, note, link, unlink, claim, heartbeat, release, approve, revise, attach-evidence, rerun, close-item and policy explain
 
     Scenario: Unknown methods and malformed input are rejected
       When a client sends a method the server does not know

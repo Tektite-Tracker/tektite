@@ -315,7 +315,8 @@ func (a *app) newRoot() *cobra.Command {
 		a.policyCmd(),
 		a.noteCmd(),
 		a.mcpCmd(),
-		a.closeGapCmd(),
+		a.closeItemCmd("close-item", "Close an open item with evidence", false),
+		a.closeItemCmd("close-gap", "Deprecated alias of close-item", true),
 		a.linkCmd("link", "Add a link to a node"),
 		a.linkCmd("unlink", "Remove a link from a node"),
 	)

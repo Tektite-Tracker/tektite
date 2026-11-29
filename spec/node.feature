@@ -235,10 +235,10 @@ Feature: Nodes
       Then the block exists with no id
       And `tektite fmt` offers to assign it one
 
-    Scenario: A hand-written GAPS.md list is treated like gap blocks
+    Scenario: A hand-written GAPS.md list is treated like open items
       Given a node body with a section "## Gaps" containing checklist items
       When the node is parsed
-      Then each item is available as a gap block
+      Then each item is available as an open item
 
     Scenario: Wikilinks in prose are recognised as links
       Given a node body containing "see [[auth-retry-3fa]] for the retry logic"
@@ -251,15 +251,15 @@ Feature: Nodes
       Then a warning names the node and the unresolved reference
       And reads of the node still succeed
 
-    Scenario: The g marker is the only gap marker
+    Scenario: The g marker is the only open item marker
       Given a node body containing "- [ ] <!-- g:01HZ3KB2 --> missing retry" and "- [ ] <!-- t:01HZ3KB3 --> plain task"
       When the node is parsed
-      Then only the block with the "g" marker is a gap
+      Then only the block with the "g" marker is an open item
 
-    Scenario: A Gaps section ends at the next heading of the same or higher level
+    Scenario: An open items section ends at the next heading of the same or higher level
       Given a "## Gaps" section followed by "### Detail", then "## Notes"
       When the node is parsed
-      Then checklist items under "## Gaps" and "### Detail" are gaps
+      Then checklist items under "## Gaps" and "### Detail" are open items
       And checklist items under "## Notes" are not
 
     Scenario: Only checklist items are blocks

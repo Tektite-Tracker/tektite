@@ -26,7 +26,7 @@ Feature: Events
         | unlink     | rel, target               |                     | removes a link                                  |
         | revision   | number                    |                     | sets a new plan body from the event body        |
         | attach     | evidence                  | block               | attaches an evidence node to the node or block  |
-        | close      | block                     | evidence            | marks a gap or checklist block as closed        |
+        | close      | block                     | evidence            | marks an open item or checklist block as closed  |
         | approve    | revision                  |                     | approves a plan revision                        |
 
     Scenario: An override is a field on set-status, not a separate type

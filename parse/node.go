@@ -64,6 +64,9 @@ func ParseNode(name string, src []byte) (*Node, []Diagnostic) {
 	res := parseBody(text, sp.bodyLine)
 	n.Body = strings.TrimSpace(string(body))
 	n.Blocks, n.Links = res.blocks, mergeLinks(fmLinks, res.links)
+	if res.legacyGaps > 0 {
+		diags = append(diags, diag(CodeDeprecatedName, `the "## Gaps" section is now "## Open items", rename it`, res.legacyGaps, ""))
+	}
 	if n.Blocks == nil {
 		n.Blocks = []Block{}
 	}
