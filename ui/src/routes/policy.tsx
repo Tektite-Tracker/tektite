@@ -1,10 +1,8 @@
-import { Trans } from '@lingui/react/macro';
 import { createFileRoute } from '@tanstack/react-router';
+import { parsePolicySearch } from '@/domains/policy/utils/parsers';
+import { PolicyPage } from './-PolicyPage';
 
 export const Route = createFileRoute('/policy')({
-  component: () => (
-    <h1>
-      <Trans>Policy</Trans>
-    </h1>
-  ),
+  validateSearch: parsePolicySearch,
+  component: PolicyPage,
 });

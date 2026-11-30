@@ -7,6 +7,10 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+#: src/domains/policy/components/GateCard.tsx
+msgid " Missing: {missing}"
+msgstr " Missing: {missing}"
+
 #: src/domains/specs/components/SpecRow.tsx
 msgid "{awaiting} awaiting approval"
 msgstr "{awaiting} awaiting approval"
@@ -80,6 +84,10 @@ msgstr "Add a link"
 msgid "Add a note"
 msgstr "Add a note"
 
+#: src/routes/-PolicyPage.tsx
+msgid "Add gates to .tektite/policy.md to enforce rules."
+msgstr "Add gates to .tektite/policy.md to enforce rules."
+
 #: src/domains/nodes/components/LinkForm.tsx
 msgid "Add link"
 msgstr "Add link"
@@ -120,6 +128,14 @@ msgstr "API {apiVersion}"
 #: src/domains/shell/hooks/useSettingsCommands.ts
 msgid "appearance"
 msgstr "appearance"
+
+#: src/domains/policy/components/GateCard.tsx
+msgid "Applies to {kinds}"
+msgstr "Applies to {kinds}"
+
+#: src/domains/policy/components/GateCard.tsx
+msgid "Applies to every kind"
+msgstr "Applies to every kind"
 
 #: src/routes/-InboxPage.tsx
 msgid "Approval"
@@ -189,6 +205,10 @@ msgstr "Blocks {blocked}"
 msgid "Blocks {blocked} from done"
 msgstr "Blocks {blocked} from done"
 
+#: src/domains/policy/components/GateCard.tsx
+msgid "Blocks {blocks}"
+msgstr "Blocks {blocks}"
+
 #: src/domains/gaps/components/GapDetail.tsx
 #: src/domains/specs/components/SpecOverview.tsx
 msgid "Blocks nothing"
@@ -198,6 +218,10 @@ msgstr "Blocks nothing"
 #: src/routes/-BoardPage.tsx
 msgid "Board"
 msgstr "Board"
+
+#: src/routes/-PolicyPage.tsx
+msgid "Check a node (reference)"
+msgstr "Check a node (reference)"
 
 #: src/domains/shell/components/ConnectionGate.tsx
 msgid "Check that tektite serve is running, then retry."
@@ -273,7 +297,7 @@ msgstr "Connected"
 msgid "Connecting to the server"
 msgstr "Connecting to the server"
 
-#: src/domains/nodes/components/NodeSide.tsx
+#: src/shared/components/CopyPath/CopyPath.tsx
 msgid "Copy path"
 msgstr "Copy path"
 
@@ -393,6 +417,7 @@ msgid "Failing gates"
 msgstr "Failing gates"
 
 #: src/domains/nodes/components/GateList.tsx
+#: src/domains/policy/components/GateCard.tsx
 msgid "Fails"
 msgstr "Fails"
 
@@ -447,6 +472,7 @@ msgstr "Gaps and open items"
 
 #: src/domains/inbox/components/InboxDetail.tsx
 #: src/domains/nodes/components/NodeSide.tsx
+#: src/routes/-PolicyPage.tsx
 msgid "Gates"
 msgstr "Gates"
 
@@ -526,6 +552,10 @@ msgstr "Labels"
 #: src/domains/work/components/WorkFilters.tsx
 msgid "Labels (comma separated)"
 msgstr "Labels (comma separated)"
+
+#: src/domains/policy/components/GateCard.tsx
+msgid "Labels {labels}"
+msgstr "Labels {labels}"
 
 #: src/domains/shell/components/SettingsDialog.tsx
 msgid "Language"
@@ -667,6 +697,7 @@ msgstr "No evidence yet"
 
 #: src/domains/inbox/components/InboxDetail.tsx
 #: src/domains/nodes/components/NodeSide.tsx
+#: src/routes/-PolicyPage.tsx
 msgid "No gates apply"
 msgstr "No gates apply"
 
@@ -833,8 +864,13 @@ msgid "Parent"
 msgstr "Parent"
 
 #: src/domains/nodes/components/GateList.tsx
+#: src/domains/policy/components/GateCard.tsx
 msgid "Passes"
 msgstr "Passes"
+
+#: src/domains/policy/components/GateCard.tsx
+msgid "Passes for this node"
+msgstr "Passes for this node"
 
 #: src/domains/agents/components/AgentCard.tsx
 #: src/domains/evidence/components/EvidenceFilters.tsx
@@ -868,9 +904,17 @@ msgid "Plans and tickets"
 msgstr "Plans and tickets"
 
 #: src/domains/shell/hooks/useScreens.ts
-#: src/routes/policy.tsx
+#: src/routes/-PolicyPage.tsx
 msgid "Policy"
 msgstr "Policy"
+
+#: src/routes/-PolicyPage.tsx
+msgid "Policy is read only here; edit the file in your repository."
+msgstr "Policy is read only here; edit the file in your repository."
+
+#: src/routes/-PolicyPage.tsx
+msgid "Policy problems"
+msgstr "Policy problems"
 
 #: src/routes/-HealthPage.tsx
 msgid "Policy violations"
