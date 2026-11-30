@@ -79,7 +79,6 @@ export function MyWorkDetail({ row, now }: { row: WorkRow; now: number }) {
               }
               fieldLabel={t`Reason`}
               submitLabel={t`Release the lease`}
-              requiredMessage={t`A reason is required`}
               pending={release.isPending}
               error={release.error}
               onSubmit={(reason, close) =>

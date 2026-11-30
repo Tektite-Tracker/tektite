@@ -7,7 +7,6 @@ type Props = {
   label: string;
   fieldLabel: string;
   submitLabel: string;
-  requiredMessage: string;
   pending: boolean;
   error: unknown;
   autoFocus?: boolean;
@@ -15,17 +14,7 @@ type Props = {
   onSubmit: (text: string, reset: () => void) => void;
 };
 
-export function TextActionForm({
-  label,
-  fieldLabel,
-  submitLabel,
-  requiredMessage,
-  pending,
-  error,
-  autoFocus,
-  intro,
-  onSubmit,
-}: Props) {
+export function TextActionForm({ label, fieldLabel, submitLabel, pending, error, autoFocus, intro, onSubmit }: Props) {
   const submit = (values: unknown, reset: () => void) => {
     const text = parseTextForm(values);
     if (text !== null) onSubmit(text, reset);
@@ -34,7 +23,7 @@ export function TextActionForm({
   return (
     <ActionForm label={label} submitLabel={submitLabel} pending={pending} error={error} onSubmit={submit}>
       {intro}
-      <TextField name="text" label={fieldLabel} validate={validateRequired(requiredMessage)} autoFocus={autoFocus} />
+      <TextField name="text" label={fieldLabel} validate={validateRequired} autoFocus={autoFocus} />
     </ActionForm>
   );
 }

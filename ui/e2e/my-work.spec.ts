@@ -17,7 +17,7 @@ test('Force-releasing a lease', async ({ page }) => {
   await expect(dialog).toContainText('Release me');
   await expect(dialog).toContainText('agent:e2e');
   await dialog.getByRole('button', { name: 'Release the lease' }).click();
-  await expect(dialog.getByText('A reason is required')).toBeVisible();
+  await expect(dialog.getByText('This field is required')).toBeVisible();
   await dialog.getByLabel('Reason').fill('stuck agent');
   await dialog.getByRole('button', { name: 'Release the lease' }).click();
   await expect(agents.getByRole('option', { name: /Release me/ })).toHaveCount(0);

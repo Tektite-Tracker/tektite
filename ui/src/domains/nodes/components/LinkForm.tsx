@@ -32,7 +32,7 @@ export function LinkForm({ nodeRef }: { nodeRef: string }) {
           </Radio>
         ))}
       </RadioGroup>
-      <TextField name="target" label={t`Target`} validate={validateRequired(t`A target is required`)} />
+      <TextField name="target" label={t`Target`} validate={validateRequired} />
     </ActionForm>
   );
 }

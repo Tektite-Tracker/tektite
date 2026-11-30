@@ -108,7 +108,6 @@ function InboxDetailBody({ nodeRef, need, doc }: Props & { doc: ShowDoc }) {
             title={t`Override the gate`}
             fieldLabel={t`Reason`}
             submitLabel={t`Override and mark done`}
-            requiredMessage={t`A reason is required`}
             pending={override.isPending}
             error={override.error}
             onSubmit={(reason, close) =>

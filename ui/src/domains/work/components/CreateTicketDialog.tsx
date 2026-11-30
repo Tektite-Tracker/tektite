@@ -24,7 +24,6 @@ export function CreateTicketDialog({ open, onOpenChange, parent }: Props) {
       }
       fieldLabel={t`Title`}
       submitLabel={t`Create ticket`}
-      requiredMessage={t`A title is required`}
       pending={create.isPending}
       error={create.error}
       onSubmit={(title, close) =>

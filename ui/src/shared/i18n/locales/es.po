@@ -25,23 +25,6 @@ msgstr "quedan {left}"
 msgid "{target} (not found)"
 msgstr "{target} (no encontrado)"
 
-#: src/domains/nodes/components/NoteForm.tsx
-msgid "A note is required"
-msgstr "La nota es obligatoria"
-
-#: src/domains/inbox/components/InboxDetail.tsx
-#: src/domains/my-work/components/MyWorkDetail.tsx
-msgid "A reason is required"
-msgstr "Se requiere un motivo"
-
-#: src/domains/nodes/components/LinkForm.tsx
-msgid "A target is required"
-msgstr "El destino es obligatorio"
-
-#: src/domains/work/components/CreateTicketDialog.tsx
-msgid "A title is required"
-msgstr "Se requiere un título"
-
 #: src/domains/shell/components/StatusBar.tsx
 msgid "Acting as {actor}"
 msgstr "Actuando como {actor}"
@@ -669,6 +652,10 @@ msgstr "Tema: sistema"
 #: src/routes/-WorkPage.tsx
 msgid "There is no work yet"
 msgstr "Todavía no hay trabajo"
+
+#: src/shared/utils/form.ts
+msgid "This field is required"
+msgstr "Este campo es obligatorio"
 
 #: src/domains/nodes/components/NodeMarkdown.tsx
 msgid "This link points to a node that does not exist"

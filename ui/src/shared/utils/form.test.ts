@@ -1,6 +1,11 @@
 import * as z from 'zod';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { i18n } from '@/shared/i18n/i18n';
 import { fieldErrors, parseTextForm, requiredText, validateRequired } from './form';
+
+beforeAll(() => {
+  i18n.loadAndActivate({ locale: 'en', messages: {} });
+});
 
 const schema = z.object({ reason: requiredText });
 
@@ -18,7 +23,7 @@ describe('text form', () => {
     expect(parseTextForm({ text: ' hi ' })).toBe('hi');
     expect(parseTextForm({ text: ' ' })).toBeNull();
     expect(parseTextForm({})).toBeNull();
-    expect(validateRequired('needed')(' ')).toBe('needed');
-    expect(validateRequired('needed')('x')).toBeNull();
+    expect(validateRequired(' ')).toBe('This field is required');
+    expect(validateRequired('x')).toBeNull();
   });
 });

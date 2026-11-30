@@ -10,7 +10,6 @@ type Props = {
   intro?: ReactNode;
   fieldLabel: string;
   submitLabel: string;
-  requiredMessage: string;
   pending: boolean;
   error: unknown;
   onSubmit: (text: string, close: () => void) => void;
