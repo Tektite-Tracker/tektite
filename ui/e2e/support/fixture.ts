@@ -22,7 +22,9 @@ export const createFixtureRepo = (bin: string) => {
   const run = (actor: string, ...args: string[]) =>
     execFileSync(bin, ['--root', root, ...args], { env: { ...process.env, TKT_ACTOR: actor }, encoding: 'utf8' });
   const create = (kind: string, title: string, parent?: string, ...fields: string[]) => {
-    const args = ['--json', 'new', kind, title, ...(parent ? ['--parent', parent] : []), ...fields.flatMap((field) => ['--set', field])];
+    const body = fields.find((field) => field.startsWith('body='))?.slice('body='.length);
+    const sets = fields.filter((field) => !field.startsWith('body='));
+    const args = ['--json', 'new', kind, title, ...(parent ? ['--parent', parent] : []), ...(body ? ['--body', body] : []), ...sets.flatMap((field) => ['--set', field])];
     const created = JSON.parse(run(human, ...args)) as { ref: string };
     return created.ref;
   };
@@ -37,7 +39,7 @@ export const createFixtureRepo = (bin: string) => {
   const approveMe = create('plan', 'Approve me', spec);
   const releaseMe = create('ticket', 'Release me', plan, 'priority=low');
   const retry = create('ticket', 'Retry failed uploads', plan, 'priority=high');
-  const policy = create('ticket', 'Retry policy', plan, 'priority=medium');
+  const policy = create('ticket', 'Retry policy', plan, 'priority=medium', `body=See [[${retry}]] and [[missing-000]] for context.\n\n<script>alert(1)</script>`);
   const shipped = create('ticket', 'Chunk large uploads', plan, 'priority=low');
   create('gap', 'No upload timeout', spec);
 

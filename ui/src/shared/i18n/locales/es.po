@@ -7,10 +7,12 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: es\n"
 
+#: src/domains/nodes/components/NodeSide.tsx
 #: src/domains/work/components/WorkRow.tsx
 msgid "{holder}, {left} left"
 msgstr "{holder}, quedan {left}"
 
+#: src/domains/nodes/components/NodeSide.tsx
 #: src/domains/work/components/WorkRow.tsx
 msgid "{holder}, lease expired"
 msgstr "{holder}, concesión expirada"
@@ -18,6 +20,10 @@ msgstr "{holder}, concesión expirada"
 #: src/domains/my-work/components/MyWorkRow.tsx
 msgid "{left} left"
 msgstr "quedan {left}"
+
+#: src/domains/nodes/components/NodeSide.tsx
+msgid "{target} (not found)"
+msgstr "{target} (no encontrado)"
 
 #: src/domains/inbox/components/InboxDetail.tsx
 #: src/domains/my-work/components/MyWorkDetail.tsx
@@ -124,6 +130,10 @@ msgstr "Conectado"
 msgid "Connecting to the server"
 msgstr "Conectando con el servidor"
 
+#: src/domains/nodes/components/NodeSide.tsx
+msgid "Copy path"
+msgstr "Copiar ruta"
+
 #: src/routes/-WorkPage.tsx
 msgid "Create a ticket with tektite new ticket."
 msgstr "Crea un ticket con tektite new ticket."
@@ -148,6 +158,10 @@ msgstr "Densidad"
 #: src/routes/-WorkPage.tsx
 msgid "Details"
 msgstr "Detalles"
+
+#: src/domains/nodes/components/NodeSide.tsx
+msgid "Diagnostics"
+msgstr "Diagnósticos"
 
 #: src/shared/components/DiffView/DiffView.tsx
 msgid "Differences"
@@ -174,9 +188,17 @@ msgstr "Expandir la barra lateral"
 msgid "Failing gates"
 msgstr "Puertas que fallan"
 
+#: src/shared/components/GateList/GateList.tsx
+msgid "Fails"
+msgstr "Falla"
+
 #: src/domains/inbox/components/InboxRow.tsx
 msgid "Fails: {names}"
 msgstr "Falla: {names}"
+
+#: src/domains/nodes/components/NodeSide.tsx
+msgid "File"
+msgstr "Archivo"
 
 #: src/domains/inbox/components/InboxFilters.tsx
 #: src/domains/work/components/WorkFilters.tsx
@@ -197,6 +219,7 @@ msgid "Gaps"
 msgstr "Huecos"
 
 #: src/domains/inbox/components/InboxDetail.tsx
+#: src/domains/nodes/components/NodeSide.tsx
 msgid "Gates"
 msgstr "Puertas"
 
@@ -233,10 +256,15 @@ msgstr "Bandeja de entrada"
 #: src/domains/inbox/components/InboxDetail.tsx
 #: src/domains/inbox/components/InboxFilters.tsx
 #: src/domains/my-work/components/MyWorkDetail.tsx
+#: src/domains/nodes/components/NodeSide.tsx
 #: src/domains/work/components/WorkDetail.tsx
 #: src/domains/work/components/WorkFilters.tsx
 msgid "Kind"
 msgstr "Tipo"
+
+#: src/domains/nodes/components/NodeSide.tsx
+msgid "Labels"
+msgstr "Etiquetas"
 
 #: src/domains/inbox/components/InboxFilters.tsx
 #: src/domains/work/components/WorkFilters.tsx
@@ -264,12 +292,17 @@ msgid "Lease expired"
 msgstr "Concesión expirada"
 
 #: src/domains/my-work/components/MyWorkDetail.tsx
+#: src/domains/nodes/components/NodeSide.tsx
 msgid "Lease holder"
 msgstr "Titular de la concesión"
 
 #: src/shared/settings/SettingsDialog.tsx
 msgid "Light"
 msgstr "Claro"
+
+#: src/domains/nodes/components/NodeSide.tsx
+msgid "Links"
+msgstr "Enlaces"
 
 #: src/shared/connection/StatusBar.tsx
 msgid "Live updates"
@@ -292,6 +325,7 @@ msgid "Mine"
 msgstr "Mío"
 
 #: src/shared/components/ErrorState/ErrorState.tsx
+#: src/shared/components/GateList/GateList.tsx
 msgid "Missing: {list}"
 msgstr "Falta: {list}"
 
@@ -317,8 +351,13 @@ msgid "No evidence yet"
 msgstr "Aún sin evidencia"
 
 #: src/domains/inbox/components/InboxDetail.tsx
+#: src/domains/nodes/components/NodeSide.tsx
 msgid "No gates apply"
 msgstr "No se aplica ninguna puerta"
+
+#: src/domains/nodes/components/NodeSide.tsx
+msgid "No links"
+msgstr "Sin enlaces"
 
 #: src/routes/-WorkPage.tsx
 msgid "No nodes match these filters"
@@ -393,9 +432,14 @@ msgid "Page not found"
 msgstr "Página no encontrada"
 
 #: src/domains/inbox/components/InboxDetail.tsx
+#: src/domains/nodes/components/NodeSide.tsx
 #: src/domains/work/components/WorkDetail.tsx
 msgid "Parent"
 msgstr "Padre"
+
+#: src/shared/components/GateList/GateList.tsx
+msgid "Passes"
+msgstr "Cumple"
 
 #: src/domains/inbox/components/InboxFilters.tsx
 msgid "Plan"
@@ -414,6 +458,7 @@ msgstr "Preferencias"
 msgid "Preview"
 msgstr "Vista previa"
 
+#: src/domains/nodes/components/NodeSide.tsx
 #: src/domains/work/components/WorkDetail.tsx
 #: src/domains/work/components/WorkFilters.tsx
 msgid "Priority"
@@ -421,6 +466,7 @@ msgstr "Prioridad"
 
 #: src/domains/inbox/components/InboxDetail.tsx
 #: src/domains/my-work/components/MyWorkDetail.tsx
+#: src/domains/nodes/components/NodeSide.tsx
 #: src/domains/work/components/WorkDetail.tsx
 msgid "Properties"
 msgstr "Propiedades"
@@ -504,6 +550,7 @@ msgstr "Especificaciones"
 
 #: src/domains/inbox/components/InboxDetail.tsx
 #: src/domains/my-work/components/MyWorkDetail.tsx
+#: src/domains/nodes/components/NodeSide.tsx
 #: src/domains/work/components/WorkDetail.tsx
 #: src/domains/work/components/WorkFilters.tsx
 msgid "Status"
@@ -512,6 +559,10 @@ msgstr "Estado"
 #: src/shared/settings/SettingsDialog.tsx
 msgid "System"
 msgstr "Sistema"
+
+#: src/domains/nodes/components/NodeSide.tsx
+msgid "The body is read only here; edit the file in your editor."
+msgstr "El cuerpo es de solo lectura aquí; edita el archivo en tu editor."
 
 #: src/shared/connection/ConnectionGate.tsx
 msgid "The server is unreachable"
@@ -540,6 +591,10 @@ msgstr "Tema: sistema"
 #: src/routes/-WorkPage.tsx
 msgid "There is no work yet"
 msgstr "Todavía no hay trabajo"
+
+#: src/domains/nodes/components/NodeBody.tsx
+msgid "This link points to a node that does not exist"
+msgstr "Este enlace apunta a un nodo que no existe"
 
 #: src/shared/connection/ConnectionGate.tsx
 msgid "This server speaks an incompatible API version"

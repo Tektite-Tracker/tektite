@@ -1,0 +1,1 @@
+ui: lint, lint:styles, typecheck, test (47 passed), build and e2e (12 passed) pass. e2e: Body and properties, Wikilinks and typed links (raw script text shown as text, broken wikilink shown as a warning). Tabs and actions follow in two more PRs under the same ticket.
