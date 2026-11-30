@@ -22,3 +22,7 @@ export const moveSelection = (keys: readonly string[], current: string | null, d
 export function cx(...names: readonly (string | false | null | undefined)[]): string {
   return names.filter(Boolean).join(' ');
 }
+
+export function copyText(text: string): void {
+  void navigator.clipboard?.writeText(text).catch(() => undefined);
+}

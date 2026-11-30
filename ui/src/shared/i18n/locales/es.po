@@ -137,6 +137,10 @@ msgstr "Se aplica a {kinds}"
 msgid "Applies to every kind"
 msgstr "Se aplica a todos los tipos"
 
+#: src/routes/-ViewsPage.tsx
+msgid "Apply filters on Work, Board or Inbox and choose Save view. Views stay on this device."
+msgstr "Aplica filtros en Trabajo, Tablero o Bandeja y elige Guardar vista. Las vistas se quedan en este dispositivo."
+
 #: src/routes/-InboxPage.tsx
 msgid "Approval"
 msgstr "Aprobación"
@@ -297,6 +301,14 @@ msgstr "Conectado"
 msgid "Connecting to the server"
 msgstr "Conectando con el servidor"
 
+#: src/domains/views/components/ViewRow.tsx
+msgid "Copy address"
+msgstr "Copiar la dirección"
+
+#: src/domains/views/components/ViewRow.tsx
+msgid "Copy address of {name}"
+msgstr "Copiar la dirección de {name}"
+
 #: src/shared/components/CopyPath/CopyPath.tsx
 msgid "Copy path"
 msgstr "Copiar ruta"
@@ -333,6 +345,14 @@ msgstr "Creado dentro de {parent}"
 #: src/domains/shell/components/SettingsDialog.tsx
 msgid "Dark"
 msgstr "Oscuro"
+
+#: src/domains/views/components/ViewRow.tsx
+msgid "Delete"
+msgstr "Eliminar"
+
+#: src/domains/views/components/ViewRow.tsx
+msgid "Delete {name}"
+msgstr "Eliminar {name}"
 
 #: src/domains/shell/components/SettingsDialog.tsx
 msgid "Density"
@@ -652,6 +672,11 @@ msgstr "Mover {title}"
 msgid "My work"
 msgstr "Mi trabajo"
 
+#: src/domains/views/components/SaveViewButton.tsx
+#: src/domains/views/components/ViewRow.tsx
+msgid "Name"
+msgstr "Nombre"
+
 #: src/domains/gaps/components/CreateGapDialog.tsx
 msgid "New gap"
 msgstr "Nuevo hueco"
@@ -729,6 +754,10 @@ msgstr "Sin elementos abiertos ni huecos"
 #: src/domains/agents/components/AgentCard.tsx
 msgid "No result"
 msgstr "Sin resultado"
+
+#: src/routes/-ViewsPage.tsx
+msgid "No saved views"
+msgstr "No hay vistas guardadas"
 
 #: src/domains/specs/components/SpecOverview.tsx
 #: src/domains/specs/components/SpecProgress.tsx
@@ -987,6 +1016,18 @@ msgstr "Liberar la concesión"
 msgid "Release the lease of {actor} on {ticket}?"
 msgstr "¿Liberar el lease de {actor} sobre {ticket}?"
 
+#: src/domains/views/components/ViewRow.tsx
+msgid "Rename"
+msgstr "Renombrar"
+
+#: src/domains/views/components/ViewRow.tsx
+msgid "Rename {name}"
+msgstr "Renombrar {name}"
+
+#: src/domains/views/components/ViewRow.tsx
+msgid "Rename view"
+msgstr "Renombrar la vista"
+
 #: src/domains/evidence/components/EvidenceDetail.tsx
 msgid "Rerun"
 msgstr "Volver a ejecutar"
@@ -1033,6 +1074,15 @@ msgstr "La ejecución de comandos está desactivada. Inicia el servidor con tekt
 #: src/routes/-HealthPage.tsx
 msgid "Running the stale check…"
 msgstr "Ejecutando la comprobación de obsolescencia…"
+
+#: src/domains/views/components/SaveViewButton.tsx
+msgid "Save view"
+msgstr "Guardar vista"
+
+#: src/domains/views/components/SavedViews.tsx
+#: src/routes/-ViewsPage.tsx
+msgid "Saved views"
+msgstr "Vistas guardadas"
 
 #: src/domains/shell/components/Sidebar.tsx
 msgid "Screens"
@@ -1251,9 +1301,15 @@ msgid "Updates paused"
 msgstr "Actualizaciones en pausa"
 
 #: src/domains/shell/hooks/useScreens.ts
-#: src/routes/views.tsx
+#: src/domains/views/components/SavedViews.tsx
+#: src/routes/-ViewsPage.tsx
 msgid "Views"
 msgstr "Vistas"
+
+#: src/domains/views/components/SaveViewButton.tsx
+#: src/routes/-ViewsPage.tsx
+msgid "Views cannot be saved because this browser blocks local storage."
+msgstr "No se pueden guardar vistas porque este navegador bloquea el almacenamiento local."
 
 #: src/domains/inbox/components/InboxRow.tsx
 msgid "waiting {waited}"

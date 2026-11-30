@@ -7,6 +7,7 @@ import { ErrorState } from '@/shared/components/ErrorState/ErrorState';
 import { List } from '@/shared/components/List/List';
 import { MasterDetail } from '@/shared/components/MasterDetail/MasterDetail';
 import { SkeletonRows } from '@/shared/components/Skeleton/Skeleton';
+import { SaveViewButton } from '@/domains/views/components/SaveViewButton';
 import { InboxDetail } from '@/domains/inbox/components/InboxDetail';
 import { InboxFilters } from '@/domains/inbox/components/InboxFilters';
 import { InboxRow } from '@/domains/inbox/components/InboxRow';
@@ -43,6 +44,7 @@ export function InboxPage() {
         </h1>
       </VisuallyHidden>
       {filterBar}
+      <SaveViewButton screen="inbox" search={toInboxSearch(filters)} />
       {groups.length === 0 ? (
         <EmptyState
           title={t`Nothing needs your attention`}

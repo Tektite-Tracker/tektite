@@ -2,6 +2,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { Link } from '@tanstack/react-router';
 import { Icon } from '@/shared/components/Icon/Icon';
 import { Button } from '@/shared/components/Button/Button';
+import { SavedViews } from '@/domains/views/components/SavedViews';
 import { useScreens, type ScreenPath } from '@/domains/shell/hooks/useScreens';
 import { cx } from '@/shared/utils/dom';
 import styles from './Sidebar.module.scss';
@@ -42,6 +43,7 @@ export function Sidebar({ title, badges = {}, collapsed, onToggleCollapsed, onOp
           );
         })}
       </ul>
+      {collapsed ? null : <SavedViews linkClassName={styles.link} />}
       <Button onPress={onOpenSettings}>
         <Icon name="settings" />
         <span className={styles.label}>
