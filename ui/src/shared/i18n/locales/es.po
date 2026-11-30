@@ -82,6 +82,7 @@ msgid "Approval"
 msgstr "Aprobación"
 
 #: src/domains/inbox/components/InboxDetail.tsx
+#: src/domains/nodes/components/PlanApproval.tsx
 msgid "Approve"
 msgstr "Aprobar"
 
@@ -89,9 +90,21 @@ msgstr "Aprobar"
 msgid "Approve revision {revision}"
 msgstr "Aprobar la revisión {revision}"
 
+#: src/domains/nodes/components/PlanApproval.tsx
+msgid "Approve revision {viewed}"
+msgstr "Aprobar la revisión {viewed}"
+
+#: src/domains/nodes/components/ApprovalState.tsx
+msgid "Approved by {actor} at revision {revision} on {when}"
+msgstr "Aprobado por {actor} en la revisión {revision} el {when}"
+
 #: src/domains/nodes/components/NodeTabs.tsx
 msgid "Attached to this node"
 msgstr "Adjunto a este nodo"
+
+#: src/domains/nodes/components/ApprovalState.tsx
+msgid "Awaiting approval. These tickets are held back:"
+msgstr "Pendiente de aprobación. Estos tickets están retenidos:"
 
 #: src/domains/work/components/WorkFilters.tsx
 #: src/routes/-WorkPage.tsx
@@ -234,6 +247,10 @@ msgstr "Filtros"
 msgid "Force release"
 msgstr "Liberar a la fuerza"
 
+#: src/domains/nodes/components/RevisionCompare.tsx
+msgid "From revision"
+msgstr "Desde la revisión"
+
 #: src/domains/inbox/components/InboxFilters.tsx
 msgid "Gap"
 msgstr "Hueco"
@@ -269,6 +286,10 @@ msgstr "Ir a Trabajo"
 #: src/routes/health.tsx
 msgid "Health"
 msgstr "Salud"
+
+#: src/domains/nodes/components/ApprovalState.tsx
+msgid "Held back"
+msgstr "Retenidos"
 
 #: src/domains/my-work/components/MyWorkDetail.tsx
 msgid "Held by {holder} until {until}"
@@ -446,6 +467,10 @@ msgstr "Nada coincide con esta dirección."
 msgid "Nothing needs your attention"
 msgstr "Nada requiere tu atención"
 
+#: src/domains/nodes/components/PlanApproval.tsx
+msgid "Only a human session can approve"
+msgstr "Solo una sesión humana puede aprobar"
+
 #: src/domains/inbox/components/InboxDetail.tsx
 msgid "Only a human session can do this"
 msgstr "Solo una sesión humana puede hacer esto"
@@ -493,9 +518,17 @@ msgstr "Padre"
 msgid "Passes"
 msgstr "Cumple"
 
+#: src/domains/nodes/components/RevisionCompare.tsx
+msgid "Pick an older and a newer revision"
+msgstr "Elige una revisión anterior y otra posterior"
+
 #: src/domains/inbox/components/InboxFilters.tsx
 msgid "Plan"
 msgstr "Plan"
+
+#: src/domains/nodes/components/PlanApproval.tsx
+msgid "Plan approval"
+msgstr "Aprobación del plan"
 
 #: src/domains/shell/hooks/useScreens.ts
 #: src/routes/policy.tsx
@@ -558,9 +591,21 @@ msgstr "Reintentar"
 msgid "Review"
 msgstr "Revisión"
 
+#: src/domains/nodes/components/PlanApproval.tsx
+msgid "Review revision {current}"
+msgstr "Revisar la revisión {current}"
+
 #: src/domains/inbox/components/InboxDetail.tsx
 msgid "Revision"
 msgstr "Revisión"
+
+#: src/domains/nodes/components/RevisionCompare.tsx
+msgid "Revision {number}"
+msgstr "Revisión {number}"
+
+#: src/domains/nodes/components/RevisionCompare.tsx
+msgid "Revisions"
+msgstr "Revisiones"
 
 #: src/domains/shell/components/Sidebar.tsx
 msgid "Screens"
@@ -621,9 +666,17 @@ msgstr "Sistema"
 msgid "Target"
 msgstr "Destino"
 
+#: src/domains/nodes/components/ApprovalState.tsx
+msgid "The approval at revision {revision} no longer applies."
+msgstr "La aprobación de la revisión {revision} ya no se aplica."
+
 #: src/domains/nodes/components/NodeSide.tsx
 msgid "The body is read only here; edit the file in your editor."
 msgstr "El cuerpo es de solo lectura aquí; edita el archivo en tu editor."
+
+#: src/domains/nodes/components/PlanApproval.tsx
+msgid "The plan is now at revision {current}; you are looking at revision {viewed}."
+msgstr "El plan está ahora en la revisión {current}; estás viendo la revisión {viewed}."
 
 #: src/domains/shell/components/ConnectionGate.tsx
 msgid "The server is unreachable"
@@ -672,6 +725,10 @@ msgstr "Ticket"
 #: src/domains/work/components/CreateTicketDialog.tsx
 msgid "Title"
 msgstr "Título"
+
+#: src/domains/nodes/components/RevisionCompare.tsx
+msgid "To revision"
+msgstr "Hasta la revisión"
 
 #: src/routes/-WorkPage.tsx
 msgid "Try removing a filter."

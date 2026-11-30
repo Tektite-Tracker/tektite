@@ -36,3 +36,33 @@ export const selectKindIcon = (kind: string): IconName =>
   known('kind', kind, ['spec', 'plan', 'ticket', 'gap', 'evidence', 'decision'], 'kind-ticket');
 
 export const selectLeaseIcon = (claimed: boolean): IconName => (claimed ? 'lease-claimed' : 'lease-free');
+
+type Approval = { actor: string; at: string; revision: number };
+
+export type ApprovalState = { approved: boolean; voided: boolean; approval: Approval | null };
+
+export const selectApprovalState = (
+  approvals: ReadonlyArray<Approval> | null | undefined,
+  revision: number,
+): ApprovalState => {
+  const list = approvals ?? [];
+  const current = list.find((approval) => approval.revision === revision) ?? null;
+  const latest = list.reduce<Approval | null>(
+    (best, approval) => (best && best.revision >= approval.revision ? best : approval),
+    null,
+  );
+  return { approved: current !== null, voided: current === null && latest !== null, approval: current ?? latest };
+};
+
+export type Comparison = { from: number; to: number };
+
+export const selectDefaultComparison = (
+  numbers: ReadonlyArray<number>,
+  approvals: ReadonlyArray<Approval> | null | undefined,
+  revision: number,
+): Comparison | null => {
+  const older = numbers.filter((number) => number < revision).sort((a, b) => b - a);
+  const approved = (approvals ?? []).map((approval) => approval.revision).filter((number) => older.includes(number));
+  const from = approved.length > 0 ? Math.max(...approved) : (older[0] ?? null);
+  return from === null ? null : { from, to: revision };
+};

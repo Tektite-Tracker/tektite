@@ -45,6 +45,9 @@ export const createFixtureRepo = (bin: string) => {
   const spec = create('spec', 'Uploads');
   const plan = create('plan', 'Retry uploads', spec);
   const approveMe = create('plan', 'Approve me', spec);
+  const revised = create('plan', 'Revised plan', spec, 'body=First draft\n');
+  const approvable = create('plan', 'Approvable plan', spec, 'body=Only draft\n');
+  create('ticket', 'Held ticket', revised);
   const releaseMe = create('ticket', 'Release me', plan, 'priority=low');
   const retry = create('ticket', 'Retry failed uploads', plan, 'priority=high');
   const policy = create(
@@ -58,6 +61,15 @@ export const createFixtureRepo = (bin: string) => {
   create('gap', 'No upload timeout', spec);
 
   run(human, 'approve', plan);
+  const revise = (ref: string, body: string) =>
+    execFileSync(bin, ['--root', root, 'revise', ref, '--file', '-'], {
+      env: { ...process.env, TKT_ACTOR: agent },
+      input: body,
+    });
+  revise(revised, 'First draft\n');
+  run(human, 'approve', revised);
+  revise(revised, 'Second draft\n');
+  revise(approvable, 'Only draft\n');
   run(agent, 'claim', retry);
   run(agent, 'claim', releaseMe);
   run(human, 'claim', policy);
@@ -68,5 +80,5 @@ export const createFixtureRepo = (bin: string) => {
     input: 'chunked 10 files\n',
   });
 
-  return { root, refs: { spec, plan, approveMe, releaseMe, retry, policy, shipped } };
+  return { root, refs: { spec, plan, approveMe, revised, approvable, releaseMe, retry, policy, shipped } };
 };
