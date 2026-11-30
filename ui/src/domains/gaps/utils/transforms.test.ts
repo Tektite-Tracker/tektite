@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { filterClosed } from './filters';
-import { closeItemSchema, parseCloseItem, parseGapsSearch } from './parsers';
+import { closeItemSchema, parseGapsSearch } from './parsers';
 import { toGapRows } from './transforms';
 
 const listItem = (ref: string, status = 'open', blockedBy: string[] = []) =>
@@ -46,11 +46,10 @@ describe('gap rows', () => {
       [],
     );
     expect(rows[0]?.passing).toEqual([{ ref: 'e1', title: 'works' }]);
-    expect(parseCloseItem({ evidence: ' e1 ' })).toBe('e1');
+    expect(closeItemSchema.parse({ evidence: ' e1 ' }).evidence).toBe('e1');
   });
 
   it('Closing an open item without evidence', () => {
-    expect(parseCloseItem({ evidence: '' })).toBeNull();
     expect(closeItemSchema.safeParse({ evidence: '' }).success).toBe(false);
   });
 
