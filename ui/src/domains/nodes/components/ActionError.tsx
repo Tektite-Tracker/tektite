@@ -1,7 +1,7 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { parseGates } from '@/domains/nodes/utils/parsers';
 import { ErrorState } from '@/shared/components/ErrorState/ErrorState';
-import { parseApiError } from '@/shared/utils/parsers';
+import { parseApiError } from '@/shared/utils/api';
 import styles from './ActionError.module.scss';
 
 function Missing({ items }: { items: readonly string[] }) {

@@ -1,7 +1,7 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
 import { Button } from '@/shared/components/Button/Button';
-import { parseApiError } from '@/shared/utils/parsers';
+import { parseApiError } from '@/shared/utils/api';
 import styles from './ErrorState.module.scss';
 
 type Props = {

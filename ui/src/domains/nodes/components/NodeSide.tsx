@@ -5,7 +5,7 @@ import { Button } from '@/shared/components/Button/Button';
 import { GateList } from '@/domains/nodes/components/GateList';
 import { Properties } from '@/shared/components/Properties/Properties';
 import { useNow } from '@/shared/hooks/useNow';
-import { formatTimeLeft } from '@/shared/utils/formatters';
+import { formatTimeLeft } from '@/shared/utils/time';
 import type { Gate } from '@/domains/nodes/utils/parsers';
 import styles from './Node.module.scss';
 

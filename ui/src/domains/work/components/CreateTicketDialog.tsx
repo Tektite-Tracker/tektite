@@ -4,7 +4,7 @@ import { ActionError } from '@/domains/nodes/components/ActionError';
 import { Button } from '@/shared/components/Button/Button';
 import { Dialog, DialogTitle } from '@/shared/components/Dialog/Dialog';
 import { TextField } from '@/shared/components/TextField/TextField';
-import { parseRequiredText } from '@/shared/utils/parsers';
+import { parseRequiredText } from '@/shared/utils/string';
 import styles from './Work.module.scss';
 
 type Props = {

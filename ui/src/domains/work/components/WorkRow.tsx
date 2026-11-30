@@ -1,7 +1,7 @@
 import { Trans } from '@lingui/react/macro';
 import type { ListItem } from '@/shared/api/generated/types.gen';
 import { Icon } from '@/shared/components/Icon/Icon';
-import { formatTimeLeft } from '@/shared/utils/formatters';
+import { formatTimeLeft } from '@/shared/utils/time';
 import { selectStatusIcon } from '@/domains/nodes/utils/selectors';
 import { selectPriorityIcon } from '@/domains/work/utils/selectors';
 import type { Lookup } from '@/domains/work/hooks/useWork';

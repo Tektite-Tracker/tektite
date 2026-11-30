@@ -1,5 +1,5 @@
 import { Trans, useLingui } from '@lingui/react/macro';
-import { parseUnifiedDiff } from '@/shared/utils/parsers';
+import { parseUnifiedDiff } from '@/shared/utils/diff';
 import styles from './DiffView.module.scss';
 
 export function DiffView({ diff }: { diff: string }) {

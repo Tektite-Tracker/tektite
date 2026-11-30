@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { statusOptions } from '@/shared/api/generated/@tanstack/react-query.gen';
-import { isHumanActor } from '@/shared/utils/predicates';
+import { isHumanActor } from '@/shared/utils/api';
 
 export function useSession() {
   const status = useQuery(statusOptions());

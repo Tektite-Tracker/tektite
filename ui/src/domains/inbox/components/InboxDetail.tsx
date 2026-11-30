@@ -11,7 +11,7 @@ import { Properties } from '@/shared/components/Properties/Properties';
 import { SkeletonBlock } from '@/shared/components/Skeleton/Skeleton';
 import { TextField } from '@/shared/components/TextField/TextField';
 import { useSession } from '@/shared/hooks/useSession';
-import { parseRequiredText } from '@/shared/utils/parsers';
+import { parseRequiredText } from '@/shared/utils/string';
 import { useInboxActions } from '@/domains/inbox/hooks/useInboxActions';
 import type { Need } from '@/domains/inbox/utils/transforms';
 import styles from './Inbox.module.scss';

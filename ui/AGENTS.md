@@ -12,7 +12,7 @@ Rules for changing `ui/`. The architecture brief is the Web UI spec (`web-ui-m87
 
 ## Utils
 
-Every `utils/` folder (shared or in a domain) is flat and holds only these files, each with an optional `.test.ts` beside it: `predicates.ts`, `filters.ts`, `selectors.ts`, `transforms.ts`, `comparators.ts`, `groupers.ts`, `formatters.ts`, `parsers.ts`. Any other name is a lint error. Adding a ninth kind is a deliberate decision, discussed first.
+A domain's `utils/` folder is flat and holds only these kinds, each file with an optional `.test.ts` beside it: `predicates.ts`, `filters.ts`, `selectors.ts`, `transforms.ts`, `comparators.ts`, `groupers.ts`, `formatters.ts`, `parsers.ts`. `src/shared/utils/` is generic machinery and is grouped by topic instead, also flat: `api.ts`, `diff.ts`, `dom.ts`, `fp.ts` (predicate combinators `and`, `or`, `not`, plus `partition`, `chunks`, `pipe`), `string.ts` and `time.ts`. Any other file name in either place is a lint error. Adding a kind or a topic is a deliberate decision, discussed first.
 
 ## End-to-end tests
 
@@ -62,7 +62,7 @@ Untrusted input is parsed with zod (v4), never by hand: URL search params and fi
 
 ## Markdown and diffs
 
-`shared/components/Markdown` renders a body with react-markdown and GFM. Raw HTML is shown as text, never run, and unsafe URLs are dropped. It knows nothing about nodes: `domains/nodes/components/NodeMarkdown` wraps it with `remarkWikilinks` so `[[target]]`, `[[target|label]]` and `[[target#anchor]]` in prose (not in code) become node links when given the resolved links, and plain labels otherwise. Use `NodeMarkdown` for any node body. `shared/components/DiffView` shows the unified diff string the API returns line by line (each line carries its gutter mark and `added`, `removed` and `header` flags), parsed by `parseUnifiedDiff` in `shared/utils/parsers.ts`.
+`shared/components/Markdown` renders a body with react-markdown and GFM. Raw HTML is shown as text, never run, and unsafe URLs are dropped. It knows nothing about nodes: `domains/nodes/components/NodeMarkdown` wraps it with `remarkWikilinks` so `[[target]]`, `[[target|label]]` and `[[target#anchor]]` in prose (not in code) become node links when given the resolved links, and plain labels otherwise. Use `NodeMarkdown` for any node body. `shared/components/DiffView` shows the unified diff string the API returns line by line (each line carries its gutter mark and `added`, `removed` and `header` flags), parsed by `parseUnifiedDiff` in `shared/utils/diff.ts`.
 
 ## Styles lint
 
@@ -74,11 +74,11 @@ Untrusted input is parsed with zod (v4), never by hand: URL search params and fi
 
 ## Lists
 
-`shared/components/List` is the dense grouped list: one `ListBox` per collapsible group under a heading button with the count, single selection held by the caller, and `useListShortcuts` for `j`/`k` (skipped while typing) and `Enter` on the selected row (skipped when focus is on an interactive element). `shared/components/MasterDetail` puts a detail pane beside the list from desktop, and `Properties` is the label/value sidebar for node pages. Movement is `moveSelection` in `shared/utils/transforms.ts`.
+`shared/components/List` is the dense grouped list: one `ListBox` per collapsible group under a heading button with the count, single selection held by the caller, and `useListShortcuts` for `j`/`k` (skipped while typing) and `Enter` on the selected row (skipped when focus is on an interactive element). `shared/components/MasterDetail` puts a detail pane beside the list from desktop, and `Properties` is the label/value sidebar for node pages. Movement is `moveSelection` in `shared/utils/dom.ts`.
 
 ## Loading, empty and error states
 
-`shared/components/Skeleton` (`SkeletonRows`, `SkeletonBlock`) are content-shaped placeholders, never a full-page spinner. `EmptyState` says why a list is empty and offers one next action. `ErrorState` shows the server's message and hint, an optional `children` slot and a retry; `domains/nodes/components/ActionError` adds the unmet gates of a policy refusal (name, reason, missing items) and is what mutation errors use; `parseApiError` in `shared/utils/parsers.ts` turns whatever a query or mutation threw into that shape. `QueryBoundary` wraps a query result and picks the skeleton, the error, the empty state or the content. The root route's `errorComponent` (`routes/-RouteError.tsx`) is the route-level boundary.
+`shared/components/Skeleton` (`SkeletonRows`, `SkeletonBlock`) are content-shaped placeholders, never a full-page spinner. `EmptyState` says why a list is empty and offers one next action. `ErrorState` shows the server's message and hint, an optional `children` slot and a retry; `domains/nodes/components/ActionError` adds the unmet gates of a policy refusal (name, reason, missing items) and is what mutation errors use; `parseApiError` in `shared/utils/api.ts` turns whatever a query or mutation threw into that shape. `QueryBoundary` wraps a query result and picks the skeleton, the error, the empty state or the content. The root route's `errorComponent` (`routes/-RouteError.tsx`) is the route-level boundary.
 
 ## Page layout
 

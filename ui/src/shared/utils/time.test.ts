@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatTimeLeft } from './formatters';
+import { formatTimeLeft } from './time';
 
 const now = Date.parse('2026-11-30T12:00:00Z');
 

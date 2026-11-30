@@ -1,10 +1,13 @@
 import path from 'node:path';
 
 export const utilKinds = ['predicates', 'filters', 'selectors', 'transforms', 'comparators', 'groupers', 'formatters', 'parsers'];
+export const utilTopics = ['api', 'diff', 'dom', 'fp', 'string', 'time'];
 export const domainFolders = ['components', 'hooks', 'utils'];
 export const sharedFolders = ['api', 'components', 'hooks', 'i18n', 'styles', 'utils'];
 
-const utilFile = new RegExp(`^(${utilKinds.join('|')})(\\.test)?\\.ts$`);
+const fileOf = (names) => new RegExp(`^(${names.join('|')})(\\.test)?\\.ts$`);
+const kindFile = fileOf(utilKinds);
+const topicFile = fileOf(utilTopics);
 
 const segments = (filename) => filename.split(path.sep).join('/').split('/');
 
@@ -13,7 +16,7 @@ export const layout = {
     type: 'problem',
     schema: [],
     messages: {
-      utilFile: 'utils/ holds only {{kinds}} (and their .test.ts files), got "{{name}}". Adding a kind is a deliberate decision.',
+      utilFile: 'utils/ holds only {{kinds}} (and their .test.ts files), got "{{name}}". Adding one is a deliberate decision.',
       utilNested: 'utils/ has no subfolders, got "{{name}}".',
       domainFolder: 'a domain holds only {{folders}}, got "{{name}}".',
       sharedFolder: 'shared holds only {{folders}}, got "{{name}}". Group by kind, not by feature.',
@@ -42,8 +45,8 @@ export const layout = {
         const inside = rel.slice(utils + 1);
         if (inside.length > 1) {
           context.report({ node, messageId: 'utilNested', data: { name: inside.join('/') } });
-        } else if (!utilFile.test(inside[0])) {
-          context.report({ node, messageId: 'utilFile', data: { kinds: utilKinds.join(', '), name: inside[0] } });
+        } else if (!(rel[0] === 'shared' ? topicFile : kindFile).test(inside[0])) {
+          context.report({ node, messageId: 'utilFile', data: { kinds: (rel[0] === 'shared' ? utilTopics : utilKinds).join(', '), name: inside[0] } });
         }
       },
     };

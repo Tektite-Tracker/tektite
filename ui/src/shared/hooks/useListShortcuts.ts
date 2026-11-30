@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import { isInteractiveTarget, isTypingTarget } from '@/shared/utils/predicates';
-import { moveSelection } from '@/shared/utils/transforms';
+import { isInteractiveTarget, isTypingTarget, moveSelection } from '@/shared/utils/dom';
+
 
 type Options = {
   keys: readonly string[];
