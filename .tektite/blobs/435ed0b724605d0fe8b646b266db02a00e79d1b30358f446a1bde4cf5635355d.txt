@@ -1,0 +1,1 @@
+ui: lint, lint:styles, typecheck, test (46 passed), build and e2e (10 passed) pass. e2e: Creating from the list (c opens the dialog, ticket appears in the open group, l claims it for the session actor). Status change shows the server's gate error through ErrorState and leaves the row in place.

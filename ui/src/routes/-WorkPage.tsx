@@ -1,6 +1,6 @@
 import { useLingui } from '@lingui/react/macro';
 import { useNavigate, useSearch } from '@tanstack/react-router';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { VisuallyHidden } from 'react-aria-components';
 import { EmptyState } from '@/shared/components/EmptyState/EmptyState';
 import { ErrorState } from '@/shared/components/ErrorState/ErrorState';
@@ -8,9 +8,11 @@ import { List } from '@/shared/components/List/List';
 import { MasterDetail } from '@/shared/components/MasterDetail/MasterDetail';
 import { SkeletonRows } from '@/shared/components/Skeleton/Skeleton';
 import { useNow } from '@/shared/time/useNow';
+import { CreateTicketDialog } from '@/domains/work/components/CreateTicketDialog';
 import { WorkDetail } from '@/domains/work/components/WorkDetail';
 import { WorkFilters } from '@/domains/work/components/WorkFilters';
 import { WorkRow } from '@/domains/work/components/WorkRow';
+import { useWorkActions } from '@/domains/work/hooks/useWorkActions';
 import { useWork } from '@/domains/work/hooks/useWork';
 import { hasFilters, toWorkSearch, type WorkFilters as Filters } from '@/domains/work/utils/parsers';
 import { closedStatuses } from '@/domains/work/utils/selectors';
@@ -24,6 +26,8 @@ export function WorkPage() {
   const filters: Filters = useSearch({ from: '/work' });
   const work = useWork(filters);
   const now = useNow(secondMs);
+  const actions = useWorkActions();
+  const [createOpen, setCreateOpen] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(new Set(closedStatuses));
 
@@ -31,6 +35,16 @@ export function WorkPage() {
   const rows = toStatusGroups(work.rows.map((item) => ({ ...item, key: item.ref })));
   const groups = rows.map((group) => ({ id: group.id, label: labels[group.id] ?? group.id, items: group.items }));
   const selectedItem = work.rows.find((item) => item.ref === selected);
+  const shortcuts = useMemo(
+    () => ({
+      c: () => setCreateOpen(true),
+      l: (key: string | null) => {
+        const item = work.rows.find((candidate) => candidate.ref === key);
+        if (item && !item.claim?.holder) actions.claim(item.ref);
+      },
+    }),
+    [work.rows, actions],
+  );
   const change = (next: Filters) => void navigate({ to: '/work', search: toWorkSearch(next), replace: true });
 
   return (
@@ -38,6 +52,7 @@ export function WorkPage() {
       <VisuallyHidden>
         <h1>{t`Work`}</h1>
       </VisuallyHidden>
+      <CreateTicketDialog open={createOpen} onOpenChange={setCreateOpen} parent={filters.under} creating={actions.creating} error={actions.createError} onCreate={actions.createTicket} />
       <WorkFilters filters={filters} onChange={change} />
       {work.error ? <ErrorState error={work.error} onRetry={work.refetch} /> : null}
       {!work.error && work.isPending ? <SkeletonRows /> : null}
@@ -58,6 +73,7 @@ export function WorkPage() {
               renderRow={(item) => <WorkRow item={item} lookup={work.lookup} now={now} />}
               textValue={(item) => item.title}
               selected={selected}
+              shortcuts={shortcuts}
               onSelect={setSelected}
               collapsed={collapsed}
               onToggleGroup={(id) => setCollapsed((current) => (current.has(id) ? new Set([...current].filter((value) => value !== id)) : new Set([...current, id])))}

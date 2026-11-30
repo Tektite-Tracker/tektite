@@ -24,6 +24,10 @@ msgstr "{left} left"
 msgid "A reason is required"
 msgstr "A reason is required"
 
+#: src/domains/work/components/CreateTicketDialog.tsx
+msgid "A title is required"
+msgstr "A title is required"
+
 #: src/shared/connection/StatusBar.tsx
 msgid "Acting as {actor}"
 msgstr "Acting as {actor}"
@@ -87,6 +91,7 @@ msgid "Check that tektite serve is running, then retry."
 msgstr "Check that tektite serve is running, then retry."
 
 #: src/domains/my-work/components/MyWorkDetail.tsx
+#: src/domains/work/components/WorkDetail.tsx
 msgid "Claim"
 msgstr "Claim"
 
@@ -122,6 +127,14 @@ msgstr "Connecting to the server"
 #: src/routes/-WorkPage.tsx
 msgid "Create a ticket with tektite new ticket."
 msgstr "Create a ticket with tektite new ticket."
+
+#: src/domains/work/components/CreateTicketDialog.tsx
+msgid "Create ticket"
+msgstr "Create ticket"
+
+#: src/domains/work/components/CreateTicketDialog.tsx
+msgid "Created under {parent}"
+msgstr "Created under {parent}"
 
 #: src/shared/settings/SettingsDialog.tsx
 msgid "Dark"
@@ -287,6 +300,10 @@ msgstr "Missing: {list}"
 msgid "My work"
 msgstr "My work"
 
+#: src/domains/work/components/CreateTicketDialog.tsx
+msgid "New ticket"
+msgstr "New ticket"
+
 #: src/routes/-MyWorkPage.tsx
 msgid "Next up"
 msgstr "Next up"
@@ -451,6 +468,10 @@ msgstr "Screens"
 msgid "Search screens and nodes"
 msgstr "Search screens and nodes"
 
+#: src/domains/work/components/WorkDetail.tsx
+msgid "Set status"
+msgstr "Set status"
+
 #: src/shared/navigation/Sidebar.tsx
 #: src/shared/settings/SettingsDialog.tsx
 msgid "Settings"
@@ -527,6 +548,10 @@ msgstr "This server speaks an incompatible API version"
 #: src/domains/inbox/components/InboxFilters.tsx
 msgid "Ticket"
 msgstr "Ticket"
+
+#: src/domains/work/components/CreateTicketDialog.tsx
+msgid "Title"
+msgstr "Title"
 
 #: src/routes/-WorkPage.tsx
 msgid "Try removing a filter."
