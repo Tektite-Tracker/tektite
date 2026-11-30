@@ -1,12 +1,12 @@
-import { TextField } from '@/shared/components/TextField/TextField';
+import { TextField as BaseTextField } from '@/shared/components/TextField/TextField';
 import { useFieldContext } from '@/shared/components/Form/context';
 import { selectFieldMessage } from '@/shared/utils/form';
 
-export function FormTextField({ label, autoFocus }: { label: string; autoFocus?: boolean }) {
+export function TextField({ label, autoFocus }: { label: string; autoFocus?: boolean }) {
   const field = useFieldContext<string>();
 
   return (
-    <TextField
+    <BaseTextField
       name={field.name}
       label={label}
       value={field.state.value}
