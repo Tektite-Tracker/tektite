@@ -76,6 +76,7 @@ msgstr "Añadir nota"
 msgid "Agents"
 msgstr "Agentes"
 
+#: src/domains/evidence/components/EvidenceFilters.tsx
 #: src/domains/inbox/components/InboxFilters.tsx
 #: src/domains/work/components/WorkFilters.tsx
 msgid "All"
@@ -113,6 +114,10 @@ msgstr "Aprobado en la revisión {revision}"
 #: src/domains/nodes/components/ApprovalState.tsx
 msgid "Approved by {actor} at revision {revision} on {when}"
 msgstr "Aprobado por {actor} en la revisión {revision} el {when}"
+
+#: src/routes/-EvidencePage.tsx
+msgid "Attach some with tektite attach-evidence."
+msgstr "Adjunta alguna con tektite attach-evidence."
 
 #: src/domains/nodes/components/NodeTabs.tsx
 msgid "Attached to this node"
@@ -154,7 +159,9 @@ msgstr "Comprueba que tektite serve esté en marcha y vuelve a intentarlo."
 msgid "Claim"
 msgstr "Reclamar"
 
+#: src/domains/evidence/components/EvidenceFilters.tsx
 #: src/domains/work/components/WorkFilters.tsx
+#: src/routes/-EvidencePage.tsx
 #: src/routes/-WorkPage.tsx
 msgid "Clear filters"
 msgstr "Quitar filtros"
@@ -162,6 +169,10 @@ msgstr "Quitar filtros"
 #: src/domains/nodes/components/NodeTabs.tsx
 msgid "Closed"
 msgstr "Cerrado"
+
+#: src/domains/evidence/components/EvidenceDetail.tsx
+msgid "Collapse output"
+msgstr "Contraer la salida"
 
 #: src/domains/shell/components/Sidebar.tsx
 msgid "Collapse the sidebar"
@@ -171,9 +182,17 @@ msgstr "Contraer la barra lateral"
 msgid "Comfortable"
 msgstr "Cómoda"
 
+#: src/domains/evidence/components/EvidenceDetail.tsx
+msgid "Command output"
+msgstr "Salida del comando"
+
 #: src/domains/shell/components/CommandPalette.tsx
 msgid "Command palette"
 msgstr "Paleta de comandos"
+
+#: src/domains/evidence/components/EvidenceDetail.tsx
+msgid "Commit"
+msgstr "Commit"
 
 #: src/domains/shell/components/SettingsDialog.tsx
 msgid "Compact"
@@ -242,17 +261,32 @@ msgstr "Descartado"
 
 #: src/domains/nodes/components/NodeTabs.tsx
 #: src/domains/shell/hooks/useScreens.ts
-#: src/routes/evidence.tsx
+#: src/routes/-EvidencePage.tsx
 msgid "Evidence"
 msgstr "Evidencia"
 
+#: src/routes/-EvidencePage.tsx
+msgid "Evidence details"
+msgstr "Detalle de la evidencia"
+
+#: src/domains/evidence/components/EvidenceRow.tsx
 #: src/domains/nodes/components/NodeTabs.tsx
 msgid "Exit code {code}"
 msgstr "Código de salida {code}"
 
+#: src/domains/evidence/components/EvidenceDetail.tsx
+msgid "Exit code {code} · {actor} · {when}"
+msgstr "Código de salida {code} · {actor} · {when}"
+
 #: src/domains/shell/components/Sidebar.tsx
 msgid "Expand the sidebar"
 msgstr "Expandir la barra lateral"
+
+#: src/domains/evidence/components/EvidenceFilters.tsx
+#: src/domains/evidence/components/EvidenceRow.tsx
+#: src/routes/-EvidencePage.tsx
+msgid "Failing"
+msgstr "Fallando"
 
 #: src/domains/nodes/components/ActionError.tsx
 msgid "Failing gates"
@@ -270,6 +304,7 @@ msgstr "Falla: {names}"
 msgid "File"
 msgstr "Archivo"
 
+#: src/domains/evidence/components/EvidenceFilters.tsx
 #: src/domains/inbox/components/InboxFilters.tsx
 #: src/domains/work/components/WorkFilters.tsx
 msgid "Filters"
@@ -439,9 +474,17 @@ msgstr "Nuevo ticket"
 msgid "Next up"
 msgstr "A continuación"
 
+#: src/domains/evidence/components/EvidenceDetail.tsx
+msgid "No commit recorded"
+msgstr "Sin commit registrado"
+
 #: src/shared/components/DiffView/DiffView.tsx
 msgid "No differences"
 msgstr "Sin diferencias"
+
+#: src/routes/-EvidencePage.tsx
+msgid "No evidence matches these filters"
+msgstr "Ninguna evidencia coincide con estos filtros"
 
 #: src/domains/inbox/components/InboxDetail.tsx
 #: src/domains/nodes/components/NodeTabs.tsx
@@ -456,6 +499,10 @@ msgstr "No se aplica ninguna puerta"
 #: src/domains/nodes/components/NodeTabs.tsx
 msgid "No history yet"
 msgstr "Aún sin historial"
+
+#: src/domains/evidence/components/EvidenceDetail.tsx
+msgid "No later commit touched its files."
+msgstr "Ningún commit posterior tocó sus archivos."
 
 #: src/domains/nodes/components/NodeSide.tsx
 msgid "No links"
@@ -489,6 +536,10 @@ msgstr "Nadie"
 #: src/domains/shell/components/StatusBar.tsx
 msgid "Not connected"
 msgstr "Sin conexión"
+
+#: src/domains/evidence/components/EvidenceDetail.tsx
+msgid "Not the current commit"
+msgstr "No es el commit actual"
 
 #: src/domains/nodes/components/NoteForm.tsx
 msgid "Note"
@@ -547,6 +598,10 @@ msgstr "Abrir ajustes"
 msgid "Other"
 msgstr "Otros"
 
+#: src/domains/evidence/components/EvidenceDetail.tsx
+msgid "Output"
+msgstr "Salida"
+
 #: src/routes/-InboxPage.tsx
 msgid "Override"
 msgstr "Anulación"
@@ -573,6 +628,12 @@ msgstr "Padre"
 msgid "Passes"
 msgstr "Cumple"
 
+#: src/domains/evidence/components/EvidenceFilters.tsx
+#: src/domains/evidence/components/EvidenceRow.tsx
+#: src/routes/-EvidencePage.tsx
+msgid "Passing"
+msgstr "Pasando"
+
 #: src/domains/nodes/components/RevisionCompare.tsx
 msgid "Pick an older and a newer revision"
 msgstr "Elige una revisión anterior y otra posterior"
@@ -593,6 +654,10 @@ msgstr "Planes y tickets"
 #: src/routes/policy.tsx
 msgid "Policy"
 msgstr "Política"
+
+#: src/domains/evidence/components/EvidenceDetail.tsx
+msgid "Possibly stale: later commits touched its files ({commits})."
+msgstr "Posiblemente obsoleta: commits posteriores tocaron sus archivos ({commits})."
 
 #: src/domains/shell/hooks/useSettingsCommands.ts
 msgid "Preferences"
@@ -640,6 +705,14 @@ msgstr "¿Liberar {title} de {holder}?"
 msgid "Release the lease"
 msgstr "Liberar la concesión"
 
+#: src/domains/evidence/components/EvidenceDetail.tsx
+msgid "Rerun"
+msgstr "Volver a ejecutar"
+
+#: src/domains/evidence/components/EvidenceFilters.tsx
+msgid "Result"
+msgstr "Resultado"
+
 #: src/domains/shell/components/CommandPalette.tsx
 msgid "Results"
 msgstr "Resultados"
@@ -670,6 +743,10 @@ msgstr "Revisión {number}"
 msgid "Revisions"
 msgstr "Revisiones"
 
+#: src/domains/evidence/components/EvidenceDetail.tsx
+msgid "Running commands is off. Start the server with tektite serve --allow-run to enable it."
+msgstr "La ejecución de comandos está desactivada. Inicia el servidor con tektite serve --allow-run para activarla."
+
 #: src/domains/shell/components/Sidebar.tsx
 msgid "Screens"
 msgstr "Pantallas"
@@ -692,6 +769,10 @@ msgstr "Ajustes"
 msgid "Show"
 msgstr "Mostrar"
 
+#: src/domains/evidence/components/EvidenceDetail.tsx
+msgid "Show all output"
+msgstr "Mostrar toda la salida"
+
 #: src/domains/work/components/WorkFilters.tsx
 #: src/routes/-SpecsPage.tsx
 msgid "Show archived"
@@ -709,10 +790,22 @@ msgstr "Saltar al contenido"
 msgid "Something went wrong"
 msgstr "Algo salió mal"
 
+#: src/domains/evidence/components/EvidenceFilters.tsx
+msgid "Spec reference"
+msgstr "Referencia de la spec"
+
 #: src/domains/shell/hooks/useScreens.ts
 #: src/routes/-SpecsPage.tsx
 msgid "Specs"
 msgstr "Especificaciones"
+
+#: src/domains/evidence/components/EvidenceRow.tsx
+msgid "Stale"
+msgstr "Obsoleta"
+
+#: src/domains/evidence/components/EvidenceDetail.tsx
+msgid "Staleness"
+msgstr "Obsolescencia"
 
 #: src/domains/inbox/components/InboxDetail.tsx
 #: src/domains/my-work/components/MyWorkDetail.tsx
@@ -770,13 +863,25 @@ msgstr "Tema: sistema"
 msgid "There are no specs yet"
 msgstr "Aún no hay specs"
 
+#: src/routes/-EvidencePage.tsx
+msgid "There is no evidence yet"
+msgstr "Aún no hay evidencia"
+
 #: src/routes/-WorkPage.tsx
 msgid "There is no work yet"
 msgstr "Todavía no hay trabajo"
 
+#: src/domains/evidence/components/EvidenceDetail.tsx
+msgid "This evidence lists no files, so staleness cannot be judged."
+msgstr "Esta evidencia no lista archivos, así que no se puede juzgar su obsolescencia."
+
 #: src/shared/utils/form.ts
 msgid "This field is required"
 msgstr "Este campo es obligatorio"
+
+#: src/domains/evidence/components/EvidenceDetail.tsx
+msgid "This is the current commit"
+msgstr "Es el commit actual"
 
 #: src/domains/nodes/components/NodeMarkdown.tsx
 msgid "This link points to a node that does not exist"
@@ -790,6 +895,10 @@ msgstr "Este servidor usa una versión de API incompatible"
 msgid "Ticket"
 msgstr "Ticket"
 
+#: src/domains/evidence/components/EvidenceFilters.tsx
+msgid "Ticket reference"
+msgstr "Referencia del ticket"
+
 #: src/domains/nodes/components/CreateNodeDialog.tsx
 msgid "Title"
 msgstr "Título"
@@ -798,6 +907,7 @@ msgstr "Título"
 msgid "To revision"
 msgstr "Hasta la revisión"
 
+#: src/routes/-EvidencePage.tsx
 #: src/routes/-WorkPage.tsx
 msgid "Try removing a filter."
 msgstr "Prueba a quitar un filtro."
@@ -806,6 +916,11 @@ msgstr "Prueba a quitar un filtro."
 #: src/domains/work/components/WorkFilters.tsx
 msgid "Under (spec or plan reference)"
 msgstr "Dentro de (referencia de especificación o plan)"
+
+#: src/domains/evidence/components/EvidenceRow.tsx
+#: src/routes/-EvidencePage.tsx
+msgid "Unknown result"
+msgstr "Resultado desconocido"
 
 #: src/domains/shell/components/ConnectionGate.tsx
 msgid "Update tektite or the UI."

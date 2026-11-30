@@ -3,8 +3,8 @@ import { useQuery } from '@tanstack/react-query';
 import { explainPolicyOptions } from '@/shared/api/generated/@tanstack/react-query.gen';
 import type { ListItem } from '@/shared/api/generated/types.gen';
 import { Icon } from '@/shared/components/Icon/Icon';
+import { formatElapsed } from '@/shared/utils/time';
 import { selectKindIcon, selectStatusIcon } from '@/domains/nodes/utils/selectors';
-import { formatWaiting } from '@/domains/inbox/utils/formatters';
 import { selectUnmetGateNames } from '@/domains/inbox/utils/selectors';
 import type { Need } from '@/domains/inbox/utils/transforms';
 import styles from './Inbox.module.scss';
@@ -22,7 +22,7 @@ function FailingGates({ nodeRef }: { nodeRef: string }) {
 type Props = { item: ListItem; need: Need; now: number };
 
 export function InboxRow({ item, need, now }: Props) {
-  const waited = formatWaiting(item.waiting_since, now);
+  const waited = formatElapsed(item.waiting_since, now);
   return (
     <span className={styles.row}>
       <Icon name={selectKindIcon(item.kind)} label={item.kind} />

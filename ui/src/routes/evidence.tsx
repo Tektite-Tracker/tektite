@@ -1,10 +1,8 @@
-import { Trans } from '@lingui/react/macro';
 import { createFileRoute } from '@tanstack/react-router';
+import { parseEvidenceSearch } from '@/domains/evidence/utils/parsers';
+import { EvidencePage } from './-EvidencePage';
 
 export const Route = createFileRoute('/evidence')({
-  component: () => (
-    <h1>
-      <Trans>Evidence</Trans>
-    </h1>
-  ),
+  validateSearch: parseEvidenceSearch,
+  component: EvidencePage,
 });
