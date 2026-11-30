@@ -78,6 +78,10 @@ msgstr "Aprobar"
 msgid "Approve revision {revision}"
 msgstr "Aprobar la revisión {revision}"
 
+#: src/domains/nodes/components/NodeTabs.tsx
+msgid "Attached to this node"
+msgstr "Adjunto a este nodo"
+
 #: src/domains/work/components/WorkFilters.tsx
 #: src/routes/-WorkPage.tsx
 msgid "Blocked"
@@ -105,6 +109,10 @@ msgstr "Reclamar"
 #: src/routes/-WorkPage.tsx
 msgid "Clear filters"
 msgstr "Quitar filtros"
+
+#: src/domains/nodes/components/NodeTabs.tsx
+msgid "Closed"
+msgstr "Cerrado"
 
 #: src/shared/navigation/Sidebar.tsx
 msgid "Collapse the sidebar"
@@ -175,10 +183,15 @@ msgstr "Hecho"
 msgid "Dropped"
 msgstr "Descartado"
 
+#: src/domains/nodes/components/NodeTabs.tsx
 #: src/routes/evidence.tsx
 #: src/shared/navigation/screens.ts
 msgid "Evidence"
 msgstr "Evidencia"
+
+#: src/domains/nodes/components/NodeTabs.tsx
+msgid "Exit code {code}"
+msgstr "Código de salida {code}"
 
 #: src/shared/navigation/Sidebar.tsx
 msgid "Expand the sidebar"
@@ -213,6 +226,7 @@ msgstr "Liberar a la fuerza"
 msgid "Gap"
 msgstr "Hueco"
 
+#: src/domains/nodes/components/NodeTabs.tsx
 #: src/routes/gaps.tsx
 #: src/shared/navigation/screens.ts
 msgid "Gaps"
@@ -247,6 +261,10 @@ msgstr "Salud"
 #: src/domains/my-work/components/MyWorkDetail.tsx
 msgid "Held by {holder} until {until}"
 msgstr "En poder de {holder} hasta las {until}"
+
+#: src/domains/nodes/components/NodeTabs.tsx
+msgid "History"
+msgstr "Historial"
 
 #: src/routes/-InboxPage.tsx
 #: src/shared/navigation/screens.ts
@@ -347,6 +365,7 @@ msgid "No differences"
 msgstr "Sin diferencias"
 
 #: src/domains/inbox/components/InboxDetail.tsx
+#: src/domains/nodes/components/NodeTabs.tsx
 msgid "No evidence yet"
 msgstr "Aún sin evidencia"
 
@@ -355,6 +374,10 @@ msgstr "Aún sin evidencia"
 msgid "No gates apply"
 msgstr "No se aplica ninguna puerta"
 
+#: src/domains/nodes/components/NodeTabs.tsx
+msgid "No history yet"
+msgstr "Aún sin historial"
+
 #: src/domains/nodes/components/NodeSide.tsx
 msgid "No links"
 msgstr "Sin enlaces"
@@ -362,6 +385,10 @@ msgstr "Sin enlaces"
 #: src/routes/-WorkPage.tsx
 msgid "No nodes match these filters"
 msgstr "Ningún nodo coincide con estos filtros"
+
+#: src/domains/nodes/components/NodeTabs.tsx
+msgid "No open items or gaps"
+msgstr "Sin elementos abiertos ni huecos"
 
 #: src/routes/-MyWorkPage.tsx
 msgid "No work is in progress"
@@ -403,6 +430,7 @@ msgstr "Solo una sesión humana puede hacer esto"
 msgid "Only a human session can force-release a lease"
 msgstr "Solo una sesión humana puede liberar una concesión a la fuerza"
 
+#: src/domains/nodes/components/NodeTabs.tsx
 #: src/routes/-WorkPage.tsx
 msgid "Open"
 msgstr "Abierto"
