@@ -7,7 +7,7 @@ import { ErrorState } from '@/shared/components/ErrorState/ErrorState';
 import { SkeletonRows } from '@/shared/components/Skeleton/Skeleton';
 import { SpecRow } from '@/domains/specs/components/SpecRow';
 import { useSpecs } from '@/domains/specs/hooks/useSpecs';
-import styles from '@/domains/specs/components/Specs.module.scss';
+import { Stack } from '@/shared/components/Stack/Stack';
 
 export function SpecsPage() {
   const { t } = useLingui();
@@ -22,25 +22,25 @@ export function SpecsPage() {
           <Trans>Specs</Trans>
         </h1>
       </VisuallyHidden>
-      <div className={styles.filters}>
+      <Stack gap={2}>
         <Checkbox
           isSelected={archived === true}
           onChange={(next) => void navigate({ to: '/specs', search: { archived: next || undefined }, replace: true })}
         >
           <Trans>Show archived</Trans>
         </Checkbox>
-      </div>
+      </Stack>
       {specs.error ? <ErrorState error={specs.error} onRetry={specs.refetch} /> : null}
       {!specs.error && specs.isPending ? <SkeletonRows /> : null}
       {!specs.error && !specs.isPending && specs.rollups.length === 0 ? (
         <EmptyState title={t`There are no specs yet`} hint={t`Create one with tektite new spec.`} />
       ) : null}
       {!specs.error && specs.rollups.length > 0 ? (
-        <ul className={styles.list} aria-label={t`Specs`}>
+        <Stack as="ul" gap={1} aria-label={t`Specs`}>
           {specs.rollups.map((rollup) => (
             <SpecRow key={rollup.spec.ref} rollup={rollup} />
           ))}
-        </ul>
+        </Stack>
       ) : null}
     </>
   );

@@ -3,7 +3,8 @@ import { Button } from '@/shared/components/Button/Button';
 import { PromptDialog } from '@/domains/nodes/components/PromptDialog';
 import { useViews } from '@/domains/views/hooks/useViews';
 import { toViewSearch, type ViewScreen } from '@/domains/views/utils/parsers';
-import styles from './Views.module.scss';
+import { Text } from '@/shared/components/Text/Text';
+import { Row } from '@/shared/components/Row/Row';
 
 type Props = { screen: ViewScreen; search: Record<string, string | boolean | undefined> };
 
@@ -14,7 +15,7 @@ export function SaveViewButton({ screen, search }: Props) {
   const empty = Object.keys(filters).length === 0;
 
   return (
-    <div className={styles.toolbar}>
+    <Row>
       <PromptDialog
         trigger={
           <Button isDisabled={empty || !views.available}>
@@ -32,10 +33,10 @@ export function SaveViewButton({ screen, search }: Props) {
         }}
       />
       {views.available ? null : (
-        <span className={styles.muted}>
+        <Text tone="muted">
           <Trans>Views cannot be saved because this browser blocks local storage.</Trans>
-        </span>
+        </Text>
       )}
-    </div>
+    </Row>
   );
 }

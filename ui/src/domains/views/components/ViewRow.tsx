@@ -6,7 +6,9 @@ import { ViewLink } from '@/domains/views/components/ViewLink';
 import { deleteView, renameView } from '@/domains/views/hooks/useViews';
 import { selectAddress, selectFilterSummary } from '@/domains/views/utils/selectors';
 import type { View } from '@/domains/views/utils/parsers';
-import styles from './Views.module.scss';
+import { Stack } from '@/shared/components/Stack/Stack';
+import { Text } from '@/shared/components/Text/Text';
+import { Card } from '@/shared/components/Card/Card';
 
 export function ViewRow({ view }: { view: View }) {
   const { t } = useLingui();
@@ -14,15 +16,15 @@ export function ViewRow({ view }: { view: View }) {
   const summary = selectFilterSummary(view.search);
 
   return (
-    <li className={styles.view} aria-label={name}>
-      <ViewLink view={view} className={styles.name}>
-        {name}
-      </ViewLink>
-      <span className={styles.meta}>
+    <Card as="li" aria-label={name}>
+      <Text weight="medium">
+        <ViewLink view={view}>{name}</ViewLink>
+      </Text>
+      <Text tone="muted" size="sm">
         {view.screen}
         {summary ? ` · ${summary}` : ''}
-      </span>
-      <div className={styles.actions}>
+      </Text>
+      <Stack start>
         <Button
           onPress={() => copyText(selectAddress(view, window.location.origin))}
           aria-label={t`Copy address of ${name}`}
@@ -48,7 +50,7 @@ export function ViewRow({ view }: { view: View }) {
         <Button onPress={() => deleteView(view.id)} aria-label={t`Delete ${name}`}>
           <Trans>Delete</Trans>
         </Button>
-      </div>
-    </li>
+      </Stack>
+    </Card>
   );
 }

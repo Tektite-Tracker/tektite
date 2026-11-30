@@ -4,6 +4,11 @@ import { cx } from '@/shared/utils/dom';
 import { formatElapsed } from '@/shared/utils/time';
 import { AgentLeases } from '@/domains/agents/components/AgentLeases';
 import type { ActorRow } from '@/domains/agents/utils/transforms';
+import { Stack } from '@/shared/components/Stack/Stack';
+import { Text } from '@/shared/components/Text/Text';
+import { Row } from '@/shared/components/Row/Row';
+import { Badge } from '@/shared/components/Badge/Badge';
+import { Card } from '@/shared/components/Card/Card';
 import styles from './Agents.module.scss';
 
 export function AgentCard({ row, now }: { row: ActorRow; now: number }) {
@@ -12,63 +17,68 @@ export function AgentCard({ row, now }: { row: ActorRow; now: number }) {
   const last = formatElapsed(row.lastAt, now);
 
   return (
-    <li className={styles.agent} aria-label={row.actor}>
-      <div className={styles.head}>
-        <h2 className={styles.name}>{row.actor}</h2>
-        <span className={styles.badge}>{row.human ? t`Human` : t`Automated`}</span>
+    <Card as="li" gap={3} aria-label={row.actor}>
+      <Row align="baseline">
+        <Text as="h2" weight="medium">
+          {row.actor}
+        </Text>
+        <Badge>{row.human ? t`Human` : t`Automated`}</Badge>
         {idle ? (
-          <span className={styles.meta}>
+          <Text tone="muted" size="sm">
             {last ? <Trans>Idle, last active {last} ago</Trans> : <Trans>Idle</Trans>}
-          </span>
+          </Text>
         ) : null}
-      </div>
+      </Row>
       {idle ? null : (
-        <section className={styles.section} aria-label={t`Leases`}>
-          <h3 className={styles.sectionTitle}>
+        <Stack as="section" gap={2} aria-label={t`Leases`}>
+          <Text as="h3">
             <Trans>Leases</Trans>
-          </h3>
-          <ul className={styles.items}>
+          </Text>
+          <Stack as="ul" gap={2}>
             {row.leases.map((lease) => (
               <AgentLeases key={lease.ref} actor={row.actor} lease={lease} now={now} />
             ))}
-          </ul>
-        </section>
+          </Stack>
+        </Stack>
       )}
       {row.released.map((entry) => {
         const by = entry.by;
         const title = entry.title;
         return (
-          <p key={entry.ref} className={styles.meta}>
+          <Text as="p" key={entry.ref} tone="muted" size="sm">
             <Trans>
               Lease on {title} released by a human ({by})
             </Trans>
-          </p>
+          </Text>
         );
       })}
       {row.notes.length > 0 ? (
-        <section className={styles.section} aria-label={t`Recent notes`}>
-          <h3 className={styles.sectionTitle}>
+        <Stack as="section" gap={2} aria-label={t`Recent notes`}>
+          <Text as="h3">
             <Trans>Recent notes</Trans>
-          </h3>
-          <ul className={styles.items}>
+          </Text>
+          <Stack as="ul" gap={2}>
             {row.notes.map((note) => (
               <li key={note.id}>
-                {note.body} <span className={styles.meta}>{note.title}</span>
+                {note.body}{' '}
+                <Text tone="muted" size="sm">
+                  {note.title}
+                </Text>
               </li>
             ))}
-          </ul>
-        </section>
+          </Stack>
+        </Stack>
       ) : null}
       {row.evidence.length > 0 ? (
-        <section className={styles.section} aria-label={t`Recent evidence`}>
-          <h3 className={styles.sectionTitle}>
+        <Stack as="section" gap={2} aria-label={t`Recent evidence`}>
+          <Text as="h3">
             <Trans>Recent evidence</Trans>
-          </h3>
-          <ul className={styles.items}>
+          </Text>
+          <Stack as="ul" gap={2}>
             {row.evidence.map((entry) => {
               const code = entry.exitCode;
               return (
-                <li key={entry.ref} className={styles.item}>
+                <Row as="li" key={entry.ref}>
                   <Link
                     to="/evidence"
                     search={{}}
@@ -76,15 +86,15 @@ export function AgentCard({ row, now }: { row: ActorRow; now: number }) {
                   >
                     {entry.claim}
                   </Link>
-                  <span className={styles.meta}>
+                  <Text tone="muted" size="sm">
                     {code === null ? t`No result` : code === 0 ? t`Passing` : t`Failing`}
-                  </span>
-                </li>
+                  </Text>
+                </Row>
               );
             })}
-          </ul>
-        </section>
+          </Stack>
+        </Stack>
       ) : null}
-    </li>
+    </Card>
   );
 }

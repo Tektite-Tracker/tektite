@@ -27,27 +27,6 @@
   border-left-color: var(--tektite-color-border-strong);
 }
 
-.actor {
-  font-weight: var(--tektite-weight-medium);
-}
-
-.badge {
-  padding: 0 var(--tektite-space-2);
-  border-radius: var(--tektite-radius-full);
-  background: var(--tektite-color-surface-hover);
-  font-size: var(--tektite-text-xs);
-}
-
-.type {
-  font-family: var(--tektite-font-mono);
-  font-size: var(--tektite-text-sm);
-}
-
-.meta {
-  color: var(--tektite-color-text-muted);
-  font-size: var(--tektite-text-sm);
-}
-
 .more {
   display: grid;
   justify-items: start;

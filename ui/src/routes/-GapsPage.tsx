@@ -8,6 +8,7 @@ import { List } from '@/shared/components/List/List';
 import { MasterDetail } from '@/shared/components/MasterDetail/MasterDetail';
 import { Row } from '@/shared/components/Row/Row';
 import { SkeletonRows } from '@/shared/components/Skeleton/Skeleton';
+import { Stack } from '@/shared/components/Stack/Stack';
 import { CreateGapDialog } from '@/domains/gaps/components/CreateGapDialog';
 import { GapDetail } from '@/domains/gaps/components/GapDetail';
 import { GapRow } from '@/domains/gaps/components/GapRow';
@@ -34,7 +35,7 @@ export function GapsPage() {
   const change = (next: Filters) => void navigate({ to: '/gaps', search: toGapsSearch(next), replace: true });
 
   return (
-    <>
+    <Stack gap={4}>
       <VisuallyHidden>
         <h1>
           <Trans>Gaps</Trans>
@@ -71,6 +72,6 @@ export function GapsPage() {
           detail={selectedRow ? <GapDetail row={selectedRow} /> : null}
         />
       ) : null}
-    </>
+    </Stack>
   );
 }

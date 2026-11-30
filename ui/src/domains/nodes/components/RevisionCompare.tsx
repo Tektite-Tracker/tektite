@@ -9,14 +9,15 @@ import { Radio, RadioGroup } from '@/shared/components/RadioGroup/RadioGroup';
 import { SkeletonBlock } from '@/shared/components/Skeleton/Skeleton';
 import { formatTimestamp } from '@/domains/nodes/utils/formatters';
 import type { Comparison } from '@/domains/nodes/utils/selectors';
-import styles from './Plan.module.scss';
+import { Stack } from '@/shared/components/Stack/Stack';
+import { Text } from '@/shared/components/Text/Text';
 
 type Props = { nodeRef: string; revisions: readonly RevisionDetail[]; initial: Comparison | null };
 
 export function RevisionList({ revisions }: { revisions: readonly RevisionDetail[] }) {
   const { t } = useLingui();
   return (
-    <ol className={styles.list} aria-label={t`Revisions`}>
+    <Stack as="ol" gap={1} aria-label={t`Revisions`}>
       {revisions.map((revision) => {
         const number = revision.number;
         return (
@@ -24,13 +25,13 @@ export function RevisionList({ revisions }: { revisions: readonly RevisionDetail
             <strong>
               <Trans>Revision {number}</Trans>
             </strong>
-            <span className={styles.meta}>
+            <Text tone="muted" size="sm">
               {revision.actor} · {formatTimestamp(revision.at)}
-            </span>
+            </Text>
           </li>
         );
       })}
-    </ol>
+    </Stack>
   );
 }
 
@@ -40,9 +41,9 @@ function Diff({ nodeRef, from, to }: { nodeRef: string; from: number; to: number
     enabled: from < to,
   });
   return from >= to ? (
-    <p className={styles.muted}>
+    <Text as="p" tone="muted">
       <Trans>Pick an older and a newer revision</Trans>
-    </p>
+    </Text>
   ) : diff.isError ? (
     <ErrorState error={diff.error} onRetry={() => void diff.refetch()} />
   ) : diff.data ? (
@@ -61,7 +62,7 @@ export function RevisionCompare({ nodeRef, revisions, initial }: Props) {
   const [picked, setPicked] = useState<Comparison | null>(null);
   const range = picked ?? initial;
   return range === null ? null : (
-    <div className={styles.compare}>
+    <Stack gap={3}>
       <RadioGroup
         label={t`From revision`}
         orientation="horizontal"
@@ -87,6 +88,6 @@ export function RevisionCompare({ nodeRef, revisions, initial }: Props) {
         ))}
       </RadioGroup>
       <Diff nodeRef={nodeRef} from={range.from} to={range.to} />
-    </div>
+    </Stack>
   );
 }

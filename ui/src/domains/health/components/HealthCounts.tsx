@@ -1,23 +1,31 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { Counts } from '@/domains/health/utils/transforms';
-import styles from './Health.module.scss';
+import { Card } from '@/shared/components/Card/Card';
+import { Row } from '@/shared/components/Row/Row';
+import { Text } from '@/shared/components/Text/Text';
 
 export function HealthCounts({ counts }: { counts: Counts }) {
   const { t } = useLingui();
   return (
-    <ul className={styles.counts} aria-label={t`Counts`}>
-      <li className={styles.count}>
-        <span className={`${styles.number} ${styles.error}`}>{counts.error}</span>
+    <Row as="ul" gap={4} aria-label={t`Counts`}>
+      <Card as="li" gap={1}>
+        <Text size="lg" weight="medium" tone="danger">
+          {counts.error}
+        </Text>
         <Trans>Errors</Trans>
-      </li>
-      <li className={styles.count}>
-        <span className={`${styles.number} ${styles.warning}`}>{counts.warning}</span>
+      </Card>
+      <Card as="li" gap={1}>
+        <Text size="lg" weight="medium" tone="warning">
+          {counts.warning}
+        </Text>
         <Trans>Warnings</Trans>
-      </li>
-      <li className={styles.count}>
-        <span className={`${styles.number} ${styles.note}`}>{counts.note}</span>
+      </Card>
+      <Card as="li" gap={1}>
+        <Text size="lg" weight="medium" tone="muted">
+          {counts.note}
+        </Text>
         <Trans>Notes</Trans>
-      </li>
-    </ul>
+      </Card>
+    </Row>
   );
 }

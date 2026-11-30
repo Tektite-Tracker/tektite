@@ -3,10 +3,12 @@ import { Icon } from '@/shared/components/Icon/Icon';
 import { cx } from '@/shared/utils/dom';
 import { formatElapsed } from '@/shared/utils/time';
 import { formatExitCode } from '@/domains/nodes/utils/formatters';
-import type { EvidenceRow as Row } from '@/domains/evidence/utils/transforms';
+import type { EvidenceRow as Entry } from '@/domains/evidence/utils/transforms';
+import { Row } from '@/shared/components/Row/Row';
+import { Text } from '@/shared/components/Text/Text';
 import styles from './Evidence.module.scss';
 
-export function EvidenceRow({ row, now }: { row: Row; now: number }) {
+export function EvidenceRow({ row, now }: { row: Entry; now: number }) {
   const { t } = useLingui();
   const { item } = row;
   const code = formatExitCode(item.exit_code);
@@ -16,24 +18,38 @@ export function EvidenceRow({ row, now }: { row: Row; now: number }) {
   const commit = item.commit;
 
   return (
-    <span className={styles.row}>
+    <Row as="span">
       <Icon
         name={row.result === 'passing' ? 'check' : 'close'}
         label={row.result === 'passing' ? t`Passing` : row.result === 'failing' ? t`Failing` : t`Unknown result`}
       />
       <span className={styles.title}>{item.claim || item.title}</span>
-      {item.command ? <code className={styles.code}>{item.command}</code> : null}
+      {item.command ? (
+        <Text as="code" size="sm" mono>
+          {item.command}
+        </Text>
+      ) : null}
       <span className={cx(styles.meta, resultClass)}>
         <Trans>Exit code {code}</Trans>
       </span>
-      {commit ? <span className={styles.meta}>{commit}</span> : null}
-      <span className={styles.meta}>{ticket}</span>
-      {age ? <span className={styles.meta}>{age}</span> : null}
-      {row.stale ? (
-        <span className={styles.stale}>
-          <Trans>Stale</Trans>
-        </span>
+      {commit ? (
+        <Text tone="muted" size="sm">
+          {commit}
+        </Text>
       ) : null}
-    </span>
+      <Text tone="muted" size="sm">
+        {ticket}
+      </Text>
+      {age ? (
+        <Text tone="muted" size="sm">
+          {age}
+        </Text>
+      ) : null}
+      {row.stale ? (
+        <Text tone="warning" size="sm">
+          <Trans>Stale</Trans>
+        </Text>
+      ) : null}
+    </Row>
   );
 }

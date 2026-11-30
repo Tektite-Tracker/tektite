@@ -12,6 +12,8 @@ import { formatExitCode, formatTimestamp } from '@/domains/nodes/utils/formatter
 import { useEvidenceDetail } from '@/domains/evidence/hooks/useEvidenceDetail';
 import { outputPreviewLines, selectIsCurrentCommit, selectOutputPreview } from '@/domains/evidence/utils/selectors';
 import type { EvidenceRow } from '@/domains/evidence/utils/transforms';
+import { Stack } from '@/shared/components/Stack/Stack';
+import { Text } from '@/shared/components/Text/Text';
 import styles from './Evidence.module.scss';
 
 function Output({ text }: { text: string }) {
@@ -19,7 +21,7 @@ function Output({ text }: { text: string }) {
   const [expanded, setExpanded] = useState(false);
   const preview = selectOutputPreview(text, outputPreviewLines);
   return (
-    <div className={styles.section}>
+    <Stack gap={2}>
       <pre className={styles.output} aria-label={t`Command output`}>
         {expanded || !preview.collapsed ? text : preview.shown}
       </pre>
@@ -28,7 +30,7 @@ function Output({ text }: { text: string }) {
           {expanded ? t`Collapse output` : t`Show all output`}
         </Button>
       ) : null}
-    </div>
+    </Stack>
   );
 }
 
@@ -36,15 +38,17 @@ function CommitInfo({ commit, head }: { commit: string; head: string }) {
   const current = selectIsCurrentCommit(head, commit);
   return commit ? (
     <p>
-      <code className={styles.code}>{commit}</code>{' '}
-      <span className={styles.meta}>
+      <Text as="code" size="sm" mono>
+        {commit}
+      </Text>{' '}
+      <Text tone="muted" size="sm">
         {current ? <Trans>This is the current commit</Trans> : <Trans>Not the current commit</Trans>}
-      </span>
+      </Text>
     </p>
   ) : (
-    <p className={styles.muted}>
+    <Text as="p" tone="muted">
       <Trans>No commit recorded</Trans>
-    </p>
+    </Text>
   );
 }
 
@@ -52,24 +56,24 @@ function Staleness({ row, files }: { row: EvidenceRow; files: readonly string[] 
   const { t } = useLingui();
   const commits = row.stale?.commits.join(', ') ?? '';
   return (
-    <section className={styles.section} aria-label={t`Staleness`}>
-      <h3 className={styles.sectionTitle}>
+    <Stack as="section" gap={2} aria-label={t`Staleness`}>
+      <Text as="h3">
         <Trans>Staleness</Trans>
-      </h3>
+      </Text>
       {files.length === 0 ? (
-        <p className={styles.muted}>
+        <Text as="p" tone="muted">
           <Trans>This evidence lists no files, so staleness cannot be judged.</Trans>
-        </p>
+        </Text>
       ) : row.stale ? (
-        <p className={styles.stale}>
+        <Text as="p" tone="warning" size="sm">
           <Trans>Possibly stale: later commits touched its files ({commits}).</Trans>
-        </p>
+        </Text>
       ) : (
-        <p className={styles.muted}>
+        <Text as="p" tone="muted">
           <Trans>No later commit touched its files.</Trans>
-        </p>
+        </Text>
       )}
-    </section>
+    </Stack>
   );
 }
 
@@ -77,7 +81,7 @@ function Rerun({ nodeRef }: { nodeRef: string }) {
   const session = useSession();
   const rerun = useMutation(rerunMutation());
   return (
-    <div className={styles.actions}>
+    <Stack start>
       <Button
         isDisabled={!session.allowRun || rerun.isPending}
         onPress={() => rerun.mutate({ path: { ref: nodeRef }, body: {} })}
@@ -85,12 +89,12 @@ function Rerun({ nodeRef }: { nodeRef: string }) {
         <Trans>Rerun</Trans>
       </Button>
       {session.allowRun ? null : (
-        <p className={styles.muted}>
+        <Text as="p" tone="muted">
           <Trans>Running commands is off. Start the server with tektite serve --allow-run to enable it.</Trans>
-        </p>
+        </Text>
       )}
       {rerun.error ? <ActionError error={rerun.error} /> : null}
-    </div>
+    </Stack>
   );
 }
 
@@ -105,29 +109,35 @@ export function EvidenceDetail({ row }: { row: EvidenceRow }) {
   const actor = item.actor;
 
   return (
-    <div className={styles.detail}>
-      <h2 className={styles.detailTitle}>{item.claim || item.title}</h2>
-      <p className={styles.meta}>
+    <Stack gap={4}>
+      <Text as="h2" size="lg">
+        {item.claim || item.title}
+      </Text>
+      <Text as="p" tone="muted" size="sm">
         <Trans>
           Exit code {code} · {actor} · {when}
         </Trans>
-      </p>
+      </Text>
       <p>
         <Link to="/nodes/$ref" params={{ ref: row.ticket.ref }}>
           {ticket}
         </Link>
       </p>
-      {item.command ? <code className={styles.code}>{item.command}</code> : null}
-      <section className={styles.section} aria-label={t`Commit`}>
-        <h3 className={styles.sectionTitle}>
+      {item.command ? (
+        <Text as="code" size="sm" mono>
+          {item.command}
+        </Text>
+      ) : null}
+      <Stack as="section" gap={2} aria-label={t`Commit`}>
+        <Text as="h3">
           <Trans>Commit</Trans>
-        </h3>
+        </Text>
         <CommitInfo commit={item.commit} head={session.commit} />
-      </section>
-      <section className={styles.section} aria-label={t`Output`}>
-        <h3 className={styles.sectionTitle}>
+      </Stack>
+      <Stack as="section" gap={2} aria-label={t`Output`}>
+        <Text as="h3">
           <Trans>Output</Trans>
-        </h3>
+        </Text>
         {detail.output.isError ? (
           <ErrorState error={detail.output.error} onRetry={() => void detail.output.refetch()} />
         ) : typeof detail.output.data === 'string' ? (
@@ -135,9 +145,9 @@ export function EvidenceDetail({ row }: { row: EvidenceRow }) {
         ) : (
           <SkeletonBlock lines={4} />
         )}
-      </section>
+      </Stack>
       <Staleness row={row} files={detail.files} />
       <Rerun nodeRef={item.ref} />
-    </div>
+    </Stack>
   );
 }

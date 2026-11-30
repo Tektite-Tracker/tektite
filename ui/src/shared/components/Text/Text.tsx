@@ -9,6 +9,7 @@ type Props = Omit<HTMLAttributes<HTMLElement>, 'className'> & {
   weight?: 'regular' | 'medium';
   mono?: boolean;
   grow?: boolean;
+  dateTime?: string;
   className?: string;
   children?: ReactNode;
 };

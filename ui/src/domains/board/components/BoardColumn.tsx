@@ -4,6 +4,7 @@ import { GridList } from '@/shared/components/GridList/GridList';
 import { BoardCard } from '@/domains/board/components/BoardCard';
 import { cardType, encodeCard, parseDraggedCard } from '@/domains/board/utils/parsers';
 import { selectIsMovable } from '@/domains/board/utils/selectors';
+import { Text } from '@/shared/components/Text/Text';
 import styles from './Board.module.scss';
 
 type Props = {
@@ -35,10 +36,10 @@ export function BoardColumn({ id, label, items, showDropped, onMove, onDragStart
 
   return (
     <section className={styles.column} aria-label={label}>
-      <h2 className={styles.heading}>
+      <Text as="h2">
         {label}
         <span className={styles.count}>{items.length}</span>
-      </h2>
+      </Text>
       <GridList aria-label={label} items={items} dragAndDropHooks={dragAndDropHooks}>
         {(card) => <BoardCard card={card} showDropped={showDropped} onMove={onMove} />}
       </GridList>
