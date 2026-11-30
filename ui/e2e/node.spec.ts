@@ -15,3 +15,12 @@ test('Wikilinks and typed links', async ({ page }) => {
   await expect(page).toHaveURL(new RegExp(`/nodes/${refs().retry}$`));
   await expect(page.getByRole('heading', { level: 1, name: 'Retry failed uploads' })).toBeVisible();
 });
+
+test('Evidence tab', async ({ page }) => {
+  await page.goto(`/nodes/${refs().shipped}`);
+  await page.getByRole('tab', { name: 'Evidence' }).click();
+  await expect(page.getByRole('tabpanel')).toContainText('chunking works');
+  await expect(page.getByRole('tabpanel')).toContainText('Exit code');
+  await page.getByRole('tab', { name: 'History' }).click();
+  await expect(page.getByRole('tabpanel')).toContainText('set-status');
+});

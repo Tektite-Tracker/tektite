@@ -1,0 +1,1 @@
+ui: lint, lint:styles, typecheck, test (51 passed), build and e2e (13 passed) pass. e2e: Evidence tab (evidence claim and exit code, then the history tab shows the set-status event). Vitest: Gaps tab, History tab, Evidence tab.
