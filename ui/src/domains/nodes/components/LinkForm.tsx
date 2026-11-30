@@ -2,14 +2,14 @@ import { useLingui } from '@lingui/react/macro';
 import { useMutation } from '@tanstack/react-query';
 import { linkMutation } from '@/shared/api/generated/@tanstack/react-query.gen';
 import { ActionForm } from '@/domains/nodes/components/ActionForm';
-import { useAppForm } from '@/shared/hooks/useAppForm';
+import { useForm } from '@/shared/components/Form/useForm';
 import { linkFormSchema, parseLinkForm } from '@/domains/nodes/utils/parsers';
 import { linkTypes } from '@/domains/nodes/utils/selectors';
 
 export function LinkForm({ nodeRef }: { nodeRef: string }) {
   const { t } = useLingui();
   const link = useMutation(linkMutation());
-  const form = useAppForm({
+  const form = useForm({
     defaultValues: { rel: linkTypes[0] as string, target: '' },
     validators: { onSubmit: linkFormSchema },
     onSubmit: ({ value, formApi }) => {

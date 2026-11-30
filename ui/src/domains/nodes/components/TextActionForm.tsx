@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { ActionForm } from '@/domains/nodes/components/ActionForm';
-import { useAppForm } from '@/shared/hooks/useAppForm';
+import { useForm } from '@/shared/components/Form/useForm';
 import { parseTextForm, textFormSchema } from '@/shared/utils/form';
 
 type Props = {
@@ -15,7 +15,7 @@ type Props = {
 };
 
 export function TextActionForm({ label, fieldLabel, submitLabel, pending, error, autoFocus, intro, onSubmit }: Props) {
-  const form = useAppForm({
+  const form = useForm({
     defaultValues: { text: '' },
     validators: { onSubmit: textFormSchema },
     onSubmit: ({ value, formApi }) => {

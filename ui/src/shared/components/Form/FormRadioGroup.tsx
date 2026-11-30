@@ -1,5 +1,5 @@
 import { Radio, RadioGroup } from '@/shared/components/RadioGroup/RadioGroup';
-import { useFieldContext } from '@/shared/hooks/useFormContexts';
+import { useFieldContext } from '@/shared/components/Form/context';
 
 type Props = { label: string; options: readonly string[] };
 
