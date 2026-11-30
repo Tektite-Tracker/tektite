@@ -11,6 +11,10 @@ msgstr ""
 msgid "{awaiting} awaiting approval"
 msgstr "{awaiting} pendientes de aprobación"
 
+#: src/domains/board/components/BoardCard.tsx
+msgid "{blockers} blockers"
+msgstr "{blockers} bloqueos"
+
 #: src/domains/specs/components/SpecProgress.tsx
 msgid "{done} of {total} done"
 msgstr "{done} de {total} hechos"
@@ -49,6 +53,7 @@ msgstr "Actuando como {actor}"
 msgid "Actions"
 msgstr "Acciones"
 
+#: src/routes/-BoardPage.tsx
 #: src/routes/-WorkPage.tsx
 msgid "Active"
 msgstr "Activo"
@@ -140,6 +145,7 @@ msgid "Awaiting approval. These tickets are held back:"
 msgstr "Pendiente de aprobación. Estos tickets están retenidos:"
 
 #: src/domains/work/components/WorkFilters.tsx
+#: src/routes/-BoardPage.tsx
 #: src/routes/-WorkPage.tsx
 msgid "Blocked"
 msgstr "Bloqueado"
@@ -166,7 +172,7 @@ msgid "Blocks nothing"
 msgstr "No bloquea nada"
 
 #: src/domains/shell/hooks/useScreens.ts
-#: src/routes/board.tsx
+#: src/routes/-BoardPage.tsx
 msgid "Board"
 msgstr "Tablero"
 
@@ -180,6 +186,7 @@ msgstr "Comprueba que tektite serve esté en marcha y vuelve a intentarlo."
 msgid "Claim"
 msgstr "Reclamar"
 
+#: src/domains/board/components/BoardFilters.tsx
 #: src/domains/evidence/components/EvidenceFilters.tsx
 #: src/domains/gaps/components/GapsFilters.tsx
 #: src/domains/work/components/WorkFilters.tsx
@@ -241,6 +248,7 @@ msgstr "Conectando con el servidor"
 msgid "Copy path"
 msgstr "Copiar ruta"
 
+#: src/routes/-BoardPage.tsx
 #: src/routes/-WorkPage.tsx
 msgid "Create a ticket with tektite new ticket."
 msgstr "Crea un ticket con tektite new ticket."
@@ -286,10 +294,12 @@ msgstr "Diagnósticos"
 msgid "Differences"
 msgstr "Diferencias"
 
+#: src/routes/-BoardPage.tsx
 #: src/routes/-WorkPage.tsx
 msgid "Done"
 msgstr "Hecho"
 
+#: src/routes/-BoardPage.tsx
 #: src/routes/-WorkPage.tsx
 msgid "Dropped"
 msgstr "Descartado"
@@ -339,6 +349,7 @@ msgstr "Falla: {names}"
 msgid "File"
 msgstr "Archivo"
 
+#: src/domains/board/components/BoardFilters.tsx
 #: src/domains/evidence/components/EvidenceFilters.tsx
 #: src/domains/gaps/components/GapsFilters.tsx
 #: src/domains/inbox/components/InboxFilters.tsx
@@ -504,6 +515,14 @@ msgstr "Mío"
 msgid "Missing: {list}"
 msgstr "Falta: {list}"
 
+#: src/domains/board/components/BoardCard.tsx
+msgid "Move"
+msgstr "Mover"
+
+#: src/domains/board/components/BoardCard.tsx
+msgid "Move {title}"
+msgstr "Mover {title}"
+
 #: src/domains/shell/hooks/useScreens.ts
 #: src/routes/-MyWorkPage.tsx
 msgid "My work"
@@ -637,6 +656,7 @@ msgid "Only a human session can force-release a lease"
 msgstr "Solo una sesión humana puede liberar una concesión a la fuerza"
 
 #: src/domains/nodes/components/NodeTabs.tsx
+#: src/routes/-BoardPage.tsx
 #: src/routes/-WorkPage.tsx
 msgid "Open"
 msgstr "Abierto"
@@ -661,6 +681,7 @@ msgstr "Elementos abiertos"
 msgid "Open settings"
 msgstr "Abrir ajustes"
 
+#: src/routes/-BoardPage.tsx
 #: src/routes/-WorkPage.tsx
 msgid "Other"
 msgstr "Otros"
@@ -801,6 +822,7 @@ msgstr "Resultados"
 msgid "Retry"
 msgstr "Reintentar"
 
+#: src/routes/-BoardPage.tsx
 #: src/routes/-InboxPage.tsx
 #: src/routes/-WorkPage.tsx
 msgid "Review"
@@ -860,6 +882,10 @@ msgstr "Mostrar archivados"
 #: src/domains/gaps/components/GapsFilters.tsx
 msgid "Show closed gaps"
 msgstr "Mostrar huecos cerrados"
+
+#: src/domains/board/components/BoardFilters.tsx
+msgid "Show dropped"
+msgstr "Mostrar descartados"
 
 #: src/domains/work/components/WorkFilters.tsx
 msgid "Show superseded"
@@ -946,6 +972,10 @@ msgstr "Tema: sistema"
 msgid "There are no specs yet"
 msgstr "Aún no hay specs"
 
+#: src/routes/-BoardPage.tsx
+msgid "There are no tickets yet"
+msgstr "Aún no hay tickets"
+
 #: src/routes/-EvidencePage.tsx
 msgid "There is no evidence yet"
 msgstr "Aún no hay evidencia"
@@ -1000,6 +1030,7 @@ msgstr "Prueba a quitar un filtro."
 msgid "Under (node reference)"
 msgstr "Bajo (referencia del nodo)"
 
+#: src/domains/board/components/BoardFilters.tsx
 #: src/domains/gaps/components/GapsFilters.tsx
 #: src/domains/inbox/components/InboxFilters.tsx
 #: src/domains/work/components/WorkFilters.tsx

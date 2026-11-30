@@ -1,10 +1,8 @@
-import { Trans } from '@lingui/react/macro';
 import { createFileRoute } from '@tanstack/react-router';
+import { parseBoardSearch } from '@/domains/board/utils/parsers';
+import { BoardPage } from './-BoardPage';
 
 export const Route = createFileRoute('/board')({
-  component: () => (
-    <h1>
-      <Trans>Board</Trans>
-    </h1>
-  ),
+  validateSearch: parseBoardSearch,
+  component: BoardPage,
 });

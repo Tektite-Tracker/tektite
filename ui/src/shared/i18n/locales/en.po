@@ -11,6 +11,10 @@ msgstr ""
 msgid "{awaiting} awaiting approval"
 msgstr "{awaiting} awaiting approval"
 
+#: src/domains/board/components/BoardCard.tsx
+msgid "{blockers} blockers"
+msgstr "{blockers} blockers"
+
 #: src/domains/specs/components/SpecProgress.tsx
 msgid "{done} of {total} done"
 msgstr "{done} of {total} done"
@@ -49,6 +53,7 @@ msgstr "Acting as {actor}"
 msgid "Actions"
 msgstr "Actions"
 
+#: src/routes/-BoardPage.tsx
 #: src/routes/-WorkPage.tsx
 msgid "Active"
 msgstr "Active"
@@ -140,6 +145,7 @@ msgid "Awaiting approval. These tickets are held back:"
 msgstr "Awaiting approval. These tickets are held back:"
 
 #: src/domains/work/components/WorkFilters.tsx
+#: src/routes/-BoardPage.tsx
 #: src/routes/-WorkPage.tsx
 msgid "Blocked"
 msgstr "Blocked"
@@ -166,7 +172,7 @@ msgid "Blocks nothing"
 msgstr "Blocks nothing"
 
 #: src/domains/shell/hooks/useScreens.ts
-#: src/routes/board.tsx
+#: src/routes/-BoardPage.tsx
 msgid "Board"
 msgstr "Board"
 
@@ -180,6 +186,7 @@ msgstr "Check that tektite serve is running, then retry."
 msgid "Claim"
 msgstr "Claim"
 
+#: src/domains/board/components/BoardFilters.tsx
 #: src/domains/evidence/components/EvidenceFilters.tsx
 #: src/domains/gaps/components/GapsFilters.tsx
 #: src/domains/work/components/WorkFilters.tsx
@@ -241,6 +248,7 @@ msgstr "Connecting to the server"
 msgid "Copy path"
 msgstr "Copy path"
 
+#: src/routes/-BoardPage.tsx
 #: src/routes/-WorkPage.tsx
 msgid "Create a ticket with tektite new ticket."
 msgstr "Create a ticket with tektite new ticket."
@@ -286,10 +294,12 @@ msgstr "Diagnostics"
 msgid "Differences"
 msgstr "Differences"
 
+#: src/routes/-BoardPage.tsx
 #: src/routes/-WorkPage.tsx
 msgid "Done"
 msgstr "Done"
 
+#: src/routes/-BoardPage.tsx
 #: src/routes/-WorkPage.tsx
 msgid "Dropped"
 msgstr "Dropped"
@@ -339,6 +349,7 @@ msgstr "Fails: {names}"
 msgid "File"
 msgstr "File"
 
+#: src/domains/board/components/BoardFilters.tsx
 #: src/domains/evidence/components/EvidenceFilters.tsx
 #: src/domains/gaps/components/GapsFilters.tsx
 #: src/domains/inbox/components/InboxFilters.tsx
@@ -504,6 +515,14 @@ msgstr "Mine"
 msgid "Missing: {list}"
 msgstr "Missing: {list}"
 
+#: src/domains/board/components/BoardCard.tsx
+msgid "Move"
+msgstr "Move"
+
+#: src/domains/board/components/BoardCard.tsx
+msgid "Move {title}"
+msgstr "Move {title}"
+
 #: src/domains/shell/hooks/useScreens.ts
 #: src/routes/-MyWorkPage.tsx
 msgid "My work"
@@ -637,6 +656,7 @@ msgid "Only a human session can force-release a lease"
 msgstr "Only a human session can force-release a lease"
 
 #: src/domains/nodes/components/NodeTabs.tsx
+#: src/routes/-BoardPage.tsx
 #: src/routes/-WorkPage.tsx
 msgid "Open"
 msgstr "Open"
@@ -661,6 +681,7 @@ msgstr "Open items"
 msgid "Open settings"
 msgstr "Open settings"
 
+#: src/routes/-BoardPage.tsx
 #: src/routes/-WorkPage.tsx
 msgid "Other"
 msgstr "Other"
@@ -801,6 +822,7 @@ msgstr "Results"
 msgid "Retry"
 msgstr "Retry"
 
+#: src/routes/-BoardPage.tsx
 #: src/routes/-InboxPage.tsx
 #: src/routes/-WorkPage.tsx
 msgid "Review"
@@ -860,6 +882,10 @@ msgstr "Show archived"
 #: src/domains/gaps/components/GapsFilters.tsx
 msgid "Show closed gaps"
 msgstr "Show closed gaps"
+
+#: src/domains/board/components/BoardFilters.tsx
+msgid "Show dropped"
+msgstr "Show dropped"
 
 #: src/domains/work/components/WorkFilters.tsx
 msgid "Show superseded"
@@ -946,6 +972,10 @@ msgstr "Theme: system"
 msgid "There are no specs yet"
 msgstr "There are no specs yet"
 
+#: src/routes/-BoardPage.tsx
+msgid "There are no tickets yet"
+msgstr "There are no tickets yet"
+
 #: src/routes/-EvidencePage.tsx
 msgid "There is no evidence yet"
 msgstr "There is no evidence yet"
@@ -1000,6 +1030,7 @@ msgstr "Try removing a filter."
 msgid "Under (node reference)"
 msgstr "Under (node reference)"
 
+#: src/domains/board/components/BoardFilters.tsx
 #: src/domains/gaps/components/GapsFilters.tsx
 #: src/domains/inbox/components/InboxFilters.tsx
 #: src/domains/work/components/WorkFilters.tsx
