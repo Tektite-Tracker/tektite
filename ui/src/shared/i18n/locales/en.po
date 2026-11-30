@@ -7,7 +7,12 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+#: src/domains/my-work/components/MyWorkRow.tsx
+msgid "{left} left"
+msgstr "{left} left"
+
 #: src/domains/inbox/components/InboxDetail.tsx
+#: src/domains/my-work/components/MyWorkDetail.tsx
 msgid "A reason is required"
 msgstr "A reason is required"
 
@@ -20,6 +25,7 @@ msgstr "Acting as {actor}"
 msgid "Activity"
 msgstr "Activity"
 
+#: src/routes/-MyWorkPage.tsx
 #: src/routes/agents.tsx
 #: src/shared/navigation/screens.ts
 msgid "Agents"
@@ -58,6 +64,10 @@ msgstr "Board"
 msgid "Check that tektite serve is running, then retry."
 msgstr "Check that tektite serve is running, then retry."
 
+#: src/domains/my-work/components/MyWorkDetail.tsx
+msgid "Claim"
+msgstr "Claim"
+
 #: src/shared/navigation/Sidebar.tsx
 msgid "Collapse the sidebar"
 msgstr "Collapse the sidebar"
@@ -90,6 +100,10 @@ msgstr "Dark"
 msgid "Density"
 msgstr "Density"
 
+#: src/routes/-MyWorkPage.tsx
+msgid "Details"
+msgstr "Details"
+
 #: src/shared/components/DiffView/DiffView.tsx
 msgid "Differences"
 msgstr "Differences"
@@ -114,6 +128,10 @@ msgstr "Fails: {names}"
 #: src/domains/inbox/components/InboxFilters.tsx
 msgid "Filters"
 msgstr "Filters"
+
+#: src/domains/my-work/components/MyWorkDetail.tsx
+msgid "Force release"
+msgstr "Force release"
 
 #: src/domains/inbox/components/InboxFilters.tsx
 msgid "Gap"
@@ -140,10 +158,18 @@ msgstr "Go to My work"
 msgid "Go to the Inbox"
 msgstr "Go to the Inbox"
 
+#: src/routes/-MyWorkPage.tsx
+msgid "Go to Work"
+msgstr "Go to Work"
+
 #: src/routes/health.tsx
 #: src/shared/navigation/screens.ts
 msgid "Health"
 msgstr "Health"
+
+#: src/domains/my-work/components/MyWorkDetail.tsx
+msgid "Held by {holder} until {until}"
+msgstr "Held by {holder} until {until}"
 
 #: src/routes/-InboxPage.tsx
 #: src/shared/navigation/screens.ts
@@ -152,6 +178,7 @@ msgstr "Inbox"
 
 #: src/domains/inbox/components/InboxDetail.tsx
 #: src/domains/inbox/components/InboxFilters.tsx
+#: src/domains/my-work/components/MyWorkDetail.tsx
 msgid "Kind"
 msgstr "Kind"
 
@@ -175,6 +202,14 @@ msgstr "Language: Spanish"
 msgid "Latest evidence"
 msgstr "Latest evidence"
 
+#: src/domains/my-work/components/MyWorkRow.tsx
+msgid "Lease expired"
+msgstr "Lease expired"
+
+#: src/domains/my-work/components/MyWorkDetail.tsx
+msgid "Lease holder"
+msgstr "Lease holder"
+
 #: src/shared/settings/SettingsDialog.tsx
 msgid "Light"
 msgstr "Light"
@@ -195,14 +230,22 @@ msgstr "Menu"
 msgid "met"
 msgstr "met"
 
+#: src/routes/-MyWorkPage.tsx
+msgid "Mine"
+msgstr "Mine"
+
 #: src/shared/components/ErrorState/ErrorState.tsx
 msgid "Missing: {list}"
 msgstr "Missing: {list}"
 
-#: src/routes/my-work.tsx
+#: src/routes/-MyWorkPage.tsx
 #: src/shared/navigation/screens.ts
 msgid "My work"
 msgstr "My work"
+
+#: src/routes/-MyWorkPage.tsx
+msgid "Next up"
+msgstr "Next up"
 
 #: src/shared/components/DiffView/DiffView.tsx
 msgid "No differences"
@@ -216,9 +259,21 @@ msgstr "No evidence yet"
 msgid "No gates apply"
 msgstr "No gates apply"
 
+#: src/routes/-MyWorkPage.tsx
+msgid "No work is in progress"
+msgstr "No work is in progress"
+
+#: src/domains/my-work/components/MyWorkDetail.tsx
+msgid "Nobody"
+msgstr "Nobody"
+
 #: src/shared/connection/StatusBar.tsx
 msgid "Not connected"
 msgstr "Not connected"
+
+#: src/routes/-MyWorkPage.tsx
+msgid "Nothing is leased and nothing was touched recently."
+msgstr "Nothing is leased and nothing was touched recently."
 
 #: src/routes/-InboxPage.tsx
 msgid "Nothing is waiting on a human right now."
@@ -239,6 +294,10 @@ msgstr "Nothing needs your attention"
 #: src/domains/inbox/components/InboxDetail.tsx
 msgid "Only a human session can do this"
 msgstr "Only a human session can do this"
+
+#: src/domains/my-work/components/MyWorkDetail.tsx
+msgid "Only a human session can force-release a lease"
+msgstr "Only a human session can force-release a lease"
 
 #: src/shared/settings/useSettingsCommands.ts
 msgid "Open settings"
@@ -282,12 +341,26 @@ msgid "Preview"
 msgstr "Preview"
 
 #: src/domains/inbox/components/InboxDetail.tsx
+#: src/domains/my-work/components/MyWorkDetail.tsx
 msgid "Properties"
 msgstr "Properties"
 
 #: src/domains/inbox/components/InboxDetail.tsx
+#: src/domains/my-work/components/MyWorkDetail.tsx
 msgid "Reason"
 msgstr "Reason"
+
+#: src/routes/-MyWorkPage.tsx
+msgid "Recent"
+msgstr "Recent"
+
+#: src/domains/my-work/components/MyWorkDetail.tsx
+msgid "Release {title} from {holder}?"
+msgstr "Release {title} from {holder}?"
+
+#: src/domains/my-work/components/MyWorkDetail.tsx
+msgid "Release the lease"
+msgstr "Release the lease"
 
 #: src/shared/commands/CommandPalette.tsx
 msgid "Results"
@@ -333,6 +406,7 @@ msgid "Specs"
 msgstr "Specs"
 
 #: src/domains/inbox/components/InboxDetail.tsx
+#: src/domains/my-work/components/MyWorkDetail.tsx
 msgid "Status"
 msgstr "Status"
 
@@ -401,3 +475,7 @@ msgstr "Waiting on a human"
 #: src/shared/navigation/screens.ts
 msgid "Work"
 msgstr "Work"
+
+#: src/routes/-MyWorkPage.tsx
+msgid "Work in progress"
+msgstr "Work in progress"
