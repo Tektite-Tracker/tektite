@@ -5,7 +5,7 @@ import { ActionForm } from '@/domains/nodes/components/ActionForm';
 import { Button } from '@/shared/components/Button/Button';
 import { Dialog, DialogTitle, DialogTrigger } from '@/shared/components/Dialog/Dialog';
 import { useForm } from '@/shared/components/Form/useForm';
-import { createGapSchema, parseCreateGap } from '@/domains/gaps/utils/parsers';
+import { createGapSchema } from '@/domains/gaps/utils/parsers';
 
 function CreateGapForm({ parent, close }: { parent: string; close: () => void }) {
   const { t } = useLingui();
@@ -14,12 +14,8 @@ function CreateGapForm({ parent, close }: { parent: string; close: () => void })
     defaultValues: { parent, title: '' },
     validators: { onSubmit: createGapSchema },
     onSubmit: ({ value }) => {
-      const parsed = parseCreateGap(value);
-      if (parsed.success)
-        create.mutate(
-          { body: { kind: 'gap', title: parsed.data.title, parent: parsed.data.parent } },
-          { onSuccess: close },
-        );
+      const { title, parent } = createGapSchema.parse(value);
+      create.mutate({ body: { kind: 'gap', title, parent } }, { onSuccess: close });
     },
   });
 
