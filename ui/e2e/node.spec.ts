@@ -1,0 +1,17 @@
+import { expect, refs, test } from './test';
+
+test('Body and properties', async ({ page }) => {
+  await page.goto(`/nodes/${refs().policy}`);
+  await expect(page.getByRole('heading', { level: 1, name: 'Retry policy' })).toBeVisible();
+  await expect(page.getByRole('list', { name: 'Properties' }).or(page.getByLabel('Properties'))).toContainText('ticket');
+  await expect(page.getByRole('button', { name: 'Copy path' })).toBeVisible();
+  await expect(page.getByText('<script>alert(1)</script>')).toBeVisible();
+});
+
+test('Wikilinks and typed links', async ({ page }) => {
+  await page.goto(`/nodes/${refs().policy}`);
+  await expect(page.getByText('missing-000').first()).toBeVisible();
+  await page.getByRole('link', { name: refs().retry }).first().click();
+  await expect(page).toHaveURL(new RegExp(`/nodes/${refs().retry}$`));
+  await expect(page.getByRole('heading', { level: 1, name: 'Retry failed uploads' })).toBeVisible();
+});

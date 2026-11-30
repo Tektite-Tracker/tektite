@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseApiError, parseChange, parseSettings, parseUnifiedDiff, splitWikilinks } from './parsers';
+import { parseApiError, parseGates, parseChange, parseSettings, parseUnifiedDiff, splitWikilinks } from './parsers';
 
 describe('parseChange', () => {
   it('A file changes on disk', () => {
@@ -62,5 +62,12 @@ describe('parseSettings', () => {
     expect(parseSettings('{"theme":"neon","locale":"fr"}')).toEqual({ theme: 'system', density: 'comfortable', locale: 'en' });
     expect(parseSettings('not json')).toEqual({ theme: 'system', density: 'comfortable', locale: 'en' });
     expect(parseSettings('[1]')).toEqual({ theme: 'system', density: 'comfortable', locale: 'en' });
+  });
+});
+
+describe('parseGates', () => {
+  it('What is missing for done', () => {
+    expect(parseGates([{ name: 'evidence', met: false, reason: 'none', items: ['t-1'] }])).toEqual([{ name: 'evidence', rule: '', reason: 'none', blocks: '', items: ['t-1'], met: false }]);
+    expect(parseGates(null)).toEqual([]);
   });
 });

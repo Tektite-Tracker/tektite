@@ -22,6 +22,8 @@ const parseGate = (value: unknown): Gate => {
   return { name: text(record.name), rule: text(record.rule), reason: text(record.reason), blocks: text(record.blocks), items: strings(record.items), met: record.met === true };
 };
 
+export const parseGates = (value: unknown): Gate[] => (Array.isArray(value) ? value.map(parseGate) : []);
+
 export const parseApiError = (error: unknown): ParsedError => {
   if (typeof error === 'object' && error !== null) {
     const record = error as Record<string, unknown>;
@@ -30,7 +32,7 @@ export const parseApiError = (error: unknown): ParsedError => {
         kind: text(record.kind),
         message: record.message,
         hint: text(record.hint),
-        gates: Array.isArray(record.gates) ? record.gates.map(parseGate) : [],
+        gates: parseGates(record.gates),
       };
     }
   }
