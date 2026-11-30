@@ -1,5 +1,8 @@
 import type { IconName } from '@/shared/components/Icon/icons';
 
+export const statusOrder = ['active', 'review', 'blocked', 'open', 'done', 'dropped'] as const;
+export const linkTypes = ['implements', 'blocks', 'evidences', 'supersedes', 'derived-from'] as const;
+
 type OpenItem = { block: string; closed: boolean; text: string; evidence?: string };
 type GapNode = { ref: string; title: string; status: string };
 

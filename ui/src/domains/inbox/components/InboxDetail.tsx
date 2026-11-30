@@ -1,7 +1,12 @@
 import { Trans, useLingui } from '@lingui/react/macro';
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { useState, type FormEvent } from 'react';
-import { explainPolicyOptions, showNodeOptions } from '@/shared/api/generated/@tanstack/react-query.gen';
+import {
+  approveMutation,
+  explainPolicyOptions,
+  setStatusMutation,
+  showNodeOptions,
+} from '@/shared/api/generated/@tanstack/react-query.gen';
 import type { ShowDoc } from '@/shared/api/generated/types.gen';
 import { ActionError } from '@/domains/nodes/components/ActionError';
 import { Button } from '@/shared/components/Button/Button';
@@ -13,7 +18,6 @@ import { TextField } from '@/shared/components/TextField/TextField';
 import { useSession } from '@/shared/hooks/useSession';
 import { parseOverrideForm } from '@/domains/inbox/utils/parsers';
 import { fieldErrors } from '@/shared/utils/form';
-import { useInboxActions } from '@/domains/inbox/hooks/useInboxActions';
 import type { Need } from '@/domains/inbox/utils/transforms';
 import styles from './Inbox.module.scss';
 
@@ -35,7 +39,8 @@ function InboxDetailBody({ nodeRef, need, doc }: Props & { doc: ShowDoc }) {
   const { t } = useLingui();
   const policy = useQuery(explainPolicyOptions({ path: { ref: nodeRef } }));
   const session = useSession();
-  const actions = useInboxActions(nodeRef);
+  const approve = useMutation(approveMutation());
+  const override = useMutation(setStatusMutation());
   const [overrideOpen, setOverrideOpen] = useState(false);
   const [reason, setReason] = useState('');
   const [submitted, setSubmitted] = useState(false);
@@ -51,11 +56,16 @@ function InboxDetailBody({ nodeRef, need, doc }: Props & { doc: ShowDoc }) {
     event.preventDefault();
     setSubmitted(true);
     if (form.success) {
-      actions.override(form.data.reason, () => {
-        setOverrideOpen(false);
-        setReason('');
-        setSubmitted(false);
-      });
+      override.mutate(
+        { path: { ref: nodeRef }, body: { status: 'done', override: form.data.reason } },
+        {
+          onSuccess: () => {
+            setOverrideOpen(false);
+            setReason('');
+            setSubmitted(false);
+          },
+        },
+      );
     }
   };
 
@@ -103,11 +113,14 @@ function InboxDetailBody({ nodeRef, need, doc }: Props & { doc: ShowDoc }) {
       </section>
       {need === 'approval' && doc.kind === 'plan' ? (
         <div className={styles.actions}>
-          <Button isDisabled={!session.isHuman || actions.approving} onPress={() => actions.approve(doc.revision)}>
+          <Button
+            isDisabled={!session.isHuman || approve.isPending}
+            onPress={() => approve.mutate({ path: { ref: nodeRef }, body: revision > 0 ? { revision } : {} })}
+          >
             {revision > 0 ? <Trans>Approve revision {revision}</Trans> : <Trans>Approve</Trans>}
           </Button>
           {!session.isHuman ? <p className={styles.muted}>{notHuman}</p> : null}
-          {actions.approveError ? <ActionError error={actions.approveError} /> : null}
+          {approve.error ? <ActionError error={approve.error} /> : null}
         </div>
       ) : null}
       {need === 'override' ? (
@@ -130,8 +143,8 @@ function InboxDetailBody({ nodeRef, need, doc }: Props & { doc: ShowDoc }) {
             error={submitted && errors.reason ? t`A reason is required` : undefined}
             autoFocus
           />
-          {actions.overrideError ? <ActionError error={actions.overrideError} /> : null}
-          <Button type="submit" isDisabled={actions.overriding}>
+          {override.error ? <ActionError error={override.error} /> : null}
+          <Button type="submit" isDisabled={override.isPending}>
             <Trans>Override and mark done</Trans>
           </Button>
         </form>

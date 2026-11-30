@@ -25,10 +25,18 @@ msgstr "quedan {left}"
 msgid "{target} (not found)"
 msgstr "{target} (no encontrado)"
 
+#: src/domains/nodes/components/NoteForm.tsx
+msgid "A note is required"
+msgstr "La nota es obligatoria"
+
 #: src/domains/inbox/components/InboxDetail.tsx
 #: src/domains/my-work/components/MyWorkDetail.tsx
 msgid "A reason is required"
 msgstr "Se requiere un motivo"
+
+#: src/domains/nodes/components/LinkForm.tsx
+msgid "A target is required"
+msgstr "El destino es obligatorio"
 
 #: src/domains/work/components/CreateTicketDialog.tsx
 msgid "A title is required"
@@ -38,6 +46,10 @@ msgstr "Se requiere un título"
 msgid "Acting as {actor}"
 msgstr "Actuando como {actor}"
 
+#: src/domains/nodes/components/NodeActions.tsx
+msgid "Actions"
+msgstr "Acciones"
+
 #: src/routes/-WorkPage.tsx
 msgid "Active"
 msgstr "Activo"
@@ -46,6 +58,22 @@ msgstr "Activo"
 #: src/routes/activity.tsx
 msgid "Activity"
 msgstr "Actividad"
+
+#: src/domains/nodes/components/LinkForm.tsx
+msgid "Add a link"
+msgstr "Añadir un enlace"
+
+#: src/domains/nodes/components/NoteForm.tsx
+msgid "Add a note"
+msgstr "Añadir una nota"
+
+#: src/domains/nodes/components/LinkForm.tsx
+msgid "Add link"
+msgstr "Añadir enlace"
+
+#: src/domains/nodes/components/NoteForm.tsx
+msgid "Add note"
+msgstr "Añadir nota"
 
 #: src/domains/shell/hooks/useScreens.ts
 #: src/routes/-MyWorkPage.tsx
@@ -101,6 +129,7 @@ msgid "Check that tektite serve is running, then retry."
 msgstr "Comprueba que tektite serve esté en marcha y vuelve a intentarlo."
 
 #: src/domains/my-work/components/MyWorkDetail.tsx
+#: src/domains/nodes/components/NodeActions.tsx
 #: src/domains/work/components/WorkDetail.tsx
 msgid "Claim"
 msgstr "Reclamar"
@@ -318,6 +347,10 @@ msgstr "Titular de la concesión"
 msgid "Light"
 msgstr "Claro"
 
+#: src/domains/nodes/components/LinkForm.tsx
+msgid "Link type"
+msgstr "Tipo de enlace"
+
 #: src/domains/nodes/components/NodeSide.tsx
 msgid "Links"
 msgstr "Enlaces"
@@ -401,6 +434,10 @@ msgstr "Nadie"
 #: src/domains/shell/components/StatusBar.tsx
 msgid "Not connected"
 msgstr "Sin conexión"
+
+#: src/domains/nodes/components/NoteForm.tsx
+msgid "Note"
+msgstr "Nota"
 
 #: src/routes/-MyWorkPage.tsx
 msgid "Nothing is leased and nothing was touched recently."
@@ -508,6 +545,10 @@ msgstr "Motivo"
 msgid "Recent"
 msgstr "Reciente"
 
+#: src/domains/nodes/components/NodeActions.tsx
+msgid "Release"
+msgstr "Liberar"
+
 #: src/domains/my-work/components/MyWorkDetail.tsx
 msgid "Release {title} from {holder}?"
 msgstr "¿Liberar {title} de {holder}?"
@@ -542,6 +583,7 @@ msgstr "Pantallas"
 msgid "Search screens and nodes"
 msgstr "Buscar pantallas y nodos"
 
+#: src/domains/nodes/components/NodeActions.tsx
 #: src/domains/work/components/WorkDetail.tsx
 msgid "Set status"
 msgstr "Cambiar estado"
@@ -587,6 +629,10 @@ msgstr "Estado"
 #: src/domains/shell/components/SettingsDialog.tsx
 msgid "System"
 msgstr "Sistema"
+
+#: src/domains/nodes/components/LinkForm.tsx
+msgid "Target"
+msgstr "Destino"
 
 #: src/domains/nodes/components/NodeSide.tsx
 msgid "The body is read only here; edit the file in your editor."

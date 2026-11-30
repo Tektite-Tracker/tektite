@@ -26,3 +26,19 @@ test('Evidence tab', async ({ page }) => {
   await page.getByRole('tab', { name: 'History' }).click();
   await expect(page.getByRole('tabpanel')).toContainText('set-status');
 });
+
+test('Setting a status', async ({ page }) => {
+  await page.goto(`/nodes/${refs().policy}`);
+  await page.getByText('blocked', { exact: true }).click();
+  await expect(page.getByRole('radio', { name: 'blocked' })).toBeChecked();
+  await page.getByRole('tab', { name: 'History' }).click();
+  await expect(page.getByRole('tabpanel')).toContainText('set-status');
+});
+
+test('Adding a note', async ({ page }) => {
+  await page.goto(`/nodes/${refs().policy}`);
+  await page.getByRole('textbox', { name: 'Note' }).fill('Checked with the team');
+  await page.getByRole('button', { name: 'Add note' }).click();
+  await page.getByRole('tab', { name: 'History' }).click();
+  await expect(page.getByRole('tabpanel').getByRole('listitem').first()).toContainText('note');
+});

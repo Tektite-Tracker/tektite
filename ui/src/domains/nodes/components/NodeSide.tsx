@@ -2,6 +2,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { Link } from '@tanstack/react-router';
 import type { ShowDoc } from '@/shared/api/generated/types.gen';
 import { Button } from '@/shared/components/Button/Button';
+import { NodeActions } from '@/domains/nodes/components/NodeActions';
 import { GateList } from '@/domains/nodes/components/GateList';
 import { Properties } from '@/shared/components/Properties/Properties';
 import { useNow } from '@/shared/hooks/useNow';
@@ -59,6 +60,7 @@ export function NodeSide({ doc, gates }: Props) {
           },
         ]}
       />
+      <NodeActions doc={doc} />
       <section className={styles.section} aria-label={t`Links`}>
         <h2 className={styles.sectionTitle}>
           <Trans>Links</Trans>

@@ -1,5 +1,7 @@
 import { Trans, useLingui } from '@lingui/react/macro';
+import { useMutation } from '@tanstack/react-query';
 import { useState, type FormEvent } from 'react';
+import { claimMutation, releaseMutation } from '@/shared/api/generated/@tanstack/react-query.gen';
 import { ActionError } from '@/domains/nodes/components/ActionError';
 import { Button } from '@/shared/components/Button/Button';
 import { Dialog, DialogTitle } from '@/shared/components/Dialog/Dialog';
@@ -8,7 +10,6 @@ import { TextField } from '@/shared/components/TextField/TextField';
 import { useSession } from '@/shared/hooks/useSession';
 import { parseReleaseForm } from '@/domains/my-work/utils/parsers';
 import { fieldErrors } from '@/shared/utils/form';
-import { useWorkActions } from '@/domains/my-work/hooks/useWorkActions';
 import { formatUntil } from '@/shared/utils/time';
 import { isLeaseLive } from '@/domains/my-work/utils/predicates';
 import type { WorkRow } from '@/domains/my-work/utils/transforms';
@@ -17,7 +18,8 @@ import styles from './MyWork.module.scss';
 export function MyWorkDetail({ row, now }: { row: WorkRow; now: number }) {
   const { t } = useLingui();
   const session = useSession();
-  const actions = useWorkActions(row.ref);
+  const claim = useMutation(claimMutation());
+  const release = useMutation(releaseMutation());
   const [releaseOpen, setReleaseOpen] = useState(false);
   const [reason, setReason] = useState('');
   const [submitted, setSubmitted] = useState(false);
@@ -32,11 +34,11 @@ export function MyWorkDetail({ row, now }: { row: WorkRow; now: number }) {
   const until = formatUntil(row.expiresAt);
   const canClaim = row.holder === '' || !live;
 
-  const claim = () => {
+  const pressClaim = () => {
     if (heldByOther) {
       setBlocked(true);
     } else {
-      actions.claim();
+      claim.mutate({ path: { ref: row.ref }, body: {} });
     }
   };
 
@@ -44,11 +46,16 @@ export function MyWorkDetail({ row, now }: { row: WorkRow; now: number }) {
     event.preventDefault();
     setSubmitted(true);
     if (form.success) {
-      actions.forceRelease(form.data.reason, () => {
-        setReleaseOpen(false);
-        setReason('');
-        setSubmitted(false);
-      });
+      release.mutate(
+        { path: { ref: row.ref }, body: { force: true, reason: form.data.reason } },
+        {
+          onSuccess: () => {
+            setReleaseOpen(false);
+            setReason('');
+            setSubmitted(false);
+          },
+        },
+      );
     }
   };
 
@@ -65,7 +72,7 @@ export function MyWorkDetail({ row, now }: { row: WorkRow; now: number }) {
       />
       <div className={styles.actions}>
         {(canClaim || heldByOther) && row.group !== 'mine' ? (
-          <Button isDisabled={actions.claiming} onPress={claim}>
+          <Button isDisabled={claim.isPending} onPress={pressClaim}>
             <Trans>Claim</Trans>
           </Button>
         ) : null}
@@ -76,7 +83,7 @@ export function MyWorkDetail({ row, now }: { row: WorkRow; now: number }) {
             </Trans>
           </p>
         ) : null}
-        {actions.claimError ? <ActionError error={actions.claimError} /> : null}
+        {claim.error ? <ActionError error={claim.error} /> : null}
         {heldByOther ? (
           <>
             <Button isDisabled={!session.isHuman} onPress={() => setReleaseOpen(true)}>
@@ -107,8 +114,8 @@ export function MyWorkDetail({ row, now }: { row: WorkRow; now: number }) {
             error={submitted && errors.reason ? t`A reason is required` : undefined}
             autoFocus
           />
-          {actions.releaseError ? <ActionError error={actions.releaseError} /> : null}
-          <Button type="submit" isDisabled={actions.releasing}>
+          {release.error ? <ActionError error={release.error} /> : null}
+          <Button type="submit" isDisabled={release.isPending}>
             <Trans>Release the lease</Trans>
           </Button>
         </form>

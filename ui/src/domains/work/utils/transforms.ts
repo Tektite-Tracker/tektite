@@ -1,5 +1,6 @@
+import { statusOrder } from '@/domains/nodes/utils/selectors';
 import { compareByPriority } from './comparators';
-import { otherGroup, selectGroupId, statusOrder } from './selectors';
+import { otherGroup, selectGroupId } from './selectors';
 
 type Groupable = { ref: string; status: string; priority: unknown; title: string };
 

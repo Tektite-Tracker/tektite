@@ -1,5 +1,6 @@
 import * as z from 'zod';
 import { zResult } from '@/shared/api/generated/zod.gen';
+import { requiredText } from '@/shared/utils/form';
 
 const gateSchema = zResult.transform((gate) => ({ ...gate, items: gate.items ?? [] }));
 
@@ -33,3 +34,9 @@ export const splitWikilinks = (text: string): WikilinkPart[] => {
   if (last < text.length) parts.push({ text: text.slice(last), link: null });
   return parts;
 };
+
+const noteFormSchema = z.object({ text: requiredText });
+const linkFormSchema = z.object({ rel: requiredText, target: requiredText });
+
+export const parseNoteForm = (value: unknown) => noteFormSchema.safeParse(value);
+export const parseLinkForm = (value: unknown) => linkFormSchema.safeParse(value);

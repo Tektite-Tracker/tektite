@@ -92,3 +92,8 @@
   color: var(--tektite-color-text-muted);
   text-decoration: line-through;
 }
+
+.form {
+  display: grid;
+  gap: var(--tektite-space-2);
+}

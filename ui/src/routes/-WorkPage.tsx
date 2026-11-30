@@ -1,7 +1,9 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useNavigate, useSearch } from '@tanstack/react-router';
+import { useMutation } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 import { VisuallyHidden } from 'react-aria-components';
+import { claimMutation } from '@/shared/api/generated/@tanstack/react-query.gen';
 import { EmptyState } from '@/shared/components/EmptyState/EmptyState';
 import { ErrorState } from '@/shared/components/ErrorState/ErrorState';
 import { List } from '@/shared/components/List/List';
@@ -12,7 +14,6 @@ import { CreateTicketDialog } from '@/domains/work/components/CreateTicketDialog
 import { WorkDetail } from '@/domains/work/components/WorkDetail';
 import { WorkFilters } from '@/domains/work/components/WorkFilters';
 import { WorkRow } from '@/domains/work/components/WorkRow';
-import { useWorkActions } from '@/domains/work/hooks/useWorkActions';
 import { useWork } from '@/domains/work/hooks/useWork';
 import { hasFilters, toWorkSearch, type WorkFilters as Filters } from '@/domains/work/utils/parsers';
 import { closedStatuses } from '@/domains/work/utils/selectors';
@@ -26,7 +27,7 @@ export function WorkPage() {
   const filters: Filters = useSearch({ from: '/work' });
   const work = useWork(filters);
   const now = useNow(secondMs);
-  const actions = useWorkActions();
+  const claim = useMutation(claimMutation());
   const [createOpen, setCreateOpen] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(new Set(closedStatuses));
@@ -48,10 +49,10 @@ export function WorkPage() {
       c: () => setCreateOpen(true),
       l: (key: string | null) => {
         const item = work.rows.find((candidate) => candidate.ref === key);
-        if (item && !item.claim?.holder) actions.claim(item.ref);
+        if (item && !item.claim?.holder) claim.mutate({ path: { ref: item.ref }, body: {} });
       },
     }),
-    [work.rows, actions],
+    [work.rows, claim],
   );
   const change = (next: Filters) => void navigate({ to: '/work', search: toWorkSearch(next), replace: true });
 
@@ -62,14 +63,7 @@ export function WorkPage() {
           <Trans>Work</Trans>
         </h1>
       </VisuallyHidden>
-      <CreateTicketDialog
-        open={createOpen}
-        onOpenChange={setCreateOpen}
-        parent={filters.under}
-        creating={actions.creating}
-        error={actions.createError}
-        onCreate={actions.createTicket}
-      />
+      <CreateTicketDialog open={createOpen} onOpenChange={setCreateOpen} parent={filters.under} />
       <WorkFilters filters={filters} onChange={change} />
       {work.error ? <ErrorState error={work.error} onRetry={work.refetch} /> : null}
       {!work.error && work.isPending ? <SkeletonRows /> : null}

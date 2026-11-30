@@ -1,5 +1,7 @@
 import { Trans, useLingui } from '@lingui/react/macro';
+import { useMutation } from '@tanstack/react-query';
 import { useState, type FormEvent } from 'react';
+import { newNodeMutation } from '@/shared/api/generated/@tanstack/react-query.gen';
 import { ActionError } from '@/domains/nodes/components/ActionError';
 import { Button } from '@/shared/components/Button/Button';
 import { Dialog, DialogTitle } from '@/shared/components/Dialog/Dialog';
@@ -12,13 +14,11 @@ type Props = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   parent?: string;
-  creating: boolean;
-  error: unknown;
-  onCreate: (title: string, parent: string | undefined, onDone: () => void) => void;
 };
 
-export function CreateTicketDialog({ open, onOpenChange, parent, creating, error, onCreate }: Props) {
+export function CreateTicketDialog({ open, onOpenChange, parent }: Props) {
   const { t } = useLingui();
+  const create = useMutation(newNodeMutation());
   const [title, setTitle] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const form = parseCreateTicketForm({ title });
@@ -28,11 +28,16 @@ export function CreateTicketDialog({ open, onOpenChange, parent, creating, error
     event.preventDefault();
     setSubmitted(true);
     if (form.success) {
-      onCreate(form.data.title, parent, () => {
-        onOpenChange(false);
-        setTitle('');
-        setSubmitted(false);
-      });
+      create.mutate(
+        { body: { kind: 'ticket', title: form.data.title, ...(parent ? { parent } : {}) } },
+        {
+          onSuccess: () => {
+            onOpenChange(false);
+            setTitle('');
+            setSubmitted(false);
+          },
+        },
+      );
     }
   };
 
@@ -54,8 +59,8 @@ export function CreateTicketDialog({ open, onOpenChange, parent, creating, error
           error={submitted && errors.title ? t`A title is required` : undefined}
           autoFocus
         />
-        {error ? <ActionError error={error} /> : null}
-        <Button type="submit" isDisabled={creating}>
+        {create.error ? <ActionError error={create.error} /> : null}
+        <Button type="submit" isDisabled={create.isPending}>
           <Trans>Create ticket</Trans>
         </Button>
       </form>
