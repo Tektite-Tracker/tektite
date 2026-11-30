@@ -269,6 +269,10 @@ msgstr "Conectando con el servidor"
 msgid "Copy path"
 msgstr "Copiar ruta"
 
+#: src/domains/health/components/HealthCounts.tsx
+msgid "Counts"
+msgstr "Recuentos"
+
 #: src/routes/-BoardPage.tsx
 #: src/routes/-WorkPage.tsx
 msgid "Create a ticket with tektite new ticket."
@@ -324,6 +328,11 @@ msgstr "Hecho"
 #: src/routes/-WorkPage.tsx
 msgid "Dropped"
 msgstr "Descartado"
+
+#: src/domains/health/components/HealthCounts.tsx
+#: src/routes/-HealthPage.tsx
+msgid "Errors"
+msgstr "Errores"
 
 #: src/domains/nodes/components/NodeTabs.tsx
 #: src/domains/shell/hooks/useScreens.ts
@@ -437,7 +446,7 @@ msgid "Go to Work"
 msgstr "Ir a Trabajo"
 
 #: src/domains/shell/hooks/useScreens.ts
-#: src/routes/health.tsx
+#: src/routes/-HealthPage.tsx
 msgid "Health"
 msgstr "Salud"
 
@@ -473,6 +482,10 @@ msgstr "Inactivo, última actividad hace {last}"
 #: src/routes/-InboxPage.tsx
 msgid "Inbox"
 msgstr "Bandeja de entrada"
+
+#: src/routes/-HealthPage.tsx
+msgid "Include the stale evidence check"
+msgstr "Incluir la comprobación de evidencia obsoleta"
 
 #: src/domains/inbox/components/InboxDetail.tsx
 #: src/domains/inbox/components/InboxFilters.tsx
@@ -528,6 +541,10 @@ msgstr "Leases"
 #: src/domains/shell/components/SettingsDialog.tsx
 msgid "Light"
 msgstr "Claro"
+
+#: src/domains/health/components/Finding.tsx
+msgid "line {line}"
+msgstr "línea {line}"
 
 #: src/domains/nodes/components/LinkForm.tsx
 msgid "Link type"
@@ -677,6 +694,11 @@ msgstr "No es el commit actual"
 msgid "Note"
 msgstr "Nota"
 
+#: src/domains/health/components/HealthCounts.tsx
+#: src/routes/-HealthPage.tsx
+msgid "Notes"
+msgstr "Notas"
+
 #: src/routes/-MyWorkPage.tsx
 msgid "Nothing is leased and nothing was touched recently."
 msgstr "Nada está reclamado y nada se ha tocado recientemente."
@@ -812,6 +834,10 @@ msgstr "Planes y tickets"
 msgid "Policy"
 msgstr "Política"
 
+#: src/routes/-HealthPage.tsx
+msgid "Policy violations"
+msgstr "Violaciones de la política"
+
 #: src/domains/evidence/components/EvidenceDetail.tsx
 msgid "Possibly stale: later commits touched its files ({commits})."
 msgstr "Posiblemente obsoleta: commits posteriores tocaron sus archivos ({commits})."
@@ -922,6 +948,10 @@ msgstr "Revisiones"
 msgid "Running commands is off. Start the server with tektite serve --allow-run to enable it."
 msgstr "La ejecución de comandos está desactivada. Inicia el servidor con tektite serve --allow-run para activarla."
 
+#: src/routes/-HealthPage.tsx
+msgid "Running the stale check…"
+msgstr "Ejecutando la comprobación de obsolescencia…"
+
 #: src/domains/shell/components/Sidebar.tsx
 msgid "Screens"
 msgstr "Pantallas"
@@ -1006,6 +1036,10 @@ msgstr "Sistema"
 msgid "Target"
 msgstr "Destino"
 
+#: src/routes/-HealthPage.tsx
+msgid "tektite check reports no findings."
+msgstr "tektite check no reporta hallazgos."
+
 #: src/domains/nodes/components/ApprovalState.tsx
 msgid "The approval at revision {revision} no longer applies."
 msgstr "La aprobación de la revisión {revision} ya no se aplica."
@@ -1017,6 +1051,10 @@ msgstr "El cuerpo es de solo lectura aquí; edita el archivo en tu editor."
 #: src/domains/nodes/components/PlanApproval.tsx
 msgid "The plan is now at revision {current}; you are looking at revision {viewed}."
 msgstr "El plan está ahora en la revisión {current}; estás viendo la revisión {viewed}."
+
+#: src/routes/-HealthPage.tsx
+msgid "The repository is healthy"
+msgstr "El repositorio está sano"
 
 #: src/domains/shell/components/ConnectionGate.tsx
 msgid "The server is unreachable"
@@ -1057,6 +1095,10 @@ msgstr "Aún no hay evidencia"
 #: src/routes/-WorkPage.tsx
 msgid "There is no work yet"
 msgstr "Todavía no hay trabajo"
+
+#: src/routes/-HealthPage.tsx
+msgid "These nodes skipped a gate that policy requires."
+msgstr "Estos nodos se saltaron una puerta que exige la política."
 
 #: src/domains/evidence/components/EvidenceDetail.tsx
 msgid "This evidence lists no files, so staleness cannot be judged."
@@ -1136,6 +1178,11 @@ msgstr "esperando {waited}"
 #: src/routes/-InboxPage.tsx
 msgid "Waiting on a human"
 msgstr "Esperando a una persona"
+
+#: src/domains/health/components/HealthCounts.tsx
+#: src/routes/-HealthPage.tsx
+msgid "Warnings"
+msgstr "Avisos"
 
 #: src/domains/shell/hooks/useScreens.ts
 #: src/routes/-WorkPage.tsx
