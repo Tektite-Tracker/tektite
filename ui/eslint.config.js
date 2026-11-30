@@ -6,6 +6,7 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 import { earlyReturn } from './eslint-rules/early-return.js';
+import { transInJsx } from './eslint-rules/trans-in-jsx.js';
 import { layout } from './eslint-rules/layout.js';
 
 const restrict = (patterns, message) => ({ 'no-restricted-imports': ['error', { patterns: [{ group: patterns, message }] }] });
@@ -46,8 +47,8 @@ export default tseslint.config(
   },
   {
     files: ['**/*.{ts,tsx}'],
-    plugins: { tektite: { rules: { layout, 'early-return': earlyReturn } } },
-    rules: { 'tektite/layout': 'error', 'tektite/early-return': 'error' },
+    plugins: { tektite: { rules: { layout, 'early-return': earlyReturn, 'trans-in-jsx': transInJsx } } },
+    rules: { 'tektite/layout': 'error', 'tektite/early-return': 'error', 'tektite/trans-in-jsx': 'error' },
   },
   {
     files: ['src/shared/**/*.{ts,tsx}'],
