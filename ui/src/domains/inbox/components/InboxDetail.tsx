@@ -1,6 +1,5 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { useState, type FormEvent } from 'react';
 import {
   approveMutation,
   explainPolicyOptions,
@@ -10,14 +9,11 @@ import {
 import type { ShowDoc } from '@/shared/api/generated/types.gen';
 import { ActionError } from '@/domains/nodes/components/ActionError';
 import { Button } from '@/shared/components/Button/Button';
-import { Dialog, DialogTitle } from '@/shared/components/Dialog/Dialog';
+import { PromptDialog } from '@/domains/nodes/components/PromptDialog';
 import { ErrorState } from '@/shared/components/ErrorState/ErrorState';
 import { Properties } from '@/shared/components/Properties/Properties';
 import { SkeletonBlock } from '@/shared/components/Skeleton/Skeleton';
-import { TextField } from '@/shared/components/TextField/TextField';
 import { useSession } from '@/shared/hooks/useSession';
-import { parseOverrideForm } from '@/domains/inbox/utils/parsers';
-import { fieldErrors } from '@/shared/utils/form';
 import type { Need } from '@/domains/inbox/utils/transforms';
 import styles from './Inbox.module.scss';
 
@@ -41,33 +37,11 @@ function InboxDetailBody({ nodeRef, need, doc }: Props & { doc: ShowDoc }) {
   const session = useSession();
   const approve = useMutation(approveMutation());
   const override = useMutation(setStatusMutation());
-  const [overrideOpen, setOverrideOpen] = useState(false);
-  const [reason, setReason] = useState('');
-  const [submitted, setSubmitted] = useState(false);
 
   const latest = (doc.evidence ?? []).at(-1);
   const gates = policy.data?.gates ?? [];
-  const form = parseOverrideForm({ reason });
-  const errors = fieldErrors(form);
   const revision = doc.revision;
   const notHuman = t`Only a human session can do this`;
-
-  const submitOverride = (event: FormEvent) => {
-    event.preventDefault();
-    setSubmitted(true);
-    if (form.success) {
-      override.mutate(
-        { path: { ref: nodeRef }, body: { status: 'done', override: form.data.reason } },
-        {
-          onSuccess: () => {
-            setOverrideOpen(false);
-            setReason('');
-            setSubmitted(false);
-          },
-        },
-      );
-    }
-  };
 
   return (
     <div className={styles.detail}>
@@ -125,30 +99,28 @@ function InboxDetailBody({ nodeRef, need, doc }: Props & { doc: ShowDoc }) {
       ) : null}
       {need === 'override' ? (
         <div className={styles.actions}>
-          <Button isDisabled={!session.isHuman} onPress={() => setOverrideOpen(true)}>
-            <Trans>Override the gate</Trans>
-          </Button>
+          <PromptDialog
+            trigger={
+              <Button isDisabled={!session.isHuman}>
+                <Trans>Override the gate</Trans>
+              </Button>
+            }
+            title={t`Override the gate`}
+            fieldLabel={t`Reason`}
+            submitLabel={t`Override and mark done`}
+            requiredMessage={t`A reason is required`}
+            pending={override.isPending}
+            error={override.error}
+            onSubmit={(reason, close) =>
+              override.mutate(
+                { path: { ref: nodeRef }, body: { status: 'done', override: reason } },
+                { onSuccess: close },
+              )
+            }
+          />
           {!session.isHuman ? <p className={styles.muted}>{notHuman}</p> : null}
         </div>
       ) : null}
-      <Dialog isOpen={overrideOpen} onOpenChange={setOverrideOpen} aria-label={t`Override the gate`}>
-        <DialogTitle>
-          <Trans>Override the gate</Trans>
-        </DialogTitle>
-        <form className={styles.overrideForm} onSubmit={submitOverride}>
-          <TextField
-            label={t`Reason`}
-            value={reason}
-            onChange={setReason}
-            error={submitted && errors.reason ? t`A reason is required` : undefined}
-            autoFocus
-          />
-          {override.error ? <ActionError error={override.error} /> : null}
-          <Button type="submit" isDisabled={override.isPending}>
-            <Trans>Override and mark done</Trans>
-          </Button>
-        </form>
-      </Dialog>
     </div>
   );
 }

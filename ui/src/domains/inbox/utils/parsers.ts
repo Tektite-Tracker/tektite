@@ -29,7 +29,3 @@ export const toInboxSearch = (filters: InboxFilters): Record<string, string | un
   label: filters.label?.join(','),
   under: filters.under,
 });
-
-const overrideSchema = z.object({ reason: text });
-
-export const parseOverrideForm = (values: { reason: string }) => overrideSchema.safeParse(values);

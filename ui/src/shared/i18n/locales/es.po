@@ -291,6 +291,10 @@ msgstr "Salud"
 msgid "Held by {holder} until {until}"
 msgstr "En poder de {holder} hasta las {until}"
 
+#: src/domains/my-work/components/MyWorkDetail.tsx
+msgid "Held by someone else"
+msgstr "Reclamado por otra persona"
+
 #: src/domains/nodes/components/NodeTabs.tsx
 msgid "History"
 msgstr "Historial"
