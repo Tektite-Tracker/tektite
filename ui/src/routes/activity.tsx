@@ -1,10 +1,8 @@
-import { Trans } from '@lingui/react/macro';
 import { createFileRoute } from '@tanstack/react-router';
+import { parseActivitySearch } from '@/domains/activity/utils/parsers';
+import { ActivityPage } from './-ActivityPage';
 
 export const Route = createFileRoute('/activity')({
-  component: () => (
-    <h1>
-      <Trans>Activity</Trans>
-    </h1>
-  ),
+  validateSearch: parseActivitySearch,
+  component: ActivityPage,
 });
