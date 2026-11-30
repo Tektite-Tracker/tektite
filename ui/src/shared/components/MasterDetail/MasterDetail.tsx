@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { cx } from '@/shared/utils/dom';
 import styles from './MasterDetail.module.scss';
 
 type Props = {
@@ -9,7 +10,7 @@ type Props = {
 
 export function MasterDetail({ master, detail, detailLabel }: Props) {
   return (
-    <div className={styles.layout} data-has-detail={detail ? true : undefined}>
+    <div className={cx(styles.layout, Boolean(detail) && styles.withDetail)}>
       <div className={styles.master}>{master}</div>
       {detail ? (
         <section className={styles.detail} aria-label={detailLabel}>

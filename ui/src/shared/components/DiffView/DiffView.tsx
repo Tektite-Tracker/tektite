@@ -1,5 +1,6 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { parseUnifiedDiff } from '@/shared/utils/diff';
+import { cx } from '@/shared/utils/dom';
 import styles from './DiffView.module.scss';
 
 export function DiffView({ diff }: { diff: string }) {
@@ -15,10 +16,12 @@ export function DiffView({ diff }: { diff: string }) {
       {lines.map((line, index) => (
         <span
           key={index}
-          className={styles.line}
-          data-added={line.added || undefined}
-          data-removed={line.removed || undefined}
-          data-header={line.header || undefined}
+          className={cx(
+            styles.line,
+            line.added && styles.added,
+            line.removed && styles.removed,
+            line.header && styles.header,
+          )}
         >
           <span className={styles.mark} aria-hidden="true">
             {line.mark}

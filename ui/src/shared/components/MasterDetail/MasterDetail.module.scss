@@ -6,7 +6,7 @@
   min-height: 0;
 
   @include mixins.from-desktop {
-    &[data-has-detail] {
+    &.withDetail {
       grid-template-columns: minmax(0, 1fr) minmax(20rem, 28rem);
     }
   }

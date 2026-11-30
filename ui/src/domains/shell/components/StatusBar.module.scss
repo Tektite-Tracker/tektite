@@ -11,7 +11,7 @@
   align-items: center;
   gap: var(--tektite-space-1);
 
-  &[data-state]::before {
+  &.dot::before {
     content: '';
     width: 0.5rem;
     height: 0.5rem;
@@ -19,11 +19,11 @@
     background: var(--tektite-color-text-muted);
   }
 
-  &[data-state='ok']::before {
+  &.ok::before {
     background: var(--tektite-color-success);
   }
 
-  &[data-state='warn']::before {
+  &.warn::before {
     background: var(--tektite-color-warning);
   }
 }

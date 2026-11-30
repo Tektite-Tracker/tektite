@@ -18,3 +18,7 @@ export const moveSelection = (keys: readonly string[], current: string | null, d
       ? fallback!
       : keys[Math.min(keys.length - 1, Math.max(0, index + delta))]!;
 };
+
+export function cx(...names: readonly (string | false | null | undefined)[]): string {
+  return names.filter(Boolean).join(' ');
+}

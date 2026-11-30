@@ -15,12 +15,12 @@ $detail-width: 24rem;
   height: 100dvh;
 
   @include mixins.from-desktop {
-    &[data-sidebar-collapsed] {
+    &.sidebarCollapsed {
       --tektite-sidebar-width: 4.5rem;
     }
   }
 
-  &[data-drawer-open]::after {
+  &.drawerOpen::after {
     content: '';
     position: fixed;
     inset: 0;
@@ -93,7 +93,7 @@ $detail-width: 24rem;
     transform 0.2s ease,
     visibility 0.2s;
 
-  .frame[data-drawer-open] & {
+  .frame.drawerOpen & {
     visibility: visible;
     transform: none;
   }

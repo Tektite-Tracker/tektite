@@ -1,6 +1,7 @@
 import { Trans } from '@lingui/react/macro';
 import { useState, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 import { Button } from '@/shared/components/Button/Button';
+import { cx } from '@/shared/utils/dom';
 import styles from './AppFrame.module.scss';
 
 type Props = {
@@ -31,9 +32,7 @@ export function AppFrame({ sidebar, header, detail, footer, closeOn = '', sideba
 
   return (
     <div
-      className={styles.frame}
-      data-drawer-open={drawerOpen || undefined}
-      data-sidebar-collapsed={sidebarCollapsed || undefined}
+      className={cx(styles.frame, drawerOpen && styles.drawerOpen, sidebarCollapsed && styles.sidebarCollapsed)}
       onClick={closeOnBackdrop}
       onKeyDown={closeOnEscape}
     >
