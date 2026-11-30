@@ -7,6 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+#: src/domains/work/components/WorkRow.tsx
+msgid "{holder}, {left} left"
+msgstr "{holder}, {left} left"
+
+#: src/domains/work/components/WorkRow.tsx
+msgid "{holder}, lease expired"
+msgstr "{holder}, lease expired"
+
 #: src/domains/my-work/components/MyWorkRow.tsx
 msgid "{left} left"
 msgstr "{left} left"
@@ -20,6 +28,10 @@ msgstr "A reason is required"
 msgid "Acting as {actor}"
 msgstr "Acting as {actor}"
 
+#: src/routes/-WorkPage.tsx
+msgid "Active"
+msgstr "Active"
+
 #: src/routes/activity.tsx
 #: src/shared/navigation/screens.ts
 msgid "Activity"
@@ -32,6 +44,7 @@ msgid "Agents"
 msgstr "Agents"
 
 #: src/domains/inbox/components/InboxFilters.tsx
+#: src/domains/work/components/WorkFilters.tsx
 msgid "All"
 msgstr "All"
 
@@ -55,6 +68,15 @@ msgstr "Approve"
 msgid "Approve revision {revision}"
 msgstr "Approve revision {revision}"
 
+#: src/domains/work/components/WorkFilters.tsx
+#: src/routes/-WorkPage.tsx
+msgid "Blocked"
+msgstr "Blocked"
+
+#: src/domains/work/components/WorkRow.tsx
+msgid "Blocked by {blockers}"
+msgstr "Blocked by {blockers}"
+
 #: src/routes/board.tsx
 #: src/shared/navigation/screens.ts
 msgid "Board"
@@ -67,6 +89,11 @@ msgstr "Check that tektite serve is running, then retry."
 #: src/domains/my-work/components/MyWorkDetail.tsx
 msgid "Claim"
 msgstr "Claim"
+
+#: src/domains/work/components/WorkFilters.tsx
+#: src/routes/-WorkPage.tsx
+msgid "Clear filters"
+msgstr "Clear filters"
 
 #: src/shared/navigation/Sidebar.tsx
 msgid "Collapse the sidebar"
@@ -92,6 +119,10 @@ msgstr "Connected"
 msgid "Connecting to the server"
 msgstr "Connecting to the server"
 
+#: src/routes/-WorkPage.tsx
+msgid "Create a ticket with tektite new ticket."
+msgstr "Create a ticket with tektite new ticket."
+
 #: src/shared/settings/SettingsDialog.tsx
 msgid "Dark"
 msgstr "Dark"
@@ -101,12 +132,21 @@ msgid "Density"
 msgstr "Density"
 
 #: src/routes/-MyWorkPage.tsx
+#: src/routes/-WorkPage.tsx
 msgid "Details"
 msgstr "Details"
 
 #: src/shared/components/DiffView/DiffView.tsx
 msgid "Differences"
 msgstr "Differences"
+
+#: src/routes/-WorkPage.tsx
+msgid "Done"
+msgstr "Done"
+
+#: src/routes/-WorkPage.tsx
+msgid "Dropped"
+msgstr "Dropped"
 
 #: src/routes/evidence.tsx
 #: src/shared/navigation/screens.ts
@@ -126,6 +166,7 @@ msgid "Fails: {names}"
 msgstr "Fails: {names}"
 
 #: src/domains/inbox/components/InboxFilters.tsx
+#: src/domains/work/components/WorkFilters.tsx
 msgid "Filters"
 msgstr "Filters"
 
@@ -179,10 +220,13 @@ msgstr "Inbox"
 #: src/domains/inbox/components/InboxDetail.tsx
 #: src/domains/inbox/components/InboxFilters.tsx
 #: src/domains/my-work/components/MyWorkDetail.tsx
+#: src/domains/work/components/WorkDetail.tsx
+#: src/domains/work/components/WorkFilters.tsx
 msgid "Kind"
 msgstr "Kind"
 
 #: src/domains/inbox/components/InboxFilters.tsx
+#: src/domains/work/components/WorkFilters.tsx
 msgid "Labels (comma separated)"
 msgstr "Labels (comma separated)"
 
@@ -259,6 +303,10 @@ msgstr "No evidence yet"
 msgid "No gates apply"
 msgstr "No gates apply"
 
+#: src/routes/-WorkPage.tsx
+msgid "No nodes match these filters"
+msgstr "No nodes match these filters"
+
 #: src/routes/-MyWorkPage.tsx
 msgid "No work is in progress"
 msgstr "No work is in progress"
@@ -299,9 +347,17 @@ msgstr "Only a human session can do this"
 msgid "Only a human session can force-release a lease"
 msgstr "Only a human session can force-release a lease"
 
+#: src/routes/-WorkPage.tsx
+msgid "Open"
+msgstr "Open"
+
 #: src/shared/settings/useSettingsCommands.ts
 msgid "Open settings"
 msgstr "Open settings"
+
+#: src/routes/-WorkPage.tsx
+msgid "Other"
+msgstr "Other"
 
 #: src/routes/-InboxPage.tsx
 msgid "Override"
@@ -320,6 +376,7 @@ msgid "Page not found"
 msgstr "Page not found"
 
 #: src/domains/inbox/components/InboxDetail.tsx
+#: src/domains/work/components/WorkDetail.tsx
 msgid "Parent"
 msgstr "Parent"
 
@@ -340,8 +397,14 @@ msgstr "Preferences"
 msgid "Preview"
 msgstr "Preview"
 
+#: src/domains/work/components/WorkDetail.tsx
+#: src/domains/work/components/WorkFilters.tsx
+msgid "Priority"
+msgstr "Priority"
+
 #: src/domains/inbox/components/InboxDetail.tsx
 #: src/domains/my-work/components/MyWorkDetail.tsx
+#: src/domains/work/components/WorkDetail.tsx
 msgid "Properties"
 msgstr "Properties"
 
@@ -372,6 +435,7 @@ msgid "Retry"
 msgstr "Retry"
 
 #: src/routes/-InboxPage.tsx
+#: src/routes/-WorkPage.tsx
 msgid "Review"
 msgstr "Review"
 
@@ -392,6 +456,18 @@ msgstr "Search screens and nodes"
 msgid "Settings"
 msgstr "Settings"
 
+#: src/domains/work/components/WorkFilters.tsx
+msgid "Show"
+msgstr "Show"
+
+#: src/domains/work/components/WorkFilters.tsx
+msgid "Show archived"
+msgstr "Show archived"
+
+#: src/domains/work/components/WorkFilters.tsx
+msgid "Show superseded"
+msgstr "Show superseded"
+
 #: src/shared/components/AppFrame/AppFrame.tsx
 msgid "Skip to content"
 msgstr "Skip to content"
@@ -407,6 +483,8 @@ msgstr "Specs"
 
 #: src/domains/inbox/components/InboxDetail.tsx
 #: src/domains/my-work/components/MyWorkDetail.tsx
+#: src/domains/work/components/WorkDetail.tsx
+#: src/domains/work/components/WorkFilters.tsx
 msgid "Status"
 msgstr "Status"
 
@@ -438,6 +516,10 @@ msgstr "Theme: light"
 msgid "Theme: system"
 msgstr "Theme: system"
 
+#: src/routes/-WorkPage.tsx
+msgid "There is no work yet"
+msgstr "There is no work yet"
+
 #: src/shared/connection/ConnectionGate.tsx
 msgid "This server speaks an incompatible API version"
 msgstr "This server speaks an incompatible API version"
@@ -446,7 +528,12 @@ msgstr "This server speaks an incompatible API version"
 msgid "Ticket"
 msgstr "Ticket"
 
+#: src/routes/-WorkPage.tsx
+msgid "Try removing a filter."
+msgstr "Try removing a filter."
+
 #: src/domains/inbox/components/InboxFilters.tsx
+#: src/domains/work/components/WorkFilters.tsx
 msgid "Under (spec or plan reference)"
 msgstr "Under (spec or plan reference)"
 
@@ -471,7 +558,7 @@ msgstr "waiting {waited}"
 msgid "Waiting on a human"
 msgstr "Waiting on a human"
 
-#: src/routes/work.tsx
+#: src/routes/-WorkPage.tsx
 #: src/shared/navigation/screens.ts
 msgid "Work"
 msgstr "Work"

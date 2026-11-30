@@ -7,7 +7,7 @@ import { Properties } from '@/shared/components/Properties/Properties';
 import { TextField } from '@/shared/components/TextField/TextField';
 import { useSession } from '@/shared/connection/useSession';
 import { useWorkActions } from '@/domains/my-work/hooks/useWorkActions';
-import { formatUntil } from '@/domains/my-work/utils/formatters';
+import { formatUntil } from '@/shared/utils/formatters';
 import { isLeaseLive } from '@/domains/my-work/utils/predicates';
 import type { WorkRow } from '@/domains/my-work/utils/transforms';
 import styles from './MyWork.module.scss';
