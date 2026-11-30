@@ -73,6 +73,10 @@ describe('plan approval selectors', () => {
     expect(selectApprovalState(approvals, 3)).toEqual({ approved: false, voided: true, approval: approvals[0] });
   });
 
+  it('Approving a plan that was never revised', () => {
+    expect(selectApprovalState([{ actor: 'human:a', at: '2026-01-01T00:00:00Z', revision: 1 }], 0).approved).toBe(true);
+  });
+
   it('Not yet approved', () => {
     expect(selectApprovalState([], 1)).toEqual({ approved: false, voided: false, approval: null });
     expect(selectApprovalState(null, 1).approved).toBe(false);

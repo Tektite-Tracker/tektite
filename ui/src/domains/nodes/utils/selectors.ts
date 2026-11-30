@@ -41,12 +41,15 @@ type Approval = { actor: string; at: string; revision: number };
 
 export type ApprovalState = { approved: boolean; voided: boolean; approval: Approval | null };
 
+export const selectEffectiveRevision = (revision: number): number => Math.max(revision, 1);
+
 export const selectApprovalState = (
   approvals: ReadonlyArray<Approval> | null | undefined,
   revision: number,
 ): ApprovalState => {
   const list = approvals ?? [];
-  const current = list.find((approval) => approval.revision === revision) ?? null;
+  const effective = selectEffectiveRevision(revision);
+  const current = list.find((approval) => approval.revision === effective) ?? null;
   const latest = list.reduce<Approval | null>(
     (best, approval) => (best && best.revision >= approval.revision ? best : approval),
     null,
