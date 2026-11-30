@@ -3,10 +3,14 @@ import { Link } from '@tanstack/react-router';
 import type { ListItem } from '@/shared/api/generated/types.gen';
 import { Button } from '@/shared/components/Button/Button';
 import { GridListItem } from '@/shared/components/GridList/GridList';
+import { Badge } from '@/shared/components/Badge/Badge';
+import { Row } from '@/shared/components/Row/Row';
+import { Stack } from '@/shared/components/Stack/Stack';
 import { Icon } from '@/shared/components/Icon/Icon';
 import { Menu, MenuItem, MenuTrigger } from '@/shared/components/Menu/Menu';
 import { selectMoveTargets } from '@/domains/board/utils/selectors';
 import { selectPriorityIcon, selectPriorityName } from '@/domains/work/utils/selectors';
+import { Text } from '@/shared/components/Text/Text';
 import styles from './Board.module.scss';
 
 type Props = {
@@ -25,11 +29,13 @@ export function BoardCard({ card, showDropped, onMove }: Props) {
 
   return (
     <GridListItem id={card.ref} textValue={card.title}>
-      <div className={styles.card}>
+      <Stack>
         <div className={styles.cardHead}>
-          <Link to="/nodes/$ref" params={{ ref: card.ref }} className={styles.title}>
-            {card.title}
-          </Link>
+          <Text weight="medium">
+            <Link to="/nodes/$ref" params={{ ref: card.ref }}>
+              {card.title}
+            </Link>
+          </Text>
           <MenuTrigger>
             <Button aria-label={t`Move ${title}`}>
               <Trans>Move</Trans>
@@ -43,21 +49,19 @@ export function BoardCard({ card, showDropped, onMove }: Props) {
             </Menu>
           </MenuTrigger>
         </div>
-        <div className={styles.meta}>
+        <Row gap={2} className={styles.meta}>
           {priority ? <Icon name={selectPriorityIcon(priority)} label={priority} /> : null}
           {(card.labels ?? []).map((label) => (
-            <span key={label} className={styles.label}>
-              {label}
-            </span>
+            <Badge key={label}>{label}</Badge>
           ))}
           {holder ? <span>{holder}</span> : null}
           {blockers > 0 ? (
-            <span className={styles.blocker}>
+            <Text tone="danger">
               <Trans>{blockers} blockers</Trans>
-            </span>
+            </Text>
           ) : null}
-        </div>
-      </div>
+        </Row>
+      </Stack>
     </GridListItem>
   );
 }

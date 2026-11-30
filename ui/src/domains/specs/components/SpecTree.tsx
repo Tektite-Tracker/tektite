@@ -4,6 +4,8 @@ import type { ListItem } from '@/shared/api/generated/types.gen';
 import { Icon } from '@/shared/components/Icon/Icon';
 import { selectKindIcon, selectStatusIcon, type ApprovalState } from '@/domains/nodes/utils/selectors';
 import type { TreeNode } from '@/domains/specs/utils/transforms';
+import { Row } from '@/shared/components/Row/Row';
+import { Text } from '@/shared/components/Text/Text';
 import styles from './Specs.module.scss';
 
 type Approvals = ReadonlyMap<string, ApprovalState>;
@@ -11,13 +13,13 @@ type Approvals = ReadonlyMap<string, ApprovalState>;
 function Approval({ state }: { state: ApprovalState | undefined }) {
   const revision = state?.approval?.revision ?? 0;
   return state === undefined ? null : state.approved ? (
-    <span className={styles.ok}>
+    <Text tone="success" size="sm">
       <Trans>Approved at revision {revision}</Trans>
-    </span>
+    </Text>
   ) : (
-    <span className={styles.warn}>
+    <Text tone="warning" size="sm">
       <Trans>Awaiting approval</Trans>
-    </span>
+    </Text>
   );
 }
 
@@ -25,14 +27,16 @@ function Branch({ entry, approvals }: { entry: TreeNode<ListItem>; approvals: Ap
   const { node } = entry;
   return (
     <li>
-      <span className={styles.row}>
+      <Row as="span">
         <Icon name={selectKindIcon(node.kind)} label={node.kind} />
         <Icon name={selectStatusIcon(node.status)} label={node.status} />
-        <Link to="/nodes/$ref" params={{ ref: node.ref }} className={styles.title}>
-          {node.title}
-        </Link>
+        <Text weight="medium" grow>
+          <Link to="/nodes/$ref" params={{ ref: node.ref }}>
+            {node.title}
+          </Link>
+        </Text>
         {node.kind === 'plan' ? <Approval state={approvals.get(node.ref)} /> : null}
-      </span>
+      </Row>
       {entry.children.length > 0 ? (
         <ul>
           {entry.children.map((child) => (

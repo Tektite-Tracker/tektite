@@ -3,29 +3,36 @@ import { Icon } from '@/shared/components/Icon/Icon';
 import { selectKindIcon, selectStatusIcon } from '@/domains/nodes/utils/selectors';
 import { formatTimeLeft } from '@/shared/utils/time';
 import type { WorkRow } from '@/domains/my-work/utils/transforms';
-import styles from './MyWork.module.scss';
+import { Row } from '@/shared/components/Row/Row';
+import { Text } from '@/shared/components/Text/Text';
 
 export function MyWorkRow({ row, now }: { row: WorkRow; now: number }) {
   const left = row.holder ? formatTimeLeft(row.expiresAt, now) : '';
   return (
-    <span className={styles.row}>
+    <Row as="span">
       <Icon name={selectKindIcon(row.kind)} label={row.kind} />
-      <span className={styles.title}>{row.title}</span>
-      <span className={styles.meta}>
+      <Text weight="medium" grow>
+        {row.title}
+      </Text>
+      <Text tone="muted" size="sm">
         <Icon name={selectStatusIcon(row.status)} />
         {row.status}
-      </span>
-      {row.group === 'agents' ? <span className={styles.meta}>{row.holder}</span> : null}
+      </Text>
+      {row.group === 'agents' ? (
+        <Text tone="muted" size="sm">
+          {row.holder}
+        </Text>
+      ) : null}
       {row.holder && left ? (
-        <span className={styles.meta}>
+        <Text tone="muted" size="sm">
           <Trans>{left} left</Trans>
-        </span>
+        </Text>
       ) : null}
       {row.holder && !left ? (
-        <span className={styles.expired}>
+        <Text tone="warning" size="sm">
           <Trans>Lease expired</Trans>
-        </span>
+        </Text>
       ) : null}
-    </span>
+    </Row>
   );
 }

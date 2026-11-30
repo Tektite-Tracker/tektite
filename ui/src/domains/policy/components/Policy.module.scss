@@ -1,55 +1,3 @@
-.header {
-  display: grid;
-  gap: var(--tektite-space-2);
-  margin-bottom: var(--tektite-space-4);
-}
-
-.picker {
-  margin-bottom: var(--tektite-space-4);
-}
-
-.gates {
-  display: grid;
-  gap: var(--tektite-space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.gate {
-  display: grid;
-  gap: var(--tektite-space-1);
-  padding: var(--tektite-space-3);
-  border: 1px solid var(--tektite-color-border);
-  border-radius: var(--tektite-radius-md);
-  background: var(--tektite-color-surface);
-}
-
-.name {
-  font-weight: var(--tektite-weight-medium);
-}
-
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--tektite-space-1) var(--tektite-space-3);
-  color: var(--tektite-color-text-muted);
-  font-size: var(--tektite-text-sm);
-}
-
-.code {
-  font-family: var(--tektite-font-mono);
-  font-size: var(--tektite-text-sm);
-}
-
-.pass {
-  color: var(--tektite-color-success);
-}
-
-.fail {
-  color: var(--tektite-color-danger);
-}
-
 .diagnostics {
   display: grid;
   gap: var(--tektite-space-1);
@@ -57,9 +5,4 @@
   padding: 0;
   list-style: none;
   color: var(--tektite-color-danger);
-}
-
-.muted {
-  margin: 0;
-  color: var(--tektite-color-text-muted);
 }

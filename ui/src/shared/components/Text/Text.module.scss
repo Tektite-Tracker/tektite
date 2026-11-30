@@ -1,0 +1,49 @@
+.text {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.muted {
+  color: var(--tektite-color-text-muted);
+}
+
+.success {
+  color: var(--tektite-color-success);
+}
+
+.warning {
+  color: var(--tektite-color-warning);
+}
+
+.danger {
+  color: var(--tektite-color-danger);
+}
+
+.xs {
+  font-size: var(--tektite-text-xs);
+}
+
+.sm {
+  font-size: var(--tektite-text-sm);
+}
+
+.lg {
+  font-size: var(--tektite-text-lg);
+}
+
+.medium {
+  font-weight: var(--tektite-weight-medium);
+}
+
+.mono {
+  font-family: var(--tektite-font-mono);
+}
+
+.grow {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.xl {
+  font-size: var(--tektite-text-xl);
+}

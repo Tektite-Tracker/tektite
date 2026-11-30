@@ -1,6 +1,7 @@
 import { Button as AriaButton, type ButtonProps } from 'react-aria-components';
+import { cx } from '@/shared/utils/dom';
 import styles from './Button.module.scss';
 
-export function Button(props: Omit<ButtonProps, 'className'>) {
-  return <AriaButton {...props} className={styles.button} />;
+export function Button({ className, ...props }: Omit<ButtonProps, 'className'> & { className?: string }) {
+  return <AriaButton {...props} className={cx(styles.button, className)} />;
 }

@@ -2,6 +2,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { parseGates } from '@/domains/nodes/utils/parsers';
 import { ErrorState } from '@/shared/components/ErrorState/ErrorState';
 import { parseApiError } from '@/shared/utils/api';
+import { Stack } from '@/shared/components/Stack/Stack';
 import styles from './ActionError.module.scss';
 
 function Missing({ items }: { items: readonly string[] }) {
@@ -20,7 +21,7 @@ export function ActionError({ error }: { error: unknown }) {
   return (
     <ErrorState error={error}>
       {unmet.length > 0 ? (
-        <ul className={styles.gates} aria-label={t`Failing gates`}>
+        <Stack as="ul" gap={3} aria-label={t`Failing gates`}>
           {unmet.map((gate) => (
             <li key={`${gate.name}:${gate.rule}`} className={styles.gate}>
               <strong>{gate.name}</strong>
@@ -28,7 +29,7 @@ export function ActionError({ error }: { error: unknown }) {
               {gate.items.length > 0 ? <Missing items={gate.items} /> : null}
             </li>
           ))}
-        </ul>
+        </Stack>
       ) : null}
     </ErrorState>
   );

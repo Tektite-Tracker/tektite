@@ -2,7 +2,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { useMutation } from '@tanstack/react-query';
 import { newNodeMutation } from '@/shared/api/generated/@tanstack/react-query.gen';
 import { PromptDialog } from '@/domains/nodes/components/PromptDialog';
-import styles from './Node.module.scss';
+import { Text } from '@/shared/components/Text/Text';
 
 type Props = { kind: 'plan' | 'ticket'; open: boolean; onOpenChange: (open: boolean) => void; parent?: string };
 
@@ -18,9 +18,9 @@ export function CreateNodeDialog({ kind, open, onOpenChange, parent }: Props) {
       title={isPlan ? t`New plan` : t`New ticket`}
       intro={
         parent ? (
-          <p className={styles.muted}>
+          <Text as="p" tone="muted">
             <Trans>Created under {parent}</Trans>
-          </p>
+          </Text>
         ) : null
       }
       fieldLabel={t`Title`}

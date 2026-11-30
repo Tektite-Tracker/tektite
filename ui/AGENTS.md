@@ -70,7 +70,11 @@ Untrusted input is parsed with zod (v4), never by hand: URL search params and fi
 
 ## Primitives
 
-`src/shared/components/<Name>/` holds thin React Aria Components wrappers, each with its own `.module.scss`: `Button`, `ListBox`, `Menu`, `Dialog`, `Tabs`, `Combobox` and the `Popover` they share. They take no `className`; state styling hangs off React Aria's data attributes (`data-hovered`, `data-pressed`, `data-selected`, `data-focus-visible`) and uses the design tokens only. Add a primitive when a screen needs it, not before.
+`src/shared/components/<Name>/` holds thin React Aria Components wrappers, each with its own `.module.scss`: `Button`, `ListBox`, `Menu`, `Dialog`, `Tabs`, `Combobox` and the `Popover` they share. They accept an optional `className`, merged after their own with `cx`, for one-off layout; state styling hangs off React Aria's data attributes (`data-hovered`, `data-pressed`, `data-selected`, `data-focus-visible`) and uses the design tokens only. Add a primitive when a screen needs it, not before.
+
+## Layout primitives
+
+Before writing a module class for spacing, text or a bordered box, use `shared/components/Stack` (vertical grid, `gap` 1 to 5, `start`), `Row` (wrapping flex, `gap`, `align`), `Text` (`tone`, `size`, `weight`, `mono`, `grow`, as a span, paragraph, heading or code), `Card` (bordered surface), `Badge` (pill) and `FilterBar` (the two-column filter form with `FilterBarWide`). They take `as` for the element and `className` for local additions. A domain `.module.scss` holds only what is unique to that screen (a board's columns, a diff's colours), never a copy of these.
 
 ## Lists
 

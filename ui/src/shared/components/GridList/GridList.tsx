@@ -4,12 +4,16 @@ import {
   type GridListItemProps,
   type GridListProps,
 } from 'react-aria-components';
+import { cx } from '@/shared/utils/dom';
 import styles from './GridList.module.scss';
 
-export function GridList<T extends object>(props: Omit<GridListProps<T>, 'className'>) {
-  return <AriaGridList {...props} className={styles.list} />;
+export function GridList<T extends object>({
+  className,
+  ...props
+}: Omit<GridListProps<T>, 'className'> & { className?: string }) {
+  return <AriaGridList {...props} className={cx(styles.list, className)} />;
 }
 
-export function GridListItem(props: Omit<GridListItemProps, 'className'>) {
-  return <AriaGridListItem {...props} className={styles.item} />;
+export function GridListItem({ className, ...props }: Omit<GridListItemProps, 'className'> & { className?: string }) {
+  return <AriaGridListItem {...props} className={cx(styles.item, className)} />;
 }

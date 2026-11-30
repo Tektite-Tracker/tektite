@@ -1,25 +1,29 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Icon } from '@/shared/components/Icon/Icon';
 import { cx } from '@/shared/utils/dom';
-import type { GapRow as Row } from '@/domains/gaps/utils/transforms';
+import type { GapRow as Entry } from '@/domains/gaps/utils/transforms';
+import { Row } from '@/shared/components/Row/Row';
+import { Text } from '@/shared/components/Text/Text';
 import styles from './Gaps.module.scss';
 
-export function GapRow({ row }: { row: Row }) {
+export function GapRow({ row }: { row: Entry }) {
   const { t } = useLingui();
   const host = row.host.title;
   const blocked = row.blocks.map((node) => node.title).join(', ');
   return (
-    <span className={styles.row}>
+    <Row as="span">
       <Icon name={row.kind === 'gap' ? 'kind-gap' : 'status-open'} label={row.kind === 'gap' ? t`Gap` : t`Open item`} />
-      <span className={cx(styles.title, row.closed && styles.closed)}>{row.text}</span>
-      <span className={styles.meta}>
+      <Text weight="medium" grow className={cx(row.closed && styles.closed)}>
+        {row.text}
+      </Text>
+      <Text tone="muted" size="sm">
         {row.kind === 'gap' ? <Trans>Gap</Trans> : <Trans>Open item in {host}</Trans>}
-      </span>
+      </Text>
       {blocked ? (
-        <span className={styles.meta}>
+        <Text tone="muted" size="sm">
           {row.kind === 'gap' ? <Trans>Blocks {blocked}</Trans> : <Trans>Blocks {blocked} from done</Trans>}
-        </span>
+        </Text>
       ) : null}
-    </span>
+    </Row>
   );
 }

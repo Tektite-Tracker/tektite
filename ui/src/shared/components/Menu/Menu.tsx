@@ -6,18 +6,22 @@ import {
   type MenuProps,
 } from 'react-aria-components';
 import { Popover } from '@/shared/components/Popover/Popover';
+import { cx } from '@/shared/utils/dom';
 import styles from './Menu.module.scss';
 
 export { MenuTrigger };
 
-export function Menu<T extends object>(props: Omit<MenuProps<T>, 'className'>) {
+export function Menu<T extends object>({
+  className,
+  ...props
+}: Omit<MenuProps<T>, 'className'> & { className?: string }) {
   return (
     <Popover>
-      <AriaMenu {...props} className={styles.menu} />
+      <AriaMenu {...props} className={cx(styles.menu, className)} />
     </Popover>
   );
 }
 
-export function MenuItem(props: Omit<MenuItemProps, 'className'>) {
-  return <AriaMenuItem {...props} className={styles.item} />;
+export function MenuItem({ className, ...props }: Omit<MenuItemProps, 'className'> & { className?: string }) {
+  return <AriaMenuItem {...props} className={cx(styles.item, className)} />;
 }

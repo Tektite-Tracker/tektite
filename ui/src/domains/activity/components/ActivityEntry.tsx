@@ -5,6 +5,8 @@ import { cx } from '@/shared/utils/dom';
 import { isHumanActor } from '@/shared/utils/api';
 import { formatElapsed } from '@/shared/utils/time';
 import { formatTimestamp } from '@/domains/nodes/utils/formatters';
+import { Text } from '@/shared/components/Text/Text';
+import { Badge } from '@/shared/components/Badge/Badge';
 import styles from './Activity.module.scss';
 
 export function ActivityEntry({ event, now }: { event: EventItem; now: number }) {
@@ -14,17 +16,25 @@ export function ActivityEntry({ event, now }: { event: EventItem; now: number })
 
   return (
     <li className={cx(styles.entry, human ? styles.human : styles.automated)}>
-      <span className={styles.actor}>{event.actor}</span>
-      <span className={styles.badge}>{human ? t`Human` : t`Automated`}</span>
-      <span className={styles.type}>{event.type}</span>
+      <Text weight="medium">{event.actor}</Text>
+      <Badge>{human ? t`Human` : t`Automated`}</Badge>
+      <Text size="sm" mono>
+        {event.type}
+      </Text>
       <Link to="/nodes/$ref" params={{ ref: event.ref }}>
         {event.ref}
       </Link>
-      <span className={styles.meta}>{event.kind}</span>
-      <time className={styles.meta} dateTime={event.at} title={formatTimestamp(event.at)}>
+      <Text tone="muted" size="sm">
+        {event.kind}
+      </Text>
+      <Text as="time" tone="muted" size="sm" dateTime={event.at} title={formatTimestamp(event.at)}>
         {age ? `${age}` : formatTimestamp(event.at)}
-      </time>
-      {event.commit ? <code className={styles.meta}>{event.commit}</code> : null}
+      </Text>
+      {event.commit ? (
+        <Text as="code" tone="muted" size="sm">
+          {event.commit}
+        </Text>
+      ) : null}
     </li>
   );
 }

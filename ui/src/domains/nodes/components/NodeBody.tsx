@@ -1,6 +1,7 @@
+import { Stack } from '@/shared/components/Stack/Stack';
+import { Text } from '@/shared/components/Text/Text';
 import type { ShowDoc } from '@/shared/api/generated/types.gen';
 import { NodeMarkdown } from './NodeMarkdown';
-import styles from './Node.module.scss';
 
 export function NodeBody({ doc }: { doc: ShowDoc }) {
   const resolved = new Map(
@@ -8,9 +9,11 @@ export function NodeBody({ doc }: { doc: ShowDoc }) {
   );
 
   return (
-    <div className={styles.body}>
-      <h1 className={styles.title}>{doc.title}</h1>
+    <Stack gap={4}>
+      <Text as="h1" size="xl">
+        {doc.title}
+      </Text>
       <NodeMarkdown resolved={resolved}>{doc.body}</NodeMarkdown>
-    </div>
+    </Stack>
   );
 }

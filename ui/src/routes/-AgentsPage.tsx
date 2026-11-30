@@ -7,7 +7,7 @@ import { useNow } from '@/shared/hooks/useNow';
 import { AgentCard } from '@/domains/agents/components/AgentCard';
 import { useAgents } from '@/domains/agents/hooks/useAgents';
 import { selectHasAutomated } from '@/domains/agents/utils/selectors';
-import styles from '@/domains/agents/components/Agents.module.scss';
+import { Stack } from '@/shared/components/Stack/Stack';
 
 const secondMs = 1000;
 const setupDocs = 'https://github.com/tektite-tracker/tektite/blob/main/docs/agent-setup.md';
@@ -37,11 +37,11 @@ export function AgentsPage() {
         </EmptyState>
       ) : null}
       {!agents.error && agents.rows.length > 0 ? (
-        <ul className={styles.list} aria-label={t`Actors`}>
+        <Stack as="ul" gap={1} aria-label={t`Actors`}>
           {agents.rows.map((row) => (
             <AgentCard key={row.actor} row={row} now={now} />
           ))}
-        </ul>
+        </Stack>
       ) : null}
     </>
   );

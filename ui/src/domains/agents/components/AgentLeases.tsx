@@ -8,6 +8,7 @@ import { formatElapsed, formatTimeLeft } from '@/shared/utils/time';
 import { PromptDialog } from '@/domains/nodes/components/PromptDialog';
 import { selectIsExpired } from '@/domains/agents/utils/selectors';
 import type { Lease } from '@/domains/agents/utils/transforms';
+import { Text } from '@/shared/components/Text/Text';
 import styles from './Agents.module.scss';
 
 type Props = { actor: string; lease: Lease; now: number };
@@ -43,7 +44,11 @@ function ForceRelease({ actor, lease }: { actor: string; lease: Lease }) {
           release.mutate({ path: { ref: lease.ref }, body: { force: true, reason: why } }, { onSuccess: close })
         }
       />
-      {session.isHuman ? null : <span className={styles.meta}>{reason}</span>}
+      {session.isHuman ? null : (
+        <Text tone="muted" size="sm">
+          {reason}
+        </Text>
+      )}
     </>
   );
 }
@@ -58,17 +63,17 @@ export function AgentLeases({ actor, lease, now }: Props) {
         {lease.title}
       </Link>
       {expired ? (
-        <span className={styles.expired}>
+        <Text tone="warning" size="sm">
           <Trans>Expired, anyone can claim it</Trans>
-        </span>
+        </Text>
       ) : (
         <>
-          <span className={styles.meta}>
+          <Text tone="muted" size="sm">
             <Trans>{left} left</Trans>
-          </span>
-          <span className={styles.meta}>
+          </Text>
+          <Text tone="muted" size="sm">
             <Trans>claimed {since} ago</Trans>
-          </span>
+          </Text>
           <ForceRelease actor={actor} lease={lease} />
         </>
       )}

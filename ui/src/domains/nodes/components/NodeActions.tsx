@@ -8,7 +8,8 @@ import { NoteForm } from '@/domains/nodes/components/NoteForm';
 import { Button } from '@/shared/components/Button/Button';
 import { Radio, RadioGroup } from '@/shared/components/RadioGroup/RadioGroup';
 import { statusOrder } from '@/domains/nodes/utils/selectors';
-import styles from './Node.module.scss';
+import { Stack } from '@/shared/components/Stack/Stack';
+import { Text } from '@/shared/components/Text/Text';
 
 export function NodeActions({ doc }: { doc: ShowDoc }) {
   const { t } = useLingui();
@@ -20,10 +21,10 @@ export function NodeActions({ doc }: { doc: ShowDoc }) {
   const leaseError = claim.error ?? release.error;
 
   return (
-    <section className={styles.section} aria-label={t`Actions`}>
-      <h2 className={styles.sectionTitle}>
+    <Stack as="section" gap={2} aria-label={t`Actions`}>
+      <Text as="h2">
         <Trans>Actions</Trans>
-      </h2>
+      </Text>
       <RadioGroup
         label={t`Set status`}
         value={doc.status}
@@ -42,6 +43,6 @@ export function NodeActions({ doc }: { doc: ShowDoc }) {
       {leaseError ? <ActionError error={leaseError} /> : null}
       <NoteForm nodeRef={doc.ref} />
       <LinkForm nodeRef={doc.ref} />
-    </section>
+    </Stack>
   );
 }

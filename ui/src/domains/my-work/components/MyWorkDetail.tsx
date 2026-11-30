@@ -10,7 +10,8 @@ import { useSession } from '@/shared/hooks/useSession';
 import { formatUntil } from '@/shared/utils/time';
 import { isLeaseLive } from '@/domains/my-work/utils/predicates';
 import type { WorkRow } from '@/domains/my-work/utils/transforms';
-import styles from './MyWork.module.scss';
+import { Stack } from '@/shared/components/Stack/Stack';
+import { Text } from '@/shared/components/Text/Text';
 
 export function MyWorkDetail({ row, now }: { row: WorkRow; now: number }) {
   const { t } = useLingui();
@@ -31,8 +32,10 @@ export function MyWorkDetail({ row, now }: { row: WorkRow; now: number }) {
   );
 
   return (
-    <div className={styles.detail}>
-      <h2 className={styles.detailTitle}>{row.title}</h2>
+    <Stack gap={4}>
+      <Text as="h2" size="lg">
+        {row.title}
+      </Text>
       <Properties
         label={t`Properties`}
         items={[
@@ -41,7 +44,7 @@ export function MyWorkDetail({ row, now }: { row: WorkRow; now: number }) {
           { label: t`Lease holder`, value: row.holder || t`Nobody` },
         ]}
       />
-      <div className={styles.actions}>
+      <Stack start>
         {canClaim && row.group !== 'mine' ? claimButton : null}
         {heldByOther && row.group !== 'mine' ? (
           <DialogTrigger>
@@ -86,13 +89,13 @@ export function MyWorkDetail({ row, now }: { row: WorkRow; now: number }) {
               }
             />
             {!session.isHuman ? (
-              <p className={styles.muted}>
+              <Text as="p" tone="muted">
                 <Trans>Only a human session can force-release a lease</Trans>
-              </p>
+              </Text>
             ) : null}
           </>
         ) : null}
-      </div>
-    </div>
+      </Stack>
+    </Stack>
   );
 }

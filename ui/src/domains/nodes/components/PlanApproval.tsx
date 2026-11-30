@@ -13,6 +13,9 @@ import { RevisionCompare, RevisionDiff, RevisionList } from '@/domains/nodes/com
 import { selectApprovalState, selectDefaultComparison, selectEffectiveRevision } from '@/domains/nodes/utils/selectors';
 import { Button } from '@/shared/components/Button/Button';
 import { useSession } from '@/shared/hooks/useSession';
+import { Text } from '@/shared/components/Text/Text';
+import { Card } from '@/shared/components/Card/Card';
+import { Stack } from '@/shared/components/Stack/Stack';
 import styles from './Plan.module.scss';
 
 type Props = { doc: ShowDoc; revisions: RevisionsDoc };
@@ -23,16 +26,20 @@ function Approve({ doc, viewed }: { doc: ShowDoc; viewed: number }) {
   const approve = useMutation(approveMutation());
   const reason = t`Only a human session can approve`;
   return (
-    <div className={styles.compare}>
+    <Stack gap={3}>
       <Button
         isDisabled={!session.isHuman || approve.isPending}
         onPress={() => approve.mutate({ path: { ref: doc.ref }, body: viewed > 0 ? { revision: viewed } : {} })}
       >
         {viewed > 0 ? <Trans>Approve revision {viewed}</Trans> : <Trans>Approve</Trans>}
       </Button>
-      {session.isHuman ? null : <p className={styles.muted}>{reason}</p>}
+      {session.isHuman ? null : (
+        <Text as="p" tone="muted">
+          {reason}
+        </Text>
+      )}
       {approve.error ? <ActionError error={approve.error} /> : null}
-    </div>
+    </Stack>
   );
 }
 
@@ -48,10 +55,10 @@ function PlanApprovalBody({ doc, revisions }: Props) {
   const changed = viewed !== current;
 
   return (
-    <section className={styles.plan} aria-label={t`Plan approval`}>
-      <h2 className={styles.heading}>
+    <Card as="section" gap={3} aria-label={t`Plan approval`}>
+      <Text as="h2">
         <Trans>Plan approval</Trans>
-      </h2>
+      </Text>
       <ApprovalState state={state} held={tickets.data ?? []} />
       {changed ? (
         <div className={styles.changed} role="alert">
@@ -69,7 +76,7 @@ function PlanApprovalBody({ doc, revisions }: Props) {
       {state.approved ? null : <Approve doc={doc} viewed={viewed} />}
       <RevisionList revisions={details} />
       <RevisionCompare key={current} nodeRef={doc.ref} revisions={details} initial={initial} />
-    </section>
+    </Card>
   );
 }
 

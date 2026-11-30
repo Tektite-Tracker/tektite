@@ -1,16 +1,16 @@
 import { Trans, useLingui } from '@lingui/react/macro';
+import { FilterBar } from '@/shared/components/FilterBar/FilterBar';
 import { Button } from '@/shared/components/Button/Button';
 import { Checkbox } from '@/shared/components/Checkbox/Checkbox';
 import { TextField } from '@/shared/components/TextField/TextField';
 import { hasBoardFilters, type BoardFilters as Filters } from '@/domains/board/utils/parsers';
-import styles from './Board.module.scss';
 
 type Props = { filters: Filters; onChange: (filters: Filters) => void };
 
 export function BoardFilters({ filters, onChange }: Props) {
   const { t } = useLingui();
   return (
-    <form className={styles.filters} role="search" aria-label={t`Filters`} onSubmit={(event) => event.preventDefault()}>
+    <FilterBar label={t`Filters`}>
       <TextField
         label={t`Under (spec or plan reference)`}
         value={filters.under ?? ''}
@@ -27,6 +27,6 @@ export function BoardFilters({ filters, onChange }: Props) {
           <Trans>Clear filters</Trans>
         </Button>
       ) : null}
-    </form>
+    </FilterBar>
   );
 }

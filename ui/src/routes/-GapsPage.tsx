@@ -6,7 +6,9 @@ import { EmptyState } from '@/shared/components/EmptyState/EmptyState';
 import { ErrorState } from '@/shared/components/ErrorState/ErrorState';
 import { List } from '@/shared/components/List/List';
 import { MasterDetail } from '@/shared/components/MasterDetail/MasterDetail';
+import { Row } from '@/shared/components/Row/Row';
 import { SkeletonRows } from '@/shared/components/Skeleton/Skeleton';
+import { Stack } from '@/shared/components/Stack/Stack';
 import { CreateGapDialog } from '@/domains/gaps/components/CreateGapDialog';
 import { GapDetail } from '@/domains/gaps/components/GapDetail';
 import { GapRow } from '@/domains/gaps/components/GapRow';
@@ -14,7 +16,6 @@ import { GapsFilters } from '@/domains/gaps/components/GapsFilters';
 import { useGaps } from '@/domains/gaps/hooks/useGaps';
 import { groupByKind } from '@/domains/gaps/utils/groupers';
 import { toGapsSearch, type GapsFilters as Filters } from '@/domains/gaps/utils/parsers';
-import styles from '@/domains/gaps/components/Gaps.module.scss';
 
 export function GapsPage() {
   const { t } = useLingui();
@@ -34,15 +35,15 @@ export function GapsPage() {
   const change = (next: Filters) => void navigate({ to: '/gaps', search: toGapsSearch(next), replace: true });
 
   return (
-    <>
+    <Stack gap={4}>
       <VisuallyHidden>
         <h1>
           <Trans>Gaps</Trans>
         </h1>
       </VisuallyHidden>
-      <div className={styles.toolbar}>
+      <Row>
         <CreateGapDialog parent={filters.under ?? ''} />
-      </div>
+      </Row>
       <GapsFilters filters={filters} onChange={change} />
       {gaps.error ? <ErrorState error={gaps.error} onRetry={gaps.refetch} /> : null}
       {!gaps.error && gaps.isPending ? <SkeletonRows /> : null}
@@ -71,6 +72,6 @@ export function GapsPage() {
           detail={selectedRow ? <GapDetail row={selectedRow} /> : null}
         />
       ) : null}
-    </>
+    </Stack>
   );
 }
