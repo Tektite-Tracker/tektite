@@ -3,16 +3,17 @@ import { useMutation } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { setStatusMutation } from '@/shared/api/generated/@tanstack/react-query.gen';
 import { Button } from '@/shared/components/Button/Button';
+import { Stack } from '@/shared/components/Stack/Stack';
+import { Text } from '@/shared/components/Text/Text';
 import { useSession } from '@/shared/hooks/useSession';
 import { ActionError } from '@/domains/nodes/components/ActionError';
 import { CloseItemDialog } from '@/domains/gaps/components/CloseItemDialog';
 import type { GapRow } from '@/domains/gaps/utils/transforms';
-import styles from './Gaps.module.scss';
 
 function CloseGap({ row, disabled }: { row: GapRow; disabled: boolean }) {
   const setStatus = useMutation(setStatusMutation());
   return (
-    <div className={styles.actions}>
+    <Stack start>
       <Button
         isDisabled={disabled || setStatus.isPending}
         onPress={() => setStatus.mutate({ path: { ref: row.host.ref }, body: { status: 'done' } })}
@@ -20,7 +21,7 @@ function CloseGap({ row, disabled }: { row: GapRow; disabled: boolean }) {
         <Trans>Mark done</Trans>
       </Button>
       {setStatus.error ? <ActionError error={setStatus.error} /> : null}
-    </div>
+    </Stack>
   );
 }
 
@@ -32,25 +33,27 @@ export function GapDetail({ row }: { row: GapRow }) {
   const evidence = row.evidence;
 
   return (
-    <div className={styles.detail}>
-      <h2 className={styles.detailTitle}>{row.text}</h2>
-      <p className={styles.muted}>
+    <Stack gap={4}>
+      <Text as="h2" size="lg">
+        {row.text}
+      </Text>
+      <Text as="p" tone="muted">
         {row.kind === 'gap' ? (
           <Trans>A gap, with its own status</Trans>
         ) : (
           <Trans>An open item in the body of {host}</Trans>
         )}
-      </p>
-      <section className={styles.section} aria-label={t`Blocks`}>
-        <h3 className={styles.sectionTitle}>
+      </Text>
+      <Stack as="section" aria-label={t`Blocks`}>
+        <Text as="h3">
           <Trans>Blocks</Trans>
-        </h3>
+        </Text>
         {row.blocks.length === 0 ? (
-          <p className={styles.muted}>
+          <Text as="p" tone="muted">
             <Trans>Blocks nothing</Trans>
-          </p>
+          </Text>
         ) : (
-          <ul className={styles.list}>
+          <Stack as="ul" gap={1}>
             {row.blocks.map((node) => (
               <li key={node.ref}>
                 <Link to="/nodes/$ref" params={{ ref: node.ref }}>
@@ -58,23 +61,27 @@ export function GapDetail({ row }: { row: GapRow }) {
                 </Link>
               </li>
             ))}
-          </ul>
+          </Stack>
         )}
-      </section>
+      </Stack>
       {row.closed ? (
-        <p className={styles.muted}>
+        <Text as="p" tone="muted">
           {evidence ? <Trans>Closed with evidence {evidence}</Trans> : <Trans>Closed</Trans>}
-        </p>
+        </Text>
       ) : (
-        <div className={styles.actions}>
+        <Stack start>
           {row.kind === 'gap' ? (
             <CloseGap row={row} disabled={!session.isHuman} />
           ) : (
             <CloseItemDialog row={row} disabled={!session.isHuman} />
           )}
-          {session.isHuman ? null : <p className={styles.muted}>{reason}</p>}
-        </div>
+          {session.isHuman ? null : (
+            <Text as="p" tone="muted">
+              {reason}
+            </Text>
+          )}
+        </Stack>
       )}
-    </div>
+    </Stack>
   );
 }

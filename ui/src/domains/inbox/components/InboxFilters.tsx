@@ -1,8 +1,8 @@
 import { Trans, useLingui } from '@lingui/react/macro';
+import { FilterBar } from '@/shared/components/FilterBar/FilterBar';
 import { Radio, RadioGroup } from '@/shared/components/RadioGroup/RadioGroup';
 import { TextField } from '@/shared/components/TextField/TextField';
 import type { InboxFilters as Filters } from '@/domains/inbox/utils/parsers';
-import styles from './Inbox.module.scss';
 
 type Props = { filters: Filters; onChange: (filters: Filters) => void };
 
@@ -11,7 +11,7 @@ const all = 'all';
 export function InboxFilters({ filters, onChange }: Props) {
   const { t } = useLingui();
   return (
-    <form className={styles.filters} role="search" aria-label={t`Filters`} onSubmit={(event) => event.preventDefault()}>
+    <FilterBar label={t`Filters`}>
       <RadioGroup
         label={t`Kind`}
         value={filters.kind ?? all}
@@ -48,6 +48,6 @@ export function InboxFilters({ filters, onChange }: Props) {
         value={filters.under ?? ''}
         onChange={(under) => onChange({ ...filters, under: under.trim() === '' ? undefined : under })}
       />
-    </form>
+    </FilterBar>
   );
 }

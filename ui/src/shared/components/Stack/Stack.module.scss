@@ -1,0 +1,32 @@
+.stack {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gap1 {
+  gap: var(--tektite-space-1);
+}
+
+.gap2 {
+  gap: var(--tektite-space-2);
+}
+
+.gap3 {
+  gap: var(--tektite-space-3);
+}
+
+.gap4 {
+  gap: var(--tektite-space-4);
+}
+
+.gap5 {
+  gap: var(--tektite-space-5);
+}
+
+.start {
+  justify-items: start;
+}

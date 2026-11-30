@@ -8,20 +8,24 @@ import {
   type TabProps,
   type TabsProps,
 } from 'react-aria-components';
+import { cx } from '@/shared/utils/dom';
 import styles from './Tabs.module.scss';
 
-export function Tabs(props: Omit<TabsProps, 'className'>) {
-  return <AriaTabs {...props} className={styles.tabs} />;
+export function Tabs({ className, ...props }: Omit<TabsProps, 'className'> & { className?: string }) {
+  return <AriaTabs {...props} className={cx(styles.tabs, className)} />;
 }
 
-export function TabList<T extends object>(props: Omit<TabListProps<T>, 'className'>) {
-  return <AriaTabList {...props} className={styles.list} />;
+export function TabList<T extends object>({
+  className,
+  ...props
+}: Omit<TabListProps<T>, 'className'> & { className?: string }) {
+  return <AriaTabList {...props} className={cx(styles.list, className)} />;
 }
 
-export function Tab(props: Omit<TabProps, 'className'>) {
-  return <AriaTab {...props} className={styles.tab} />;
+export function Tab({ className, ...props }: Omit<TabProps, 'className'> & { className?: string }) {
+  return <AriaTab {...props} className={cx(styles.tab, className)} />;
 }
 
-export function TabPanel(props: Omit<TabPanelProps, 'className'>) {
-  return <AriaTabPanel {...props} className={styles.panel} />;
+export function TabPanel({ className, ...props }: Omit<TabPanelProps, 'className'> & { className?: string }) {
+  return <AriaTabPanel {...props} className={cx(styles.panel, className)} />;
 }

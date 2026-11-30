@@ -1,9 +1,9 @@
 import { Trans, useLingui } from '@lingui/react/macro';
+import { FilterBar, FilterBarWide } from '@/shared/components/FilterBar/FilterBar';
 import { Button } from '@/shared/components/Button/Button';
 import { Radio, RadioGroup } from '@/shared/components/RadioGroup/RadioGroup';
 import { TextField } from '@/shared/components/TextField/TextField';
 import { hasEvidenceFilters, type EvidenceFilters as Filters } from '@/domains/evidence/utils/parsers';
-import styles from './Evidence.module.scss';
 
 type Props = { filters: Filters; onChange: (filters: Filters) => void };
 
@@ -14,7 +14,7 @@ const orUndefined = (value: string) => (value.trim() === '' ? undefined : value.
 export function EvidenceFilters({ filters, onChange }: Props) {
   const { t } = useLingui();
   return (
-    <form className={styles.filters} role="search" aria-label={t`Filters`} onSubmit={(event) => event.preventDefault()}>
+    <FilterBar label={t`Filters`}>
       <TextField
         label={t`Ticket reference`}
         value={filters.ticket ?? ''}
@@ -43,12 +43,12 @@ export function EvidenceFilters({ filters, onChange }: Props) {
         </Radio>
       </RadioGroup>
       {hasEvidenceFilters(filters) ? (
-        <div className={styles.wide}>
+        <FilterBarWide>
           <Button onPress={() => onChange({})}>
             <Trans>Clear filters</Trans>
           </Button>
-        </div>
+        </FilterBarWide>
       ) : null}
-    </form>
+    </FilterBar>
   );
 }
