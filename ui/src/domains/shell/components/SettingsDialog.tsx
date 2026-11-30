@@ -12,17 +12,41 @@ export function SettingsDialog({ open, onOpenChange }: Props) {
 
   return (
     <Dialog isOpen={open} onOpenChange={onOpenChange} aria-label={t`Settings`}>
-      <DialogTitle><Trans>Settings</Trans></DialogTitle>
-      <RadioGroup label={t`Theme`} value={settings.theme} onChange={(theme) => update({ theme: theme as Settings['theme'] })}>
-        <Radio value="system"><Trans>System</Trans></Radio>
-        <Radio value="light"><Trans>Light</Trans></Radio>
-        <Radio value="dark"><Trans>Dark</Trans></Radio>
+      <DialogTitle>
+        <Trans>Settings</Trans>
+      </DialogTitle>
+      <RadioGroup
+        label={t`Theme`}
+        value={settings.theme}
+        onChange={(theme) => update({ theme: theme as Settings['theme'] })}
+      >
+        <Radio value="system">
+          <Trans>System</Trans>
+        </Radio>
+        <Radio value="light">
+          <Trans>Light</Trans>
+        </Radio>
+        <Radio value="dark">
+          <Trans>Dark</Trans>
+        </Radio>
       </RadioGroup>
-      <RadioGroup label={t`Density`} value={settings.density} onChange={(density) => update({ density: density as Settings['density'] })}>
-        <Radio value="comfortable"><Trans>Comfortable</Trans></Radio>
-        <Radio value="compact"><Trans>Compact</Trans></Radio>
+      <RadioGroup
+        label={t`Density`}
+        value={settings.density}
+        onChange={(density) => update({ density: density as Settings['density'] })}
+      >
+        <Radio value="comfortable">
+          <Trans>Comfortable</Trans>
+        </Radio>
+        <Radio value="compact">
+          <Trans>Compact</Trans>
+        </Radio>
       </RadioGroup>
-      <RadioGroup label={t`Language`} value={settings.locale} onChange={(locale) => update({ locale: locale as Settings['locale'] })}>
+      <RadioGroup
+        label={t`Language`}
+        value={settings.locale}
+        onChange={(locale) => update({ locale: locale as Settings['locale'] })}
+      >
         <Radio value="en">English</Radio>
         <Radio value="es">Español</Radio>
       </RadioGroup>

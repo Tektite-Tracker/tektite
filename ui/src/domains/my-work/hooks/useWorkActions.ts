@@ -8,7 +8,8 @@ export function useWorkActions(ref: string) {
   const release = useMutation({ ...releaseMutation(), onSuccess: refresh });
   return {
     claim: () => claim.mutate({ path: { ref }, body: {} }),
-    forceRelease: (reason: string, onDone: () => void) => release.mutate({ path: { ref }, body: { force: true, reason } }, { onSuccess: onDone }),
+    forceRelease: (reason: string, onDone: () => void) =>
+      release.mutate({ path: { ref }, body: { force: true, reason } }, { onSuccess: onDone }),
     claimError: claim.error,
     releaseError: release.error,
     claiming: claim.isPending,

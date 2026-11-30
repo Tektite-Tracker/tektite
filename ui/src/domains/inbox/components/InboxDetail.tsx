@@ -72,9 +72,13 @@ function InboxDetailBody({ nodeRef, need, doc }: Props & { doc: ShowDoc }) {
         ]}
       />
       <section aria-label={t`Gates`}>
-        <h3 className={styles.sectionTitle}><Trans>Gates</Trans></h3>
+        <h3 className={styles.sectionTitle}>
+          <Trans>Gates</Trans>
+        </h3>
         {gates.length === 0 ? (
-          <p className={styles.muted}><Trans>No gates apply</Trans></p>
+          <p className={styles.muted}>
+            <Trans>No gates apply</Trans>
+          </p>
         ) : (
           <ul className={styles.gateList}>
             {gates.map((gate) => (
@@ -86,8 +90,16 @@ function InboxDetailBody({ nodeRef, need, doc }: Props & { doc: ShowDoc }) {
         )}
       </section>
       <section aria-label={t`Latest evidence`}>
-        <h3 className={styles.sectionTitle}><Trans>Latest evidence</Trans></h3>
-        {latest ? <p>{latest.claim || latest.title}</p> : <p className={styles.muted}><Trans>No evidence yet</Trans></p>}
+        <h3 className={styles.sectionTitle}>
+          <Trans>Latest evidence</Trans>
+        </h3>
+        {latest ? (
+          <p>{latest.claim || latest.title}</p>
+        ) : (
+          <p className={styles.muted}>
+            <Trans>No evidence yet</Trans>
+          </p>
+        )}
       </section>
       {need === 'approval' && doc.kind === 'plan' ? (
         <div className={styles.actions}>
@@ -107,9 +119,17 @@ function InboxDetailBody({ nodeRef, need, doc }: Props & { doc: ShowDoc }) {
         </div>
       ) : null}
       <Dialog isOpen={overrideOpen} onOpenChange={setOverrideOpen} aria-label={t`Override the gate`}>
-        <DialogTitle><Trans>Override the gate</Trans></DialogTitle>
+        <DialogTitle>
+          <Trans>Override the gate</Trans>
+        </DialogTitle>
         <form className={styles.overrideForm} onSubmit={submitOverride}>
-          <TextField label={t`Reason`} value={reason} onChange={setReason} error={submitted && errors.reason ? t`A reason is required` : undefined} autoFocus />
+          <TextField
+            label={t`Reason`}
+            value={reason}
+            onChange={setReason}
+            error={submitted && errors.reason ? t`A reason is required` : undefined}
+            autoFocus
+          />
           {actions.overrideError ? <ActionError error={actions.overrideError} /> : null}
           <Button type="submit" isDisabled={actions.overriding}>
             <Trans>Override and mark done</Trans>

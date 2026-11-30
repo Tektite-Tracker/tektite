@@ -16,7 +16,10 @@ describe('predicate combinators', () => {
 
 describe('partition', () => {
   it('splits items into matching and the rest', () => {
-    expect(partition([1, 2, 3, 4], even)).toEqual([[2, 4], [1, 3]]);
+    expect(partition([1, 2, 3, 4], even)).toEqual([
+      [2, 4],
+      [1, 3],
+    ]);
     expect(partition([], even)).toEqual([[], []]);
   });
 });
@@ -31,6 +34,11 @@ describe('chunks', () => {
 
 describe('pipe', () => {
   it('applies steps left to right', () => {
-    expect(pipe<number>((value) => value + 1, (value) => value * 2)(3)).toBe(8);
+    expect(
+      pipe<number>(
+        (value) => value + 1,
+        (value) => value * 2,
+      )(3),
+    ).toBe(8);
   });
 });

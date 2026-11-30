@@ -9,11 +9,21 @@ import { earlyReturn } from './eslint-rules/early-return.js';
 import { transInJsx } from './eslint-rules/trans-in-jsx.js';
 import { layout } from './eslint-rules/layout.js';
 
-const restrict = (patterns, message) => ({ 'no-restricted-imports': ['error', { patterns: [{ group: patterns, message }] }] });
-
+const restrict = (patterns, message) => ({
+  'no-restricted-imports': ['error', { patterns: [{ group: patterns, message }] }],
+});
 
 export default tseslint.config(
-  { ignores: ['dist/**', 'test-results/**', 'playwright-report/**', 'node_modules/**', 'src/shared/api/generated/**', 'src/routeTree.gen.ts'] },
+  {
+    ignores: [
+      'dist/**',
+      'test-results/**',
+      'playwright-report/**',
+      'node_modules/**',
+      'src/shared/api/generated/**',
+      'src/routeTree.gen.ts',
+    ],
+  },
   js.configs.recommended,
   tseslint.configs.recommended,
   lingui.configs['flat/recommended'],
@@ -52,10 +62,16 @@ export default tseslint.config(
   },
   {
     files: ['src/shared/**/*.{ts,tsx}'],
-    rules: restrict(['@/domains/**', '@/routes/**', '**/domains/**', '**/routes/**'], 'shared never imports a domain or a route'),
+    rules: restrict(
+      ['@/domains/**', '@/routes/**', '**/domains/**', '**/routes/**'],
+      'shared never imports a domain or a route',
+    ),
   },
   {
     files: ['src/domains/**/*.{ts,tsx}'],
-    rules: restrict(['@/routes/**', '**/routes/**', '../../*'], 'a domain imports shared and other domains, never routes, and uses the @ alias instead of going up two folders'),
+    rules: restrict(
+      ['@/routes/**', '**/routes/**', '../../*'],
+      'a domain imports shared and other domains, never routes, and uses the @ alias instead of going up two folders',
+    ),
   },
 );

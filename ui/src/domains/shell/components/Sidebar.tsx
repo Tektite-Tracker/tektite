@@ -27,7 +27,12 @@ export function Sidebar({ title, badges = {}, collapsed, onToggleCollapsed, onOp
           const badge = badges[screen.to];
           return (
             <li key={screen.to}>
-              <Link to={screen.to} className={styles.link} title={label} aria-label={badge ? `${label} (${badge})` : label}>
+              <Link
+                to={screen.to}
+                className={styles.link}
+                title={label}
+                aria-label={badge ? `${label} (${badge})` : label}
+              >
                 <Icon name={screen.icon} />
                 <span className={styles.label}>{label}</span>
                 {badge ? <span className={styles.badge}>{badge}</span> : null}
@@ -38,7 +43,9 @@ export function Sidebar({ title, badges = {}, collapsed, onToggleCollapsed, onOp
       </ul>
       <Button onPress={onOpenSettings}>
         <Icon name="settings" />
-        <span className={styles.label}><Trans>Settings</Trans></span>
+        <span className={styles.label}>
+          <Trans>Settings</Trans>
+        </span>
       </Button>
       <Button onPress={onToggleCollapsed} aria-expanded={!collapsed}>
         {toggleLabel}

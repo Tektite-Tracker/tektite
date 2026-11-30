@@ -3,7 +3,9 @@ import { expect, refs, test } from './test';
 test('Body and properties', async ({ page }) => {
   await page.goto(`/nodes/${refs().policy}`);
   await expect(page.getByRole('heading', { level: 1, name: 'Retry policy' })).toBeVisible();
-  await expect(page.getByRole('list', { name: 'Properties' }).or(page.getByLabel('Properties'))).toContainText('ticket');
+  await expect(page.getByRole('list', { name: 'Properties' }).or(page.getByLabel('Properties'))).toContainText(
+    'ticket',
+  );
   await expect(page.getByRole('button', { name: 'Copy path' })).toBeVisible();
   await expect(page.getByText('<script>alert(1)</script>')).toBeVisible();
 });

@@ -15,10 +15,17 @@ export const or =
   (value) =>
     predicates.some((predicate) => predicate(value));
 
-export const partition = <T>(items: readonly T[], predicate: Predicate<T>): [T[], T[]] => [items.filter(predicate), items.filter(not(predicate))];
+export const partition = <T>(items: readonly T[], predicate: Predicate<T>): [T[], T[]] => [
+  items.filter(predicate),
+  items.filter(not(predicate)),
+];
 
 export const chunks = <T>(items: readonly T[], size: number): T[][] =>
-  size > 0 ? Array.from({ length: Math.ceil(items.length / size) }, (_, index) => items.slice(index * size, (index + 1) * size)) : [];
+  size > 0
+    ? Array.from({ length: Math.ceil(items.length / size) }, (_, index) =>
+        items.slice(index * size, (index + 1) * size),
+      )
+    : [];
 
 export const pipe =
   <T>(...steps: Array<(value: T) => T>) =>

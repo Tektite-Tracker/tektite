@@ -38,14 +38,22 @@ export function CreateTicketDialog({ open, onOpenChange, parent, creating, error
 
   return (
     <Dialog isOpen={open} onOpenChange={onOpenChange} aria-label={t`New ticket`}>
-      <DialogTitle><Trans>New ticket</Trans></DialogTitle>
+      <DialogTitle>
+        <Trans>New ticket</Trans>
+      </DialogTitle>
       <form className={styles.form} onSubmit={submit}>
         {parent ? (
           <p className={styles.muted}>
             <Trans>Created under {parent}</Trans>
           </p>
         ) : null}
-        <TextField label={t`Title`} value={title} onChange={setTitle} error={submitted && errors.title ? t`A title is required` : undefined} autoFocus />
+        <TextField
+          label={t`Title`}
+          value={title}
+          onChange={setTitle}
+          error={submitted && errors.title ? t`A title is required` : undefined}
+          autoFocus
+        />
         {error ? <ActionError error={error} /> : null}
         <Button type="submit" isDisabled={creating}>
           <Trans>Create ticket</Trans>

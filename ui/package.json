@@ -15,6 +15,8 @@
     "lint:fix": "pnpm codegen && eslint --fix",
     "i18n:extract": "lingui extract --clean",
     "i18n:check": "lingui extract --clean && (git status --porcelain -- src/shared/i18n/locales | grep -q . && echo 'Catalogs are out of date: run pnpm i18n:extract and commit' && exit 1 || exit 0)",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "lint:styles": "stylelint \"src/**/*.scss\"",
     "lint:styles:fix": "stylelint \"src/**/*.scss\" --fix"
   },
@@ -55,6 +57,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.14.0",
+    "prettier": "^3.10.1",
     "sass": "^1.108.2",
     "stylelint": "^18.1.0",
     "stylelint-config-standard-scss": "^18.0.0",

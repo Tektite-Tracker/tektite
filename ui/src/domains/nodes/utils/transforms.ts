@@ -4,7 +4,11 @@ export type Crumb = { label: string; ref?: string };
 
 type Titled = { ref: string; title: string };
 
-export const toCrumbs = (node: Titled, ancestors: ReadonlyArray<string>, titles: ReadonlyMap<string, string>): Crumb[] => [
+export const toCrumbs = (
+  node: Titled,
+  ancestors: ReadonlyArray<string>,
+  titles: ReadonlyMap<string, string>,
+): Crumb[] => [
   ...[...ancestors].reverse().map((ref) => ({ ref, label: titles.get(ref) ?? ref })),
   { label: node.title },
 ];
@@ -20,7 +24,9 @@ const rewriteText = (child: MdNode): MdNode[] => {
   return parts.every((part) => part.link === null)
     ? [child]
     : parts.map<MdNode>((part) =>
-        part.link ? { type: 'link', url: wikilinkUrl(part.link.target), children: [{ type: 'text', value: part.link.label }] } : { type: 'text', value: part.text },
+        part.link
+          ? { type: 'link', url: wikilinkUrl(part.link.target), children: [{ type: 'text', value: part.link.label }] }
+          : { type: 'text', value: part.text },
       );
 };
 

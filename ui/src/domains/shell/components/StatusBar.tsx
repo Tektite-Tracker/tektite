@@ -19,8 +19,12 @@ export function StatusBar() {
       <span className={styles.item} data-state={updates === 'live' ? 'ok' : 'warn'} role="status">
         {updates === 'live' ? t`Live updates` : t`Updates paused`}
       </span>
-      <span className={styles.item}><Trans>Acting as {actor}</Trans></span>
-      <span className={styles.item}><Trans>API {apiVersion}</Trans></span>
+      <span className={styles.item}>
+        <Trans>Acting as {actor}</Trans>
+      </span>
+      <span className={styles.item}>
+        <Trans>API {apiVersion}</Trans>
+      </span>
     </div>
   );
 }

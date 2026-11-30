@@ -3,8 +3,22 @@ import { selectGapRows, selectKindIcon, selectLeaseIcon, selectOwnEvents, select
 
 describe('selectGapRows', () => {
   it('Gaps tab', () => {
-    const rows = selectGapRows([{ block: 'g1', closed: false, text: 'missing retry' }, { block: 'g2', closed: true, text: 'timeout' }], [{ ref: 'gap-1', title: 'No upload timeout', status: 'open' }, { ref: 'gap-2', title: 'Old gap', status: 'done' }]);
-    expect(rows.map((row) => [row.text, row.closed])).toEqual([['missing retry', false], ['timeout', true], ['No upload timeout', false], ['Old gap', true]]);
+    const rows = selectGapRows(
+      [
+        { block: 'g1', closed: false, text: 'missing retry' },
+        { block: 'g2', closed: true, text: 'timeout' },
+      ],
+      [
+        { ref: 'gap-1', title: 'No upload timeout', status: 'open' },
+        { ref: 'gap-2', title: 'Old gap', status: 'done' },
+      ],
+    );
+    expect(rows.map((row) => [row.text, row.closed])).toEqual([
+      ['missing retry', false],
+      ['timeout', true],
+      ['No upload timeout', false],
+      ['Old gap', true],
+    ]);
     expect(rows[2]?.ref).toBe('gap-1');
     expect(selectGapRows(null, undefined)).toEqual([]);
   });
@@ -12,7 +26,16 @@ describe('selectGapRows', () => {
 
 describe('selectOwnEvents', () => {
   it('History tab', () => {
-    expect(selectOwnEvents([{ ref: 'a', id: 1 }, { ref: 'b', id: 2 }, { ref: 'a', id: 3 }], 'a').map((event) => event.id)).toEqual([1, 3]);
+    expect(
+      selectOwnEvents(
+        [
+          { ref: 'a', id: 1 },
+          { ref: 'b', id: 2 },
+          { ref: 'a', id: 3 },
+        ],
+        'a',
+      ).map((event) => event.id),
+    ).toEqual([1, 3]);
     expect(selectOwnEvents(null, 'a')).toEqual([]);
   });
 });

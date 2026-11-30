@@ -9,11 +9,41 @@ export function useSettingsCommands(openSettings: () => void) {
   const commands = useMemo<Command[]>(
     () => [
       { id: 'settings:open', label: t`Open settings`, icon: 'settings', keywords: [t`Preferences`], run: openSettings },
-      { id: 'settings:theme-system', label: t`Theme: system`, icon: 'settings', keywords: [t`appearance`], run: () => updateSettings({ theme: 'system' }) },
-      { id: 'settings:theme-light', label: t`Theme: light`, icon: 'settings', keywords: [t`appearance`], run: () => updateSettings({ theme: 'light' }) },
-      { id: 'settings:theme-dark', label: t`Theme: dark`, icon: 'settings', keywords: [t`appearance`], run: () => updateSettings({ theme: 'dark' }) },
-      { id: 'settings:locale-en', label: t`Language: English`, icon: 'settings', keywords: ['idioma', 'language'], run: () => updateSettings({ locale: 'en' }) },
-      { id: 'settings:locale-es', label: t`Language: Spanish`, icon: 'settings', keywords: ['idioma', 'language', 'español'], run: () => updateSettings({ locale: 'es' }) },
+      {
+        id: 'settings:theme-system',
+        label: t`Theme: system`,
+        icon: 'settings',
+        keywords: [t`appearance`],
+        run: () => updateSettings({ theme: 'system' }),
+      },
+      {
+        id: 'settings:theme-light',
+        label: t`Theme: light`,
+        icon: 'settings',
+        keywords: [t`appearance`],
+        run: () => updateSettings({ theme: 'light' }),
+      },
+      {
+        id: 'settings:theme-dark',
+        label: t`Theme: dark`,
+        icon: 'settings',
+        keywords: [t`appearance`],
+        run: () => updateSettings({ theme: 'dark' }),
+      },
+      {
+        id: 'settings:locale-en',
+        label: t`Language: English`,
+        icon: 'settings',
+        keywords: ['idioma', 'language'],
+        run: () => updateSettings({ locale: 'en' }),
+      },
+      {
+        id: 'settings:locale-es',
+        label: t`Language: Spanish`,
+        icon: 'settings',
+        keywords: ['idioma', 'language', 'español'],
+        run: () => updateSettings({ locale: 'es' }),
+      },
     ],
     [t, openSettings],
   );

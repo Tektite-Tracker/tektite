@@ -8,7 +8,9 @@ type Inbox = { groups: InboxGroup<ListItem>[]; isPending: boolean; error: unknow
 
 export function useInbox(filters: InboxFilters): Inbox {
   return useQueries({
-    queries: needs.map((need) => listNodesOptions({ query: { needs: need, kind: filters.kind, label: filters.label, under: filters.under } })),
+    queries: needs.map((need) =>
+      listNodesOptions({ query: { needs: need, kind: filters.kind, label: filters.label, under: filters.under } }),
+    ),
     combine: (results): Inbox => ({
       groups: toInboxGroups({ approval: results[0]?.data, override: results[1]?.data, review: results[2]?.data }),
       isPending: results.some((result) => result.isPending),

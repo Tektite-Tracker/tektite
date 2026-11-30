@@ -15,8 +15,18 @@ const split = (value: string) =>
 const nonEmpty = <T>(items: T[]) => (items.length > 0 ? items : undefined);
 
 const labels = z.string().transform((value) => nonEmpty(split(value)));
-const priorityList = z.string().transform((value) => nonEmpty(split(value).filter((item): item is (typeof priorities)[number] => (priorities as readonly string[]).includes(item))));
-const flag = z.union([z.boolean(), z.literal('true')]).transform((value) => (value === true || value === 'true' ? true : undefined));
+const priorityList = z
+  .string()
+  .transform((value) =>
+    nonEmpty(
+      split(value).filter((item): item is (typeof priorities)[number] =>
+        (priorities as readonly string[]).includes(item),
+      ),
+    ),
+  );
+const flag = z
+  .union([z.boolean(), z.literal('true')])
+  .transform((value) => (value === true || value === 'true' ? true : undefined));
 
 const workSearchSchema = z.object({
   status: z.enum(statuses).optional().catch(undefined),
@@ -44,7 +54,8 @@ export const toWorkSearch = (filters: WorkFilters): Record<string, string | bool
   superseded: filters.superseded ? true : undefined,
 });
 
-export const hasFilters = (filters: WorkFilters) => Object.values(filters).some((value) => value !== undefined && (!Array.isArray(value) || value.length > 0));
+export const hasFilters = (filters: WorkFilters) =>
+  Object.values(filters).some((value) => value !== undefined && (!Array.isArray(value) || value.length > 0));
 
 const createTicketSchema = z.object({ title: text });
 

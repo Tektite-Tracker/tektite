@@ -71,7 +71,9 @@ export function MyWorkDetail({ row, now }: { row: WorkRow; now: number }) {
         ) : null}
         {blocked ? (
           <p role="alert" className={styles.muted}>
-            <Trans>Held by {holder} until {until}</Trans>
+            <Trans>
+              Held by {holder} until {until}
+            </Trans>
           </p>
         ) : null}
         {actions.claimError ? <ActionError error={actions.claimError} /> : null}
@@ -80,17 +82,31 @@ export function MyWorkDetail({ row, now }: { row: WorkRow; now: number }) {
             <Button isDisabled={!session.isHuman} onPress={() => setReleaseOpen(true)}>
               <Trans>Force release</Trans>
             </Button>
-            {!session.isHuman ? <p className={styles.muted}><Trans>Only a human session can force-release a lease</Trans></p> : null}
+            {!session.isHuman ? (
+              <p className={styles.muted}>
+                <Trans>Only a human session can force-release a lease</Trans>
+              </p>
+            ) : null}
           </>
         ) : null}
       </div>
       <Dialog isOpen={releaseOpen} onOpenChange={setReleaseOpen} aria-label={t`Force release`}>
-        <DialogTitle><Trans>Force release</Trans></DialogTitle>
+        <DialogTitle>
+          <Trans>Force release</Trans>
+        </DialogTitle>
         <form className={styles.form} onSubmit={submitRelease}>
           <p>
-            <Trans>Release {title} from {holder}?</Trans>
+            <Trans>
+              Release {title} from {holder}?
+            </Trans>
           </p>
-          <TextField label={t`Reason`} value={reason} onChange={setReason} error={submitted && errors.reason ? t`A reason is required` : undefined} autoFocus />
+          <TextField
+            label={t`Reason`}
+            value={reason}
+            onChange={setReason}
+            error={submitted && errors.reason ? t`A reason is required` : undefined}
+            autoFocus
+          />
           {actions.releaseError ? <ActionError error={actions.releaseError} /> : null}
           <Button type="submit" isDisabled={actions.releasing}>
             <Trans>Release the lease</Trans>

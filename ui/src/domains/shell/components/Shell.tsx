@@ -40,13 +40,27 @@ export function Shell() {
     <AppFrame
       closeOn={pathname}
       sidebarCollapsed={collapsed}
-      sidebar={<Sidebar title={status.data?.repository ?? ''} badges={{ '/inbox': inbox }} collapsed={collapsed} onToggleCollapsed={toggleCollapsed} onOpenSettings={openSettings} />}
+      sidebar={
+        <Sidebar
+          title={status.data?.repository ?? ''}
+          badges={{ '/inbox': inbox }}
+          collapsed={collapsed}
+          onToggleCollapsed={toggleCollapsed}
+          onOpenSettings={openSettings}
+        />
+      }
       footer={<StatusBar />}
       header={Header && headerMatch ? <Header params={headerMatch.params as Record<string, string>} /> : null}
     >
       <Outlet />
       <SettingsDialog open={settingsOpen} onOpenChange={setSettingsOpen} />
-      <CommandPalette open={paletteOpen} onOpenChange={changePaletteOpen} query={query} onQueryChange={setQuery} extra={nodeResults} />
+      <CommandPalette
+        open={paletteOpen}
+        onOpenChange={changePaletteOpen}
+        query={query}
+        onQueryChange={setQuery}
+        extra={nodeResults}
+      />
     </AppFrame>
   );
 }

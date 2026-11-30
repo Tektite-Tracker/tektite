@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { isInteractiveTarget, isTypingTarget, moveSelection } from '@/shared/utils/dom';
 
-
 type Options = {
   keys: readonly string[];
   selected: string | null;

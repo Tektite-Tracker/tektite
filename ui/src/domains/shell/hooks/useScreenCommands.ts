@@ -12,7 +12,13 @@ export function useScreenCommands() {
     () =>
       screens.map((screen) => {
         const label = screen.label;
-        return { id: `screen:${screen.to}`, label: t`Go to ${label}`, icon: screen.icon, keywords: [label], run: () => void navigate({ to: screen.to }) };
+        return {
+          id: `screen:${screen.to}`,
+          label: t`Go to ${label}`,
+          icon: screen.icon,
+          keywords: [label],
+          run: () => void navigate({ to: screen.to }),
+        };
       }),
     [screens, t, navigate],
   );

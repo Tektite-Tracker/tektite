@@ -22,5 +22,8 @@ export type ScreenPath = (typeof screens)[number]['to'];
 
 export function useScreens() {
   const { i18n } = useLingui();
-  return useMemo(() => screens.map((screen) => ({ to: screen.to, icon: screen.icon, label: i18n._(screen.label) })), [i18n]);
+  return useMemo(
+    () => screens.map((screen) => ({ to: screen.to, icon: screen.icon, label: i18n._(screen.label) })),
+    [i18n],
+  );
 }

@@ -9,7 +9,12 @@ export const transInJsx = {
       JSXExpressionContainer(node) {
         const { expression, parent } = node;
         const isChild = parent.type === 'JSXElement' || parent.type === 'JSXFragment';
-        if (isChild && expression.type === 'TaggedTemplateExpression' && expression.tag.type === 'Identifier' && expression.tag.name === 't') {
+        if (
+          isChild &&
+          expression.type === 'TaggedTemplateExpression' &&
+          expression.tag.type === 'Identifier' &&
+          expression.tag.name === 't'
+        ) {
           context.report({ node, messageId: 'trans' });
         }
       },

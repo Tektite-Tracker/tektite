@@ -3,7 +3,9 @@ import { expect, test } from './test';
 test('Work I hold', async ({ page }) => {
   await page.goto('/my-work');
   await expect(page.getByRole('listbox', { name: 'Mine' }).getByRole('option', { name: /Retry policy/ })).toBeVisible();
-  await expect(page.getByRole('listbox', { name: 'Agents' }).getByRole('option', { name: /Retry failed uploads/ })).toContainText('agent:e2e');
+  await expect(
+    page.getByRole('listbox', { name: 'Agents' }).getByRole('option', { name: /Retry failed uploads/ }),
+  ).toContainText('agent:e2e');
 });
 
 test('Force-releasing a lease', async ({ page }) => {

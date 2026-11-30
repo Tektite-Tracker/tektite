@@ -16,8 +16,16 @@ export function MyWorkRow({ row, now }: { row: WorkRow; now: number }) {
         {row.status}
       </span>
       {row.group === 'agents' ? <span className={styles.meta}>{row.holder}</span> : null}
-      {row.holder && left ? <span className={styles.meta}><Trans>{left} left</Trans></span> : null}
-      {row.holder && !left ? <span className={styles.expired}><Trans>Lease expired</Trans></span> : null}
+      {row.holder && left ? (
+        <span className={styles.meta}>
+          <Trans>{left} left</Trans>
+        </span>
+      ) : null}
+      {row.holder && !left ? (
+        <span className={styles.expired}>
+          <Trans>Lease expired</Trans>
+        </span>
+      ) : null}
     </span>
   );
 }

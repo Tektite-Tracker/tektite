@@ -1,4 +1,9 @@
-import { ListBox as AriaListBox, ListBoxItem as AriaListBoxItem, type ListBoxItemProps, type ListBoxProps } from 'react-aria-components';
+import {
+  ListBox as AriaListBox,
+  ListBoxItem as AriaListBoxItem,
+  type ListBoxItemProps,
+  type ListBoxProps,
+} from 'react-aria-components';
 import styles from './ListBox.module.scss';
 
 export function ListBox<T extends object>(props: Omit<ListBoxProps<T>, 'className'>) {

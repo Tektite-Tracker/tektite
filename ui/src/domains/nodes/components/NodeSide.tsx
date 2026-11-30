@@ -16,7 +16,11 @@ const secondMs = 1000;
 const copy = (text: string) => void navigator.clipboard?.writeText(text).catch(() => undefined);
 
 function MissingLink({ target }: { target: string }) {
-  return <span className={styles.warning}><Trans>{target} (not found)</Trans></span>;
+  return (
+    <span className={styles.warning}>
+      <Trans>{target} (not found)</Trans>
+    </span>
+  );
 }
 
 export function NodeSide({ doc, gates }: Props) {
@@ -24,7 +28,8 @@ export function NodeSide({ doc, gates }: Props) {
   const now = useNow(secondMs);
   const holder = doc.claim?.holder ?? '';
   const left = holder ? formatTimeLeft(doc.claim.expires_at, now) : '';
-  const priority = doc.fields.priority === undefined || doc.fields.priority === null ? '-' : String(doc.fields.priority);
+  const priority =
+    doc.fields.priority === undefined || doc.fields.priority === null ? '-' : String(doc.fields.priority);
   const labels = Array.isArray(doc.fields.labels) ? doc.fields.labels.join(', ') : '';
   const outgoing = doc.links ?? [];
   const incoming = doc.backlinks ?? [];
@@ -48,7 +53,10 @@ export function NodeSide({ doc, gates }: Props) {
               '-'
             ),
           },
-          { label: t`Lease holder`, value: holder ? (left ? t`${holder}, ${left} left` : t`${holder}, lease expired`) : '-' },
+          {
+            label: t`Lease holder`,
+            value: holder ? (left ? t`${holder}, ${left} left` : t`${holder}, lease expired`) : '-',
+          },
         ]}
       />
       <section className={styles.section} aria-label={t`Links`}>
@@ -117,7 +125,10 @@ export function NodeSide({ doc, gates }: Props) {
           </h2>
           <ul className={styles.list}>
             {(doc.diagnostics ?? []).map((diagnostic) => (
-              <li key={`${diagnostic.code}:${diagnostic.line ?? 0}:${diagnostic.message}`} className={styles.diagnostic}>
+              <li
+                key={`${diagnostic.code}:${diagnostic.line ?? 0}:${diagnostic.message}`}
+                className={styles.diagnostic}
+              >
                 <strong>{diagnostic.code}</strong> {diagnostic.message}
               </li>
             ))}

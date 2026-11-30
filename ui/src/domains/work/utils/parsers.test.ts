@@ -3,7 +3,9 @@ import { hasFilters, parseCreateTicketForm, parseWorkSearch, toWorkSearch, type 
 
 describe('parseWorkSearch', () => {
   it('Filtering by status, priority, kind and label', () => {
-    expect(parseWorkSearch({ status: 'active', priority: 'high,low,urgent', kind: 'ticket', label: 'ui,api' })).toEqual({ status: 'active', priority: ['high', 'low'], kind: 'ticket', label: ['ui', 'api'] });
+    expect(parseWorkSearch({ status: 'active', priority: 'high,low,urgent', kind: 'ticket', label: 'ui,api' })).toEqual(
+      { status: 'active', priority: ['high', 'low'], kind: 'ticket', label: ['ui', 'api'] },
+    );
     expect(parseWorkSearch({ status: 'weird', kind: 'x' })).toEqual({});
   });
 

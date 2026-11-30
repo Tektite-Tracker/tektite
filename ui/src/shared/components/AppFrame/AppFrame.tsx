@@ -19,7 +19,8 @@ const mainId = 'app-main';
 export function AppFrame({ sidebar, header, detail, footer, closeOn = '', sidebarCollapsed, children }: Props) {
   const [openFor, setOpenFor] = useState<string | null>(null);
   const drawerOpen = openFor === closeOn;
-  const setDrawerOpen = (next: boolean | ((open: boolean) => boolean)) => setOpenFor((current) => ((typeof next === 'function' ? next(current === closeOn) : next) ? closeOn : null));
+  const setDrawerOpen = (next: boolean | ((open: boolean) => boolean)) =>
+    setOpenFor((current) => ((typeof next === 'function' ? next(current === closeOn) : next) ? closeOn : null));
 
   const closeOnBackdrop = (event: MouseEvent<HTMLDivElement>) => {
     if (event.target === event.currentTarget) setDrawerOpen(false);
@@ -29,7 +30,13 @@ export function AppFrame({ sidebar, header, detail, footer, closeOn = '', sideba
   };
 
   return (
-    <div className={styles.frame} data-drawer-open={drawerOpen || undefined} data-sidebar-collapsed={sidebarCollapsed || undefined} onClick={closeOnBackdrop} onKeyDown={closeOnEscape}>
+    <div
+      className={styles.frame}
+      data-drawer-open={drawerOpen || undefined}
+      data-sidebar-collapsed={sidebarCollapsed || undefined}
+      onClick={closeOnBackdrop}
+      onKeyDown={closeOnEscape}
+    >
       <a className={styles.skip} href={`#${mainId}`}>
         <Trans>Skip to content</Trans>
       </a>

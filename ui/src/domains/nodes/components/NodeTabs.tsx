@@ -16,7 +16,9 @@ function Empty({ children }: { children: ReactNode }) {
 function EvidenceTab({ doc }: { doc: ShowDoc }) {
   const evidence = doc.evidence ?? [];
   return evidence.length === 0 ? (
-    <Empty><Trans>No evidence yet</Trans></Empty>
+    <Empty>
+      <Trans>No evidence yet</Trans>
+    </Empty>
   ) : (
     <ul className={styles.table}>
       {evidence.map((item) => {
@@ -43,7 +45,9 @@ function GapsTab({ doc }: { doc: ShowDoc }) {
   const gaps = useQuery(listNodesOptions({ query: { under: doc.ref, kind: 'gap', superseded: true } }));
   const rows = selectGapRows(doc.open_items, gaps.data);
   return rows.length === 0 ? (
-    <Empty><Trans>No open items or gaps</Trans></Empty>
+    <Empty>
+      <Trans>No open items or gaps</Trans>
+    </Empty>
   ) : (
     <ul className={styles.table}>
       {rows.map((row) => (
@@ -66,7 +70,9 @@ function HistoryTab({ doc }: { doc: ShowDoc }) {
   const events = useQuery(listEventsOptions({ query: { ancestor: doc.ref, limit: 200 } }));
   const own = selectOwnEvents(events.data?.events, doc.ref);
   return own.length === 0 ? (
-    <Empty><Trans>No history yet</Trans></Empty>
+    <Empty>
+      <Trans>No history yet</Trans>
+    </Empty>
   ) : (
     <ol className={styles.table}>
       {own.map((event) => (
@@ -87,9 +93,15 @@ export function NodeTabs({ doc }: { doc: ShowDoc }) {
   return (
     <Tabs>
       <TabList aria-label={t`Attached to this node`}>
-        <Tab id="evidence"><Trans>Evidence</Trans></Tab>
-        <Tab id="gaps"><Trans>Gaps</Trans></Tab>
-        <Tab id="history"><Trans>History</Trans></Tab>
+        <Tab id="evidence">
+          <Trans>Evidence</Trans>
+        </Tab>
+        <Tab id="gaps">
+          <Trans>Gaps</Trans>
+        </Tab>
+        <Tab id="history">
+          <Trans>History</Trans>
+        </Tab>
       </TabList>
       <TabPanel id="evidence">
         <EvidenceTab doc={doc} />

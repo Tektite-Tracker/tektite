@@ -8,7 +8,12 @@ export type ParsedError = { kind: string; message: string; hint: string; gates: 
 export const parseApiError = (error: unknown): ParsedError => {
   const parsed = apiErrorSchema.safeParse(error);
   return parsed.success
-    ? { kind: parsed.data.kind ?? '', message: parsed.data.message, hint: parsed.data.hint ?? '', gates: parsed.data.gates ?? [] }
+    ? {
+        kind: parsed.data.kind ?? '',
+        message: parsed.data.message,
+        hint: parsed.data.hint ?? '',
+        gates: parsed.data.gates ?? [],
+      }
     : { kind: '', message: typeof error === 'string' ? error : '', hint: '', gates: [] };
 };
 

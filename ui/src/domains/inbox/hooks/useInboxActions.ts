@@ -8,7 +8,8 @@ export function useInboxActions(ref: string) {
   const override = useMutation({ ...setStatusMutation(), onSuccess: refresh });
   return {
     approve: (revision: number) => approve.mutate({ path: { ref }, body: revision > 0 ? { revision } : {} }),
-    override: (reason: string, onDone: () => void) => override.mutate({ path: { ref }, body: { status: 'done', override: reason } }, { onSuccess: onDone }),
+    override: (reason: string, onDone: () => void) =>
+      override.mutate({ path: { ref }, body: { status: 'done', override: reason } }, { onSuccess: onDone }),
     approveError: approve.error,
     overrideError: override.error,
     approving: approve.isPending,

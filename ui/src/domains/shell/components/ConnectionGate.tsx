@@ -10,9 +10,17 @@ function Incompatible({ serverVersion }: { serverVersion: string }) {
   const supported = supportedApiVersion;
   return (
     <section className={styles.notice} role="alert">
-      <h1 className={styles.heading}><Trans>This server speaks an incompatible API version</Trans></h1>
-      <p><Trans>The server reports {serverVersion}, the UI supports {supported}.</Trans></p>
-      <p><Trans>Update tektite or the UI.</Trans></p>
+      <h1 className={styles.heading}>
+        <Trans>This server speaks an incompatible API version</Trans>
+      </h1>
+      <p>
+        <Trans>
+          The server reports {serverVersion}, the UI supports {supported}.
+        </Trans>
+      </p>
+      <p>
+        <Trans>Update tektite or the UI.</Trans>
+      </p>
     </section>
   );
 }
@@ -25,7 +33,9 @@ function Live({ children }: { children: ReactNode }) {
 function Connecting() {
   return (
     <section className={styles.notice} aria-busy="true">
-      <p><Trans>Connecting to the server</Trans></p>
+      <p>
+        <Trans>Connecting to the server</Trans>
+      </p>
     </section>
   );
 }
@@ -33,9 +43,15 @@ function Connecting() {
 function Unreachable({ onRetry }: { onRetry: () => void }) {
   return (
     <section className={styles.notice} role="alert">
-      <h1 className={styles.heading}><Trans>The server is unreachable</Trans></h1>
-      <p><Trans>Check that tektite serve is running, then retry.</Trans></p>
-      <button type="button" className={styles.retry} onClick={onRetry}><Trans>Retry</Trans></button>
+      <h1 className={styles.heading}>
+        <Trans>The server is unreachable</Trans>
+      </h1>
+      <p>
+        <Trans>Check that tektite serve is running, then retry.</Trans>
+      </p>
+      <button type="button" className={styles.retry} onClick={onRetry}>
+        <Trans>Retry</Trans>
+      </button>
     </section>
   );
 }
