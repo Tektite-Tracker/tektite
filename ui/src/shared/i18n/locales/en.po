@@ -7,6 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+#: src/domains/specs/components/SpecRow.tsx
+msgid "{awaiting} awaiting approval"
+msgstr "{awaiting} awaiting approval"
+
+#: src/domains/specs/components/SpecProgress.tsx
+msgid "{done} of {total} done"
+msgstr "{done} of {total} done"
+
 #: src/domains/nodes/components/NodeSide.tsx
 #: src/domains/work/components/WorkRow.tsx
 msgid "{holder}, {left} left"
@@ -20,6 +28,10 @@ msgstr "{holder}, lease expired"
 #: src/domains/my-work/components/MyWorkRow.tsx
 msgid "{left} left"
 msgstr "{left} left"
+
+#: src/domains/specs/components/SpecRow.tsx
+msgid "{openGaps} open gaps"
+msgstr "{openGaps} open gaps"
 
 #: src/domains/nodes/components/NodeSide.tsx
 msgid "{target} (not found)"
@@ -94,6 +106,10 @@ msgstr "Approve revision {revision}"
 msgid "Approve revision {viewed}"
 msgstr "Approve revision {viewed}"
 
+#: src/domains/specs/components/SpecTree.tsx
+msgid "Approved at revision {revision}"
+msgstr "Approved at revision {revision}"
+
 #: src/domains/nodes/components/ApprovalState.tsx
 msgid "Approved by {actor} at revision {revision} on {when}"
 msgstr "Approved by {actor} at revision {revision} on {when}"
@@ -101,6 +117,10 @@ msgstr "Approved by {actor} at revision {revision} on {when}"
 #: src/domains/nodes/components/NodeTabs.tsx
 msgid "Attached to this node"
 msgstr "Attached to this node"
+
+#: src/domains/specs/components/SpecTree.tsx
+msgid "Awaiting approval"
+msgstr "Awaiting approval"
 
 #: src/domains/nodes/components/ApprovalState.tsx
 msgid "Awaiting approval. These tickets are held back:"
@@ -114,6 +134,10 @@ msgstr "Blocked"
 #: src/domains/work/components/WorkRow.tsx
 msgid "Blocked by {blockers}"
 msgstr "Blocked by {blockers}"
+
+#: src/domains/specs/components/SpecOverview.tsx
+msgid "Blocks nothing"
+msgstr "Blocks nothing"
 
 #: src/domains/shell/hooks/useScreens.ts
 #: src/routes/board.tsx
@@ -171,11 +195,19 @@ msgstr "Copy path"
 msgid "Create a ticket with tektite new ticket."
 msgstr "Create a ticket with tektite new ticket."
 
-#: src/domains/work/components/CreateTicketDialog.tsx
+#: src/routes/-SpecsPage.tsx
+msgid "Create one with tektite new spec."
+msgstr "Create one with tektite new spec."
+
+#: src/domains/nodes/components/CreateNodeDialog.tsx
+msgid "Create plan"
+msgstr "Create plan"
+
+#: src/domains/nodes/components/CreateNodeDialog.tsx
 msgid "Create ticket"
 msgstr "Create ticket"
 
-#: src/domains/work/components/CreateTicketDialog.tsx
+#: src/domains/nodes/components/CreateNodeDialog.tsx
 msgid "Created under {parent}"
 msgstr "Created under {parent}"
 
@@ -393,7 +425,13 @@ msgstr "Missing: {list}"
 msgid "My work"
 msgstr "My work"
 
-#: src/domains/work/components/CreateTicketDialog.tsx
+#: src/domains/nodes/components/CreateNodeDialog.tsx
+#: src/domains/specs/components/SpecOverview.tsx
+msgid "New plan"
+msgstr "New plan"
+
+#: src/domains/nodes/components/CreateNodeDialog.tsx
+#: src/domains/specs/components/SpecOverview.tsx
 msgid "New ticket"
 msgstr "New ticket"
 
@@ -427,9 +465,18 @@ msgstr "No links"
 msgid "No nodes match these filters"
 msgstr "No nodes match these filters"
 
+#: src/domains/specs/components/SpecOverview.tsx
+msgid "No open gaps"
+msgstr "No open gaps"
+
 #: src/domains/nodes/components/NodeTabs.tsx
 msgid "No open items or gaps"
 msgstr "No open items or gaps"
+
+#: src/domains/specs/components/SpecOverview.tsx
+#: src/domains/specs/components/SpecProgress.tsx
+msgid "No tickets yet"
+msgstr "No tickets yet"
 
 #: src/routes/-MyWorkPage.tsx
 msgid "No work is in progress"
@@ -467,6 +514,10 @@ msgstr "Nothing matches this address."
 msgid "Nothing needs your attention"
 msgstr "Nothing needs your attention"
 
+#: src/domains/specs/components/SpecOverview.tsx
+msgid "Nothing under this spec yet"
+msgstr "Nothing under this spec yet"
+
 #: src/domains/nodes/components/PlanApproval.tsx
 msgid "Only a human session can approve"
 msgstr "Only a human session can approve"
@@ -483,6 +534,10 @@ msgstr "Only a human session can force-release a lease"
 #: src/routes/-WorkPage.tsx
 msgid "Open"
 msgstr "Open"
+
+#: src/domains/specs/components/SpecOverview.tsx
+msgid "Open gaps"
+msgstr "Open gaps"
 
 #: src/domains/shell/hooks/useSettingsCommands.ts
 msgid "Open settings"
@@ -530,6 +585,10 @@ msgstr "Plan"
 msgid "Plan approval"
 msgstr "Plan approval"
 
+#: src/domains/specs/components/SpecOverview.tsx
+msgid "Plans and tickets"
+msgstr "Plans and tickets"
+
 #: src/domains/shell/hooks/useScreens.ts
 #: src/routes/policy.tsx
 msgid "Policy"
@@ -548,6 +607,10 @@ msgstr "Preview"
 #: src/domains/work/components/WorkFilters.tsx
 msgid "Priority"
 msgstr "Priority"
+
+#: src/domains/specs/components/SpecOverview.tsx
+msgid "Progress by status"
+msgstr "Progress by status"
 
 #: src/domains/inbox/components/InboxDetail.tsx
 #: src/domains/my-work/components/MyWorkDetail.tsx
@@ -630,6 +693,7 @@ msgid "Show"
 msgstr "Show"
 
 #: src/domains/work/components/WorkFilters.tsx
+#: src/routes/-SpecsPage.tsx
 msgid "Show archived"
 msgstr "Show archived"
 
@@ -646,7 +710,7 @@ msgid "Something went wrong"
 msgstr "Something went wrong"
 
 #: src/domains/shell/hooks/useScreens.ts
-#: src/routes/specs.tsx
+#: src/routes/-SpecsPage.tsx
 msgid "Specs"
 msgstr "Specs"
 
@@ -702,6 +766,10 @@ msgstr "Theme: light"
 msgid "Theme: system"
 msgstr "Theme: system"
 
+#: src/routes/-SpecsPage.tsx
+msgid "There are no specs yet"
+msgstr "There are no specs yet"
+
 #: src/routes/-WorkPage.tsx
 msgid "There is no work yet"
 msgstr "There is no work yet"
@@ -722,7 +790,7 @@ msgstr "This server speaks an incompatible API version"
 msgid "Ticket"
 msgstr "Ticket"
 
-#: src/domains/work/components/CreateTicketDialog.tsx
+#: src/domains/nodes/components/CreateNodeDialog.tsx
 msgid "Title"
 msgstr "Title"
 
