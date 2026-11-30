@@ -35,6 +35,6 @@ export const splitWikilinks = (text: string): WikilinkPart[] => {
   return parts;
 };
 
-const linkFormSchema = z.object({ rel: requiredText, target: requiredText });
+export const linkFormSchema = z.object({ rel: requiredText, target: requiredText });
 
 export const parseLinkForm = (value: unknown) => linkFormSchema.safeParse(value);

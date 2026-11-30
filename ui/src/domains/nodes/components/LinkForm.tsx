@@ -2,37 +2,29 @@ import { useLingui } from '@lingui/react/macro';
 import { useMutation } from '@tanstack/react-query';
 import { linkMutation } from '@/shared/api/generated/@tanstack/react-query.gen';
 import { ActionForm } from '@/domains/nodes/components/ActionForm';
-import { Radio, RadioGroup } from '@/shared/components/RadioGroup/RadioGroup';
-import { TextField } from '@/shared/components/TextField/TextField';
-import { parseLinkForm } from '@/domains/nodes/utils/parsers';
+import { useAppForm } from '@/shared/hooks/useAppForm';
+import { linkFormSchema, parseLinkForm } from '@/domains/nodes/utils/parsers';
 import { linkTypes } from '@/domains/nodes/utils/selectors';
-import { validateRequired } from '@/shared/utils/form';
 
 export function LinkForm({ nodeRef }: { nodeRef: string }) {
   const { t } = useLingui();
   const link = useMutation(linkMutation());
-
-  const submit = (values: unknown, reset: () => void) => {
-    const form = parseLinkForm(values);
-    if (form.success) link.mutate({ path: { ref: nodeRef }, body: form.data }, { onSuccess: reset });
-  };
+  const form = useAppForm({
+    defaultValues: { rel: linkTypes[0] as string, target: '' },
+    validators: { onSubmit: linkFormSchema },
+    onSubmit: ({ value, formApi }) => {
+      const parsed = parseLinkForm(value);
+      if (parsed.success)
+        link.mutate({ path: { ref: nodeRef }, body: parsed.data }, { onSuccess: () => formApi.reset() });
+    },
+  });
 
   return (
-    <ActionForm
-      label={t`Add a link`}
-      submitLabel={t`Add link`}
-      pending={link.isPending}
-      error={link.error}
-      onSubmit={submit}
-    >
-      <RadioGroup name="rel" label={t`Link type`} defaultValue={linkTypes[0]}>
-        {linkTypes.map((type) => (
-          <Radio key={type} value={type}>
-            {type}
-          </Radio>
-        ))}
-      </RadioGroup>
-      <TextField name="target" label={t`Target`} validate={validateRequired} />
+    <ActionForm form={form} label={t`Add a link`} submitLabel={t`Add link`} pending={link.isPending} error={link.error}>
+      <form.AppField name="rel">
+        {(field) => <field.RadioGroup label={t`Link type`} options={linkTypes} />}
+      </form.AppField>
+      <form.AppField name="target">{(field) => <field.TextField label={t`Target`} />}</form.AppField>
     </ActionForm>
   );
 }

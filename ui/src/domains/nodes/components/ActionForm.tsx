@@ -4,19 +4,18 @@ import { Button } from '@/shared/components/Button/Button';
 import { Form } from '@/shared/components/Form/Form';
 
 type Props = {
+  form: { handleSubmit: () => unknown };
   label: string;
   submitLabel: string;
   pending: boolean;
   error: unknown;
-  onSubmit: (values: unknown, reset: () => void) => void;
   children: ReactNode;
 };
 
-export function ActionForm({ label, submitLabel, pending, error, onSubmit, children }: Props) {
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+export function ActionForm({ form, label, submitLabel, pending, error, children }: Props) {
+  const submit = (event: FormEvent) => {
     event.preventDefault();
-    const form = event.currentTarget;
-    onSubmit(Object.fromEntries(new FormData(form)), () => form.reset());
+    void form.handleSubmit();
   };
 
   return (

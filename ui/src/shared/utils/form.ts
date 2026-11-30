@@ -10,14 +10,17 @@ export const requiredText = z
 export const fieldErrors = <T>(result: z.ZodSafeParseResult<T>): Record<string, string[] | undefined> =>
   result.success ? {} : z.flattenError(result.error).fieldErrors;
 
-const textFormSchema = z.object({ text: requiredText });
+export const textFormSchema = z.object({ text: requiredText });
 
 export const parseTextForm = (values: unknown): string | null => {
   const parsed = textFormSchema.safeParse(values);
   return parsed.success ? parsed.data.text : null;
 };
 
-export const validateRequired = (value: string) => {
-  const parsed = requiredText.safeParse(value);
-  return parsed.success ? null : (parsed.error.issues[0]?.message ?? null);
-};
+const issueSchema = z.object({ message: z.string() });
+
+export const selectFieldMessage = (errors: readonly unknown[]): string | undefined =>
+  errors
+    .map((error) => issueSchema.safeParse(error))
+    .flatMap((parsed) => (parsed.success ? [parsed.data.message] : []))
+    .join(', ') || undefined;

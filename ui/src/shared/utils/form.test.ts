@@ -1,7 +1,7 @@
 import * as z from 'zod';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { i18n } from '@/shared/i18n/i18n';
-import { fieldErrors, parseTextForm, requiredText, validateRequired } from './form';
+import { fieldErrors, parseTextForm, requiredText, selectFieldMessage } from './form';
 
 beforeAll(() => {
   i18n.loadAndActivate({ locale: 'en', messages: {} });
@@ -23,7 +23,7 @@ describe('text form', () => {
     expect(parseTextForm({ text: ' hi ' })).toBe('hi');
     expect(parseTextForm({ text: ' ' })).toBeNull();
     expect(parseTextForm({})).toBeNull();
-    expect(validateRequired(' ')).toBe('This field is required');
-    expect(validateRequired('x')).toBeNull();
+    expect(selectFieldMessage([{ message: 'a' }, 'raw', { message: 'b' }])).toBe('a, b');
+    expect(selectFieldMessage([])).toBeUndefined();
   });
 });

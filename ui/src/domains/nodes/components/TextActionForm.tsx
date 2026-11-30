@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { ActionForm } from '@/domains/nodes/components/ActionForm';
-import { TextField } from '@/shared/components/TextField/TextField';
-import { parseTextForm, validateRequired } from '@/shared/utils/form';
+import { useAppForm } from '@/shared/hooks/useAppForm';
+import { parseTextForm, textFormSchema } from '@/shared/utils/form';
 
 type Props = {
   label: string;
@@ -15,15 +15,21 @@ type Props = {
 };
 
 export function TextActionForm({ label, fieldLabel, submitLabel, pending, error, autoFocus, intro, onSubmit }: Props) {
-  const submit = (values: unknown, reset: () => void) => {
-    const text = parseTextForm(values);
-    if (text !== null) onSubmit(text, reset);
-  };
+  const form = useAppForm({
+    defaultValues: { text: '' },
+    validators: { onSubmit: textFormSchema },
+    onSubmit: ({ value, formApi }) => {
+      const text = parseTextForm(value);
+      if (text !== null) onSubmit(text, () => formApi.reset());
+    },
+  });
 
   return (
-    <ActionForm label={label} submitLabel={submitLabel} pending={pending} error={error} onSubmit={submit}>
+    <ActionForm form={form} label={label} submitLabel={submitLabel} pending={pending} error={error}>
       {intro}
-      <TextField name="text" label={fieldLabel} validate={validateRequired} autoFocus={autoFocus} />
+      <form.AppField name="text">
+        {(field) => <field.TextField label={fieldLabel} autoFocus={autoFocus} />}
+      </form.AppField>
     </ActionForm>
   );
 }
