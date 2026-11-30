@@ -1,7 +1,7 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Link } from '@tanstack/react-router';
 import type { ShowDoc } from '@/shared/api/generated/types.gen';
-import { Button } from '@/shared/components/Button/Button';
+import { CopyPath } from '@/shared/components/CopyPath/CopyPath';
 import { NodeActions } from '@/domains/nodes/components/NodeActions';
 import { GateList } from '@/domains/nodes/components/GateList';
 import { Properties } from '@/shared/components/Properties/Properties';
@@ -13,8 +13,6 @@ import styles from './Node.module.scss';
 type Props = { doc: ShowDoc; gates: readonly Gate[] };
 
 const secondMs = 1000;
-
-const copy = (text: string) => void navigator.clipboard?.writeText(text).catch(() => undefined);
 
 function MissingLink({ target }: { target: string }) {
   return (
@@ -110,12 +108,7 @@ export function NodeSide({ doc, gates }: Props) {
         <h2 className={styles.sectionTitle}>
           <Trans>File</Trans>
         </h2>
-        <div className={styles.path}>
-          <code className={styles.code}>{doc.path}</code>
-          <Button onPress={() => copy(doc.path)}>
-            <Trans>Copy path</Trans>
-          </Button>
-        </div>
+        <CopyPath path={doc.path} />
         <p className={styles.muted}>
           <Trans>The body is read only here; edit the file in your editor.</Trans>
         </p>
