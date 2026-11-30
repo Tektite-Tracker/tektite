@@ -5,7 +5,7 @@ import { ActionForm } from '@/domains/nodes/components/ActionForm';
 import { Button } from '@/shared/components/Button/Button';
 import { Dialog, DialogTitle, DialogTrigger } from '@/shared/components/Dialog/Dialog';
 import { useForm } from '@/shared/components/Form/useForm';
-import { closeItemSchema, parseCloseItem } from '@/domains/gaps/utils/parsers';
+import { closeItemSchema } from '@/domains/gaps/utils/parsers';
 import type { GapRow } from '@/domains/gaps/utils/transforms';
 
 function CloseItemForm({ row, close }: { row: GapRow; close: () => void }) {
@@ -16,9 +16,8 @@ function CloseItemForm({ row, close }: { row: GapRow; close: () => void }) {
     defaultValues: { evidence: '' },
     validators: { onSubmit: closeItemSchema },
     onSubmit: ({ value }) => {
-      const evidence = parseCloseItem(value);
-      if (evidence !== null)
-        closeItem.mutate({ path: { ref: row.host.ref }, body: { block: row.block, evidence } }, { onSuccess: close });
+      const { evidence } = closeItemSchema.parse(value);
+      closeItem.mutate({ path: { ref: row.host.ref }, body: { block: row.block, evidence } }, { onSuccess: close });
     },
   });
 
