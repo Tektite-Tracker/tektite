@@ -1,0 +1,2 @@
+PR #124 (merged into feat/web-ui). CI jobs changes, check, ui and e2e passed before merge. Local: format, lint, lint:styles, typecheck, 108 unit tests, build and 35 e2e tests passed.
+Added shared/components/Meta; EvidenceRow, GapRow, WorkRow and InboxRow use it; the passing/failing/unknown mapping moved to evidence utils/selectors.ts.

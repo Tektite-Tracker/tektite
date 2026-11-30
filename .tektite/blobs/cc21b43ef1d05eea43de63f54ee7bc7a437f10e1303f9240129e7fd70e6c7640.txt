@@ -1,0 +1,4 @@
+PR #124 (merged into feat/web-ui). CI jobs changes, check, ui and e2e passed before merge. Local: format, lint, lint:styles, typecheck, 108 unit tests, build and 35 e2e tests passed.
+Bundle: main chunk 1.18 MB to 760 kB (343 kB to 232 kB gzip) with route-level code splitting.
+Double-submit: claim, release, status radios and board moves are disabled while pending; palette commands ignore a second run in flight.
+Also fixed: refetch in useGaps, useEvidence and useAgents now covers every query.

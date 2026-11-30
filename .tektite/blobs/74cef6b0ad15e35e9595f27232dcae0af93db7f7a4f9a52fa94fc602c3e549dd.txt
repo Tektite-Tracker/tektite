@@ -1,0 +1,2 @@
+PR #124 (merged into feat/web-ui). CI jobs changes, check, ui and e2e passed before merge. Local: format, lint, lint:styles, typecheck, 108 unit tests, build and 35 e2e tests passed.
+Added ui/README.md (serve with --cors-origin, install, dev, e2e, codegen, locales, layers, rules) and a Web UI section in the root README.
