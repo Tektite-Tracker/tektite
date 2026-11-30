@@ -1,0 +1,1 @@
+PR #66 (fix: exit 4 when approving a stale plan revision) merged into feat/web-ui as e132027 on 2026-11-29; CI was green. The ticket was left open by mistake.

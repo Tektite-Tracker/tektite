@@ -1,10 +1,8 @@
-import { Trans } from '@lingui/react/macro';
 import { createFileRoute } from '@tanstack/react-router';
+import { parseWorkSearch } from '@/domains/work/utils/parsers';
+import { WorkPage } from './-WorkPage';
 
 export const Route = createFileRoute('/work')({
-  component: () => (
-    <h1>
-      <Trans>Work</Trans>
-    </h1>
-  ),
+  validateSearch: parseWorkSearch,
+  component: WorkPage,
 });

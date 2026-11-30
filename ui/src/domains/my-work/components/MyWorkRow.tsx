@@ -1,7 +1,7 @@
 import { useLingui } from '@lingui/react/macro';
 import { Icon } from '@/shared/components/Icon/Icon';
 import { selectKindIcon, selectStatusIcon } from '@/shared/utils/selectors';
-import { formatTimeLeft } from '@/domains/my-work/utils/formatters';
+import { formatTimeLeft } from '@/shared/utils/formatters';
 import type { WorkRow } from '@/domains/my-work/utils/transforms';
 import styles from './MyWork.module.scss';
 
