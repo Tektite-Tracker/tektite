@@ -11,7 +11,13 @@ describe('countDistinctRefs', () => {
 
 describe('selectUnmetGateNames', () => {
   it('Tickets in review that fail a completion gate', () => {
-    expect(selectUnmetGateNames([{ met: true, name: 'claim' }, { met: false, name: 'evidence' }, { met: false, name: 'review' }])).toEqual(['evidence', 'review']);
+    expect(
+      selectUnmetGateNames([
+        { met: true, name: 'claim' },
+        { met: false, name: 'evidence' },
+        { met: false, name: 'review' },
+      ]),
+    ).toEqual(['evidence', 'review']);
     expect(selectUnmetGateNames(null)).toEqual([]);
   });
 });

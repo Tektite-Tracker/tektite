@@ -2,51 +2,51 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2) var(--space-3);
+  gap: var(--tektite-space-2) var(--tektite-space-3);
 }
 
 .title {
   flex: 1 1 12rem;
   min-width: 0;
-  font-weight: var(--weight-medium);
+  font-weight: var(--tektite-weight-medium);
 }
 
 .meta {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
+  gap: var(--tektite-space-1);
+  color: var(--tektite-color-text-muted);
+  font-size: var(--tektite-text-sm);
 }
 
 .expired {
-  color: var(--color-warning);
-  font-size: var(--text-sm);
+  color: var(--tektite-color-warning);
+  font-size: var(--tektite-text-sm);
 }
 
 .detail {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--tektite-space-4);
   align-content: start;
 }
 
 .detailTitle {
   margin: 0;
-  font-size: var(--text-lg);
+  font-size: var(--tektite-text-lg);
 }
 
 .muted {
   margin: 0;
-  color: var(--color-text-muted);
+  color: var(--tektite-color-text-muted);
 }
 
 .actions {
   display: grid;
   justify-items: start;
-  gap: var(--space-2);
+  gap: var(--tektite-space-2);
 }
 
 .form {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--tektite-space-3);
 }

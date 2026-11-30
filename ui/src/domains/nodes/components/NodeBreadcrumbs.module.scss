@@ -1,0 +1,33 @@
+@use '@/shared/styles/mixins';
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tektite-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+
+.item {
+  display: inline-flex;
+  gap: var(--tektite-space-1);
+  color: var(--tektite-color-text-muted);
+
+  &:not(:last-child)::after {
+    content: '/';
+  }
+
+  &:last-child {
+    color: var(--tektite-color-text);
+  }
+}
+
+.link {
+  color: inherit;
+
+  &:focus-visible {
+    @include mixins.focus-ring;
+  }
+}

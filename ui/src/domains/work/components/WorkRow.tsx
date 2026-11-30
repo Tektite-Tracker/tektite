@@ -1,8 +1,9 @@
-import { useLingui } from '@lingui/react/macro';
+import { Trans } from '@lingui/react/macro';
 import type { ListItem } from '@/shared/api/generated/types.gen';
 import { Icon } from '@/shared/components/Icon/Icon';
-import { formatTimeLeft } from '@/shared/utils/formatters';
-import { selectPriorityIcon, selectStatusIcon } from '@/shared/utils/selectors';
+import { formatTimeLeft } from '@/shared/utils/time';
+import { selectStatusIcon } from '@/domains/nodes/utils/selectors';
+import { selectPriorityIcon } from '@/domains/work/utils/selectors';
 import type { Lookup } from '@/domains/work/hooks/useWork';
 import { selectPriorityName } from '@/domains/work/utils/selectors';
 import styles from './Work.module.scss';
@@ -10,7 +11,6 @@ import styles from './Work.module.scss';
 type Props = { item: ListItem; lookup: Lookup; now: number };
 
 export function WorkRow({ item, lookup, now }: Props) {
-  const { t } = useLingui();
   const priority = selectPriorityName(item.priority);
   const blockers = (item.blocked_by ?? []).map((ref) => lookup.get(ref)?.title ?? ref).join(', ');
   const parent = item.parent ? (lookup.get(item.parent)?.title ?? item.parent) : '';
@@ -28,9 +28,23 @@ export function WorkRow({ item, lookup, now }: Props) {
         </span>
       ))}
       {parent ? <span className={styles.meta}>{parent}</span> : null}
-      {blockers ? <span className={styles.blocker}>{t`Blocked by ${blockers}`}</span> : null}
-      {holder && left ? <span className={styles.meta}>{t`${holder}, ${left} left`}</span> : null}
-      {holder && !left ? <span className={styles.expired}>{t`${holder}, lease expired`}</span> : null}
+      {blockers ? (
+        <span className={styles.blocker}>
+          <Trans>Blocked by {blockers}</Trans>
+        </span>
+      ) : null}
+      {holder && left ? (
+        <span className={styles.meta}>
+          <Trans>
+            {holder}, {left} left
+          </Trans>
+        </span>
+      ) : null}
+      {holder && !left ? (
+        <span className={styles.expired}>
+          <Trans>{holder}, lease expired</Trans>
+        </span>
+      ) : null}
     </span>
   );
 }

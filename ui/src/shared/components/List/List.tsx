@@ -2,7 +2,7 @@ import { useMemo, type ReactNode } from 'react';
 import { Heading } from 'react-aria-components';
 import { Button } from '@/shared/components/Button/Button';
 import { ListBox, ListBoxItem } from '@/shared/components/ListBox/ListBox';
-import { useListShortcuts } from './useListShortcuts';
+import { useListShortcuts } from '@/shared/hooks/useListShortcuts';
 import styles from './List.module.scss';
 
 export type ListGroup<T extends { key: string }> = {
@@ -24,8 +24,22 @@ type Props<T extends { key: string }> = {
   onToggleGroup: (id: string) => void;
 };
 
-export function List<T extends { key: string }>({ label, groups, renderRow, textValue, selected, onSelect, onOpen, shortcuts, collapsed, onToggleGroup }: Props<T>) {
-  const visibleKeys = useMemo(() => groups.filter((group) => !collapsed.has(group.id)).flatMap((group) => group.items.map((item) => item.key)), [groups, collapsed]);
+export function List<T extends { key: string }>({
+  label,
+  groups,
+  renderRow,
+  textValue,
+  selected,
+  onSelect,
+  onOpen,
+  shortcuts,
+  collapsed,
+  onToggleGroup,
+}: Props<T>) {
+  const visibleKeys = useMemo(
+    () => groups.filter((group) => !collapsed.has(group.id)).flatMap((group) => group.items.map((item) => item.key)),
+    [groups, collapsed],
+  );
   useListShortcuts({ keys: visibleKeys, selected, onSelect, onOpen, actions: shortcuts });
 
   return (

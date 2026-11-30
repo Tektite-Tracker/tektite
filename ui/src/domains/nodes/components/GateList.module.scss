@@ -1,0 +1,25 @@
+.gates {
+  display: grid;
+  gap: var(--tektite-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gate {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--tektite-space-2);
+
+  &[data-met='true'] {
+    color: var(--tektite-color-success);
+  }
+
+  &[data-met='false'] {
+    color: var(--tektite-color-danger);
+  }
+}
+
+.reason {
+  color: var(--tektite-color-text);
+}

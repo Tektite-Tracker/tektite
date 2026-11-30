@@ -1,4 +1,4 @@
-import { useLingui } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { useNavigate, useSearch } from '@tanstack/react-router';
 import { useState } from 'react';
 import { VisuallyHidden } from 'react-aria-components';
@@ -11,7 +11,7 @@ import { InboxDetail } from '@/domains/inbox/components/InboxDetail';
 import { InboxFilters } from '@/domains/inbox/components/InboxFilters';
 import { InboxRow } from '@/domains/inbox/components/InboxRow';
 import { useInbox } from '@/domains/inbox/hooks/useInbox';
-import { useNow } from '@/shared/time/useNow';
+import { useNow } from '@/shared/hooks/useNow';
 import { toInboxSearch, type InboxFilters as Filters } from '@/domains/inbox/utils/parsers';
 import { refOfKey, type Need } from '@/domains/inbox/utils/transforms';
 
@@ -28,19 +28,27 @@ export function InboxPage() {
   const groups = inbox.groups.map((group) => ({ ...group, label: labels[group.id] }));
 
   const selectedRow = groups.flatMap((group) => group.items).find((row) => row.key === selected);
-  const filterBar = <InboxFilters filters={filters} onChange={(next) => void navigate({ to: '/inbox', search: toInboxSearch(next), replace: true })} />;
+  const filterBar = (
+    <InboxFilters
+      filters={filters}
+      onChange={(next) => void navigate({ to: '/inbox', search: toInboxSearch(next), replace: true })}
+    />
+  );
 
-  if (inbox.error) return <ErrorState error={inbox.error} onRetry={inbox.refetch} />;
-  if (inbox.isPending) return <SkeletonRows />;
-
-  return (
+  const content = (
     <>
       <VisuallyHidden>
-        <h1>{t`Inbox`}</h1>
+        <h1>
+          <Trans>Inbox</Trans>
+        </h1>
       </VisuallyHidden>
       {filterBar}
       {groups.length === 0 ? (
-        <EmptyState title={t`Nothing needs your attention`} hint={t`Nothing is waiting on a human right now.`} action={{ label: t`Go to My work`, onPress: () => void navigate({ to: '/my-work' }) }} />
+        <EmptyState
+          title={t`Nothing needs your attention`}
+          hint={t`Nothing is waiting on a human right now.`}
+          action={{ label: t`Go to My work`, onPress: () => void navigate({ to: '/my-work' }) }}
+        />
       ) : (
         <MasterDetail
           detailLabel={t`Preview`}
@@ -53,12 +61,26 @@ export function InboxPage() {
               selected={selected}
               onSelect={setSelected}
               collapsed={collapsed}
-              onToggleGroup={(id) => setCollapsed((current) => (current.has(id) ? new Set([...current].filter((value) => value !== id)) : new Set([...current, id])))}
+              onToggleGroup={(id) =>
+                setCollapsed((current) =>
+                  current.has(id) ? new Set([...current].filter((value) => value !== id)) : new Set([...current, id]),
+                )
+              }
             />
           }
-          detail={selectedRow ? <InboxDetail nodeRef={refOfKey(selectedRow.key) ?? ''} need={selectedRow.need} /> : null}
+          detail={
+            selectedRow ? <InboxDetail nodeRef={refOfKey(selectedRow.key) ?? ''} need={selectedRow.need} /> : null
+          }
         />
       )}
     </>
+  );
+
+  return inbox.error ? (
+    <ErrorState error={inbox.error} onRetry={inbox.refetch} />
+  ) : inbox.isPending ? (
+    <SkeletonRows />
+  ) : (
+    content
   );
 }

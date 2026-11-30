@@ -1,4 +1,10 @@
-import { Checkbox as AriaCheckbox, CheckboxGroup as AriaCheckboxGroup, Label, type CheckboxGroupProps, type CheckboxProps } from 'react-aria-components';
+import {
+  Checkbox as AriaCheckbox,
+  CheckboxGroup as AriaCheckboxGroup,
+  Label,
+  type CheckboxGroupProps,
+  type CheckboxProps,
+} from 'react-aria-components';
 import type { ReactNode } from 'react';
 import styles from './Checkbox.module.scss';
 

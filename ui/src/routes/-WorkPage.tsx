@@ -1,4 +1,4 @@
-import { useLingui } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { useNavigate, useSearch } from '@tanstack/react-router';
 import { useMemo, useState } from 'react';
 import { VisuallyHidden } from 'react-aria-components';
@@ -7,7 +7,7 @@ import { ErrorState } from '@/shared/components/ErrorState/ErrorState';
 import { List } from '@/shared/components/List/List';
 import { MasterDetail } from '@/shared/components/MasterDetail/MasterDetail';
 import { SkeletonRows } from '@/shared/components/Skeleton/Skeleton';
-import { useNow } from '@/shared/time/useNow';
+import { useNow } from '@/shared/hooks/useNow';
 import { CreateTicketDialog } from '@/domains/work/components/CreateTicketDialog';
 import { WorkDetail } from '@/domains/work/components/WorkDetail';
 import { WorkFilters } from '@/domains/work/components/WorkFilters';
@@ -31,7 +31,15 @@ export function WorkPage() {
   const [selected, setSelected] = useState<string | null>(null);
   const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(new Set(closedStatuses));
 
-  const labels: Record<string, string> = { active: t`Active`, review: t`Review`, blocked: t`Blocked`, open: t`Open`, done: t`Done`, dropped: t`Dropped`, other: t`Other` };
+  const labels: Record<string, string> = {
+    active: t`Active`,
+    review: t`Review`,
+    blocked: t`Blocked`,
+    open: t`Open`,
+    done: t`Done`,
+    dropped: t`Dropped`,
+    other: t`Other`,
+  };
   const rows = toStatusGroups(work.rows.map((item) => ({ ...item, key: item.ref })));
   const groups = rows.map((group) => ({ id: group.id, label: labels[group.id] ?? group.id, items: group.items }));
   const selectedItem = work.rows.find((item) => item.ref === selected);
@@ -50,15 +58,28 @@ export function WorkPage() {
   return (
     <>
       <VisuallyHidden>
-        <h1>{t`Work`}</h1>
+        <h1>
+          <Trans>Work</Trans>
+        </h1>
       </VisuallyHidden>
-      <CreateTicketDialog open={createOpen} onOpenChange={setCreateOpen} parent={filters.under} creating={actions.creating} error={actions.createError} onCreate={actions.createTicket} />
+      <CreateTicketDialog
+        open={createOpen}
+        onOpenChange={setCreateOpen}
+        parent={filters.under}
+        creating={actions.creating}
+        error={actions.createError}
+        onCreate={actions.createTicket}
+      />
       <WorkFilters filters={filters} onChange={change} />
       {work.error ? <ErrorState error={work.error} onRetry={work.refetch} /> : null}
       {!work.error && work.isPending ? <SkeletonRows /> : null}
       {!work.error && !work.isPending && groups.length === 0 ? (
         hasFilters(filters) ? (
-          <EmptyState title={t`No nodes match these filters`} hint={t`Try removing a filter.`} action={{ label: t`Clear filters`, onPress: () => change({}) }} />
+          <EmptyState
+            title={t`No nodes match these filters`}
+            hint={t`Try removing a filter.`}
+            action={{ label: t`Clear filters`, onPress: () => change({}) }}
+          />
         ) : (
           <EmptyState title={t`There is no work yet`} hint={t`Create a ticket with tektite new ticket.`} />
         )
@@ -76,7 +97,11 @@ export function WorkPage() {
               shortcuts={shortcuts}
               onSelect={setSelected}
               collapsed={collapsed}
-              onToggleGroup={(id) => setCollapsed((current) => (current.has(id) ? new Set([...current].filter((value) => value !== id)) : new Set([...current, id])))}
+              onToggleGroup={(id) =>
+                setCollapsed((current) =>
+                  current.has(id) ? new Set([...current].filter((value) => value !== id)) : new Set([...current, id]),
+                )
+              }
             />
           }
           detail={selectedItem ? <WorkDetail nodeRef={selectedItem.ref} /> : null}

@@ -9,11 +9,12 @@ const uiDir = join(dirname(fileURLToPath(import.meta.url)), '..');
 const repoDir = join(uiDir, '..');
 
 const stop = (child: ChildProcess) => {
-  if (child.pid === undefined || child.exitCode !== null) return;
-  try {
-    process.kill(-child.pid, 'SIGTERM');
-  } catch {
-    child.kill('SIGTERM');
+  if (child.pid !== undefined && child.exitCode === null) {
+    try {
+      process.kill(-child.pid, 'SIGTERM');
+    } catch {
+      child.kill('SIGTERM');
+    }
   }
 };
 
@@ -28,10 +29,14 @@ export default async function globalSetup() {
   const apiUrl = `http://127.0.0.1:${apiPort}`;
   const uiUrl = `http://127.0.0.1:${uiPort}`;
 
-  const server = spawn(bin, ['--root', fixture.root, 'serve', '--addr', `127.0.0.1:${apiPort}`, '--actor', 'human:e2e', '--cors-origin', uiUrl], {
-    detached: true,
-    stdio: 'inherit',
-  });
+  const server = spawn(
+    bin,
+    ['--root', fixture.root, 'serve', '--addr', `127.0.0.1:${apiPort}`, '--actor', 'human:e2e', '--cors-origin', uiUrl],
+    {
+      detached: true,
+      stdio: 'inherit',
+    },
+  );
   const vite = spawn('pnpm', ['exec', 'vite', '--host', '127.0.0.1', '--port', String(uiPort), '--strictPort'], {
     cwd: uiDir,
     detached: true,

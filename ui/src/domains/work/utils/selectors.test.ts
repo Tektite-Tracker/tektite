@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { selectGroupId, selectPriorityRank } from './selectors';
+import { selectGroupId, selectPriorityIcon, selectPriorityRank } from './selectors';
 
 describe('work selectors', () => {
   it('Rows within a group are ordered by priority', () => {
@@ -11,5 +11,12 @@ describe('work selectors', () => {
   it('A status outside the six', () => {
     expect(selectGroupId('review')).toBe('review');
     expect(selectGroupId('parked')).toBe('other');
+  });
+});
+
+describe('selectPriorityIcon', () => {
+  it('picks an icon for every priority and falls back for new ones', () => {
+    expect(selectPriorityIcon('critical')).toBe('priority-critical');
+    expect(selectPriorityIcon('urgent')).toBe('priority-medium');
   });
 });

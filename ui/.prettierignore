@@ -1,0 +1,8 @@
+dist
+test-results
+playwright-report
+pnpm-lock.yaml
+src/shared/api/generated
+src/shared/i18n/locales
+src/routeTree.gen.ts
+*.md

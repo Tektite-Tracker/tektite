@@ -11,13 +11,20 @@ export function NodePage() {
   const { ref } = useParams({ from: '/nodes/$ref' });
   const { node, gates } = useNode(ref);
 
-  if (node.isError) return <ErrorState error={node.error} onRetry={() => void node.refetch()} />;
-  if (!node.data) return <SkeletonBlock lines={8} />;
-
-  return <MasterDetail master={
+  return node.isError ? (
+    <ErrorState error={node.error} onRetry={() => void node.refetch()} />
+  ) : node.data ? (
+    <MasterDetail
+      master={
         <>
           <NodeBody doc={node.data} />
           <NodeTabs doc={node.data} />
         </>
-      } detail={<NodeSide doc={node.data} gates={gates} />} detailLabel={node.data.title} />;
+      }
+      detail={<NodeSide doc={node.data} gates={gates} />}
+      detailLabel={node.data.title}
+    />
+  ) : (
+    <SkeletonBlock lines={8} />
+  );
 }

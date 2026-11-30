@@ -1,9 +1,11 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { showNodeOptions } from '@/shared/api/generated/@tanstack/react-query.gen';
+import type { ShowDoc } from '@/shared/api/generated/types.gen';
+import { ActionError } from '@/domains/nodes/components/ActionError';
+import { NodeMarkdown } from '@/domains/nodes/components/NodeMarkdown';
 import { Button } from '@/shared/components/Button/Button';
 import { ErrorState } from '@/shared/components/ErrorState/ErrorState';
-import { Markdown } from '@/shared/components/Markdown/Markdown';
 import { Properties } from '@/shared/components/Properties/Properties';
 import { Radio, RadioGroup } from '@/shared/components/RadioGroup/RadioGroup';
 import { SkeletonBlock } from '@/shared/components/Skeleton/Skeleton';
@@ -12,14 +14,20 @@ import { selectPriorityName, statusOrder } from '@/domains/work/utils/selectors'
 import styles from './Work.module.scss';
 
 export function WorkDetail({ nodeRef }: { nodeRef: string }) {
-  const { t } = useLingui();
   const node = useQuery(showNodeOptions({ path: { ref: nodeRef } }));
+
+  return node.isError ? (
+    <ErrorState error={node.error} onRetry={() => void node.refetch()} />
+  ) : node.data ? (
+    <WorkDetailBody nodeRef={nodeRef} doc={node.data} />
+  ) : (
+    <SkeletonBlock />
+  );
+}
+
+function WorkDetailBody({ nodeRef, doc }: { nodeRef: string; doc: ShowDoc }) {
+  const { t } = useLingui();
   const actions = useWorkActions();
-
-  if (node.isError) return <ErrorState error={node.error} onRetry={() => void node.refetch()} />;
-  if (!node.data) return <SkeletonBlock />;
-
-  const doc = node.data;
   const unleased = !doc.claim?.holder;
   return (
     <div className={styles.detail}>
@@ -40,16 +48,16 @@ export function WorkDetail({ nodeRef }: { nodeRef: string }) {
           </Radio>
         ))}
       </RadioGroup>
-      {actions.statusError ? <ErrorState error={actions.statusError} /> : null}
+      {actions.statusError ? <ActionError error={actions.statusError} /> : null}
       {unleased ? (
         <div className={styles.actions}>
           <Button onPress={() => actions.claim(nodeRef)}>
             <Trans>Claim</Trans>
           </Button>
-          {actions.claimError ? <ErrorState error={actions.claimError} /> : null}
+          {actions.claimError ? <ActionError error={actions.claimError} /> : null}
         </div>
       ) : null}
-      <Markdown>{doc.body}</Markdown>
+      <NodeMarkdown>{doc.body}</NodeMarkdown>
     </div>
   );
 }

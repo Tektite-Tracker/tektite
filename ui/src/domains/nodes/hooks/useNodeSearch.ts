@@ -2,13 +2,10 @@ import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { useMemo } from 'react';
 import { listNodesOptions } from '@/shared/api/generated/@tanstack/react-query.gen';
-import type { Command } from '@/shared/commands/types';
-import { filterByQuery } from '@/shared/utils/filters';
-import { selectKindIcon } from '@/shared/utils/selectors';
+import type { Command } from '@/shared/hooks/useCommands';
+import { selectKindIcon } from '@/domains/nodes/utils/selectors';
 
-const limit = 20;
-
-export function useNodeSearch(query: string, enabled: boolean): Command[] {
+export function useNodeSearch(enabled: boolean): Command[] {
   const navigate = useNavigate();
   const nodes = useQuery({ ...listNodesOptions(), enabled });
   const candidates = useMemo<Command[]>(
@@ -23,5 +20,5 @@ export function useNodeSearch(query: string, enabled: boolean): Command[] {
       })),
     [nodes.data, navigate],
   );
-  return useMemo(() => (query.trim() ? filterByQuery(candidates, query, limit) : []), [candidates, query]);
+  return candidates;
 }

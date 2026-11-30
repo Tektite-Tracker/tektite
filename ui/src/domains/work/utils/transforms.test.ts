@@ -5,7 +5,14 @@ const item = (ref: string, status: string, priority: unknown = null, title = ref
 
 describe('toStatusGroups', () => {
   it('Group order', () => {
-    const groups = toStatusGroups([item('a', 'done'), item('b', 'open'), item('c', 'active'), item('d', 'dropped'), item('e', 'blocked'), item('f', 'review')]);
+    const groups = toStatusGroups([
+      item('a', 'done'),
+      item('b', 'open'),
+      item('c', 'active'),
+      item('d', 'dropped'),
+      item('e', 'blocked'),
+      item('f', 'review'),
+    ]);
     expect(groups.map((group) => group.id)).toEqual(['active', 'review', 'blocked', 'open', 'done', 'dropped']);
   });
 
@@ -16,7 +23,13 @@ describe('toStatusGroups', () => {
   });
 
   it('Rows within a group are ordered by priority', () => {
-    const groups = toStatusGroups([item('none', 'open'), item('low', 'open', 'low'), item('crit', 'open', 'Critical'), item('high', 'open', 'high'), item('med', 'open', 'medium')]);
+    const groups = toStatusGroups([
+      item('none', 'open'),
+      item('low', 'open', 'low'),
+      item('crit', 'open', 'Critical'),
+      item('high', 'open', 'high'),
+      item('med', 'open', 'medium'),
+    ]);
     expect(groups[0]?.items.map((row) => row.ref)).toEqual(['crit', 'high', 'med', 'low', 'none']);
   });
 });

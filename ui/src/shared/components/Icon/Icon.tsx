@@ -9,5 +9,13 @@ type Props = {
 
 export function Icon({ name, label, size = 'md' }: Props) {
   const Svg = icons[name];
-  return <Svg className={styles.icon} data-size={size} aria-hidden={label ? undefined : true} aria-label={label} role={label ? 'img' : undefined} />;
+  return (
+    <Svg
+      className={styles.icon}
+      data-size={size}
+      aria-hidden={label ? undefined : true}
+      aria-label={label}
+      role={label ? 'img' : undefined}
+    />
+  );
 }

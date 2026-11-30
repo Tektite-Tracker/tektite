@@ -34,7 +34,7 @@ msgstr "Se requiere un motivo"
 msgid "A title is required"
 msgstr "Se requiere un título"
 
-#: src/shared/connection/StatusBar.tsx
+#: src/domains/shell/components/StatusBar.tsx
 msgid "Acting as {actor}"
 msgstr "Actuando como {actor}"
 
@@ -42,14 +42,14 @@ msgstr "Actuando como {actor}"
 msgid "Active"
 msgstr "Activo"
 
+#: src/domains/shell/hooks/useScreens.ts
 #: src/routes/activity.tsx
-#: src/shared/navigation/screens.ts
 msgid "Activity"
 msgstr "Actividad"
 
+#: src/domains/shell/hooks/useScreens.ts
 #: src/routes/-MyWorkPage.tsx
 #: src/routes/agents.tsx
-#: src/shared/navigation/screens.ts
 msgid "Agents"
 msgstr "Agentes"
 
@@ -58,11 +58,11 @@ msgstr "Agentes"
 msgid "All"
 msgstr "Todos"
 
-#: src/shared/connection/StatusBar.tsx
+#: src/domains/shell/components/StatusBar.tsx
 msgid "API {apiVersion}"
 msgstr "API {apiVersion}"
 
-#: src/shared/settings/useSettingsCommands.ts
+#: src/domains/shell/hooks/useSettingsCommands.ts
 msgid "appearance"
 msgstr "apariencia"
 
@@ -91,12 +91,12 @@ msgstr "Bloqueado"
 msgid "Blocked by {blockers}"
 msgstr "Bloqueado por {blockers}"
 
+#: src/domains/shell/hooks/useScreens.ts
 #: src/routes/board.tsx
-#: src/shared/navigation/screens.ts
 msgid "Board"
 msgstr "Tablero"
 
-#: src/shared/connection/ConnectionGate.tsx
+#: src/domains/shell/components/ConnectionGate.tsx
 msgid "Check that tektite serve is running, then retry."
 msgstr "Comprueba que tektite serve esté en marcha y vuelve a intentarlo."
 
@@ -114,27 +114,27 @@ msgstr "Quitar filtros"
 msgid "Closed"
 msgstr "Cerrado"
 
-#: src/shared/navigation/Sidebar.tsx
+#: src/domains/shell/components/Sidebar.tsx
 msgid "Collapse the sidebar"
 msgstr "Contraer la barra lateral"
 
-#: src/shared/settings/SettingsDialog.tsx
+#: src/domains/shell/components/SettingsDialog.tsx
 msgid "Comfortable"
 msgstr "Cómoda"
 
-#: src/shared/commands/CommandPalette.tsx
+#: src/domains/shell/components/CommandPalette.tsx
 msgid "Command palette"
 msgstr "Paleta de comandos"
 
-#: src/shared/settings/SettingsDialog.tsx
+#: src/domains/shell/components/SettingsDialog.tsx
 msgid "Compact"
 msgstr "Compacta"
 
-#: src/shared/connection/StatusBar.tsx
+#: src/domains/shell/components/StatusBar.tsx
 msgid "Connected"
 msgstr "Conectado"
 
-#: src/shared/connection/ConnectionGate.tsx
+#: src/domains/shell/components/ConnectionGate.tsx
 msgid "Connecting to the server"
 msgstr "Conectando con el servidor"
 
@@ -154,11 +154,11 @@ msgstr "Crear ticket"
 msgid "Created under {parent}"
 msgstr "Creado dentro de {parent}"
 
-#: src/shared/settings/SettingsDialog.tsx
+#: src/domains/shell/components/SettingsDialog.tsx
 msgid "Dark"
 msgstr "Oscuro"
 
-#: src/shared/settings/SettingsDialog.tsx
+#: src/domains/shell/components/SettingsDialog.tsx
 msgid "Density"
 msgstr "Densidad"
 
@@ -184,8 +184,8 @@ msgid "Dropped"
 msgstr "Descartado"
 
 #: src/domains/nodes/components/NodeTabs.tsx
+#: src/domains/shell/hooks/useScreens.ts
 #: src/routes/evidence.tsx
-#: src/shared/navigation/screens.ts
 msgid "Evidence"
 msgstr "Evidencia"
 
@@ -193,15 +193,15 @@ msgstr "Evidencia"
 msgid "Exit code {code}"
 msgstr "Código de salida {code}"
 
-#: src/shared/navigation/Sidebar.tsx
+#: src/domains/shell/components/Sidebar.tsx
 msgid "Expand the sidebar"
 msgstr "Expandir la barra lateral"
 
-#: src/shared/components/ErrorState/ErrorState.tsx
+#: src/domains/nodes/components/ActionError.tsx
 msgid "Failing gates"
 msgstr "Puertas que fallan"
 
-#: src/shared/components/GateList/GateList.tsx
+#: src/domains/nodes/components/GateList.tsx
 msgid "Fails"
 msgstr "Falla"
 
@@ -227,8 +227,8 @@ msgid "Gap"
 msgstr "Hueco"
 
 #: src/domains/nodes/components/NodeTabs.tsx
+#: src/domains/shell/hooks/useScreens.ts
 #: src/routes/gaps.tsx
-#: src/shared/navigation/screens.ts
 msgid "Gaps"
 msgstr "Huecos"
 
@@ -237,7 +237,7 @@ msgstr "Huecos"
 msgid "Gates"
 msgstr "Puertas"
 
-#: src/shared/navigation/useScreenCommands.ts
+#: src/domains/shell/hooks/useScreenCommands.ts
 msgid "Go to {label}"
 msgstr "Ir a {label}"
 
@@ -253,8 +253,8 @@ msgstr "Ir a la bandeja de entrada"
 msgid "Go to Work"
 msgstr "Ir a Trabajo"
 
+#: src/domains/shell/hooks/useScreens.ts
 #: src/routes/health.tsx
-#: src/shared/navigation/screens.ts
 msgid "Health"
 msgstr "Salud"
 
@@ -266,8 +266,8 @@ msgstr "En poder de {holder} hasta las {until}"
 msgid "History"
 msgstr "Historial"
 
+#: src/domains/shell/hooks/useScreens.ts
 #: src/routes/-InboxPage.tsx
-#: src/shared/navigation/screens.ts
 msgid "Inbox"
 msgstr "Bandeja de entrada"
 
@@ -289,15 +289,15 @@ msgstr "Etiquetas"
 msgid "Labels (comma separated)"
 msgstr "Etiquetas (separadas por comas)"
 
-#: src/shared/settings/SettingsDialog.tsx
+#: src/domains/shell/components/SettingsDialog.tsx
 msgid "Language"
 msgstr "Idioma"
 
-#: src/shared/settings/useSettingsCommands.ts
+#: src/domains/shell/hooks/useSettingsCommands.ts
 msgid "Language: English"
 msgstr "Idioma: inglés"
 
-#: src/shared/settings/useSettingsCommands.ts
+#: src/domains/shell/hooks/useSettingsCommands.ts
 msgid "Language: Spanish"
 msgstr "Idioma: español"
 
@@ -314,7 +314,7 @@ msgstr "Concesión expirada"
 msgid "Lease holder"
 msgstr "Titular de la concesión"
 
-#: src/shared/settings/SettingsDialog.tsx
+#: src/domains/shell/components/SettingsDialog.tsx
 msgid "Light"
 msgstr "Claro"
 
@@ -322,7 +322,7 @@ msgstr "Claro"
 msgid "Links"
 msgstr "Enlaces"
 
-#: src/shared/connection/StatusBar.tsx
+#: src/domains/shell/components/StatusBar.tsx
 msgid "Live updates"
 msgstr "Actualizaciones en vivo"
 
@@ -342,13 +342,13 @@ msgstr "cumplida"
 msgid "Mine"
 msgstr "Mío"
 
-#: src/shared/components/ErrorState/ErrorState.tsx
-#: src/shared/components/GateList/GateList.tsx
+#: src/domains/nodes/components/ActionError.tsx
+#: src/domains/nodes/components/GateList.tsx
 msgid "Missing: {list}"
 msgstr "Falta: {list}"
 
+#: src/domains/shell/hooks/useScreens.ts
 #: src/routes/-MyWorkPage.tsx
-#: src/shared/navigation/screens.ts
 msgid "My work"
 msgstr "Mi trabajo"
 
@@ -398,7 +398,7 @@ msgstr "No hay trabajo en curso"
 msgid "Nobody"
 msgstr "Nadie"
 
-#: src/shared/connection/StatusBar.tsx
+#: src/domains/shell/components/StatusBar.tsx
 msgid "Not connected"
 msgstr "Sin conexión"
 
@@ -410,7 +410,7 @@ msgstr "Nada está reclamado y nada se ha tocado recientemente."
 msgid "Nothing is waiting on a human right now."
 msgstr "Nada está esperando a una persona ahora mismo."
 
-#: src/shared/commands/CommandPalette.tsx
+#: src/domains/shell/components/CommandPalette.tsx
 msgid "Nothing matches"
 msgstr "Nada coincide"
 
@@ -435,7 +435,7 @@ msgstr "Solo una sesión humana puede liberar una concesión a la fuerza"
 msgid "Open"
 msgstr "Abierto"
 
-#: src/shared/settings/useSettingsCommands.ts
+#: src/domains/shell/hooks/useSettingsCommands.ts
 msgid "Open settings"
 msgstr "Abrir ajustes"
 
@@ -465,7 +465,7 @@ msgstr "Página no encontrada"
 msgid "Parent"
 msgstr "Padre"
 
-#: src/shared/components/GateList/GateList.tsx
+#: src/domains/nodes/components/GateList.tsx
 msgid "Passes"
 msgstr "Cumple"
 
@@ -473,12 +473,12 @@ msgstr "Cumple"
 msgid "Plan"
 msgstr "Plan"
 
+#: src/domains/shell/hooks/useScreens.ts
 #: src/routes/policy.tsx
-#: src/shared/navigation/screens.ts
 msgid "Policy"
 msgstr "Política"
 
-#: src/shared/settings/useSettingsCommands.ts
+#: src/domains/shell/hooks/useSettingsCommands.ts
 msgid "Preferences"
 msgstr "Preferencias"
 
@@ -516,12 +516,12 @@ msgstr "¿Liberar {title} de {holder}?"
 msgid "Release the lease"
 msgstr "Liberar la concesión"
 
-#: src/shared/commands/CommandPalette.tsx
+#: src/domains/shell/components/CommandPalette.tsx
 msgid "Results"
 msgstr "Resultados"
 
+#: src/domains/shell/components/ConnectionGate.tsx
 #: src/shared/components/ErrorState/ErrorState.tsx
-#: src/shared/connection/ConnectionGate.tsx
 msgid "Retry"
 msgstr "Reintentar"
 
@@ -534,11 +534,11 @@ msgstr "Revisión"
 msgid "Revision"
 msgstr "Revisión"
 
-#: src/shared/navigation/Sidebar.tsx
+#: src/domains/shell/components/Sidebar.tsx
 msgid "Screens"
 msgstr "Pantallas"
 
-#: src/shared/commands/CommandPalette.tsx
+#: src/domains/shell/components/CommandPalette.tsx
 msgid "Search screens and nodes"
 msgstr "Buscar pantallas y nodos"
 
@@ -546,8 +546,8 @@ msgstr "Buscar pantallas y nodos"
 msgid "Set status"
 msgstr "Cambiar estado"
 
-#: src/shared/navigation/Sidebar.tsx
-#: src/shared/settings/SettingsDialog.tsx
+#: src/domains/shell/components/SettingsDialog.tsx
+#: src/domains/shell/components/Sidebar.tsx
 msgid "Settings"
 msgstr "Ajustes"
 
@@ -571,8 +571,8 @@ msgstr "Saltar al contenido"
 msgid "Something went wrong"
 msgstr "Algo salió mal"
 
+#: src/domains/shell/hooks/useScreens.ts
 #: src/routes/specs.tsx
-#: src/shared/navigation/screens.ts
 msgid "Specs"
 msgstr "Especificaciones"
 
@@ -584,7 +584,7 @@ msgstr "Especificaciones"
 msgid "Status"
 msgstr "Estado"
 
-#: src/shared/settings/SettingsDialog.tsx
+#: src/domains/shell/components/SettingsDialog.tsx
 msgid "System"
 msgstr "Sistema"
 
@@ -592,27 +592,27 @@ msgstr "Sistema"
 msgid "The body is read only here; edit the file in your editor."
 msgstr "El cuerpo es de solo lectura aquí; edita el archivo en tu editor."
 
-#: src/shared/connection/ConnectionGate.tsx
+#: src/domains/shell/components/ConnectionGate.tsx
 msgid "The server is unreachable"
 msgstr "No se puede acceder al servidor"
 
-#: src/shared/connection/ConnectionGate.tsx
+#: src/domains/shell/components/ConnectionGate.tsx
 msgid "The server reports {serverVersion}, the UI supports {supported}."
 msgstr "El servidor indica {serverVersion}; la interfaz admite {supported}."
 
-#: src/shared/settings/SettingsDialog.tsx
+#: src/domains/shell/components/SettingsDialog.tsx
 msgid "Theme"
 msgstr "Tema"
 
-#: src/shared/settings/useSettingsCommands.ts
+#: src/domains/shell/hooks/useSettingsCommands.ts
 msgid "Theme: dark"
 msgstr "Tema: oscuro"
 
-#: src/shared/settings/useSettingsCommands.ts
+#: src/domains/shell/hooks/useSettingsCommands.ts
 msgid "Theme: light"
 msgstr "Tema: claro"
 
-#: src/shared/settings/useSettingsCommands.ts
+#: src/domains/shell/hooks/useSettingsCommands.ts
 msgid "Theme: system"
 msgstr "Tema: sistema"
 
@@ -620,11 +620,11 @@ msgstr "Tema: sistema"
 msgid "There is no work yet"
 msgstr "Todavía no hay trabajo"
 
-#: src/domains/nodes/components/NodeBody.tsx
+#: src/domains/nodes/components/NodeMarkdown.tsx
 msgid "This link points to a node that does not exist"
 msgstr "Este enlace apunta a un nodo que no existe"
 
-#: src/shared/connection/ConnectionGate.tsx
+#: src/domains/shell/components/ConnectionGate.tsx
 msgid "This server speaks an incompatible API version"
 msgstr "Este servidor usa una versión de API incompatible"
 
@@ -645,16 +645,16 @@ msgstr "Prueba a quitar un filtro."
 msgid "Under (spec or plan reference)"
 msgstr "Dentro de (referencia de especificación o plan)"
 
-#: src/shared/connection/ConnectionGate.tsx
+#: src/domains/shell/components/ConnectionGate.tsx
 msgid "Update tektite or the UI."
 msgstr "Actualiza tektite o la interfaz."
 
-#: src/shared/connection/StatusBar.tsx
+#: src/domains/shell/components/StatusBar.tsx
 msgid "Updates paused"
 msgstr "Actualizaciones en pausa"
 
+#: src/domains/shell/hooks/useScreens.ts
 #: src/routes/views.tsx
-#: src/shared/navigation/screens.ts
 msgid "Views"
 msgstr "Vistas"
 
@@ -666,8 +666,8 @@ msgstr "esperando {waited}"
 msgid "Waiting on a human"
 msgstr "Esperando a una persona"
 
+#: src/domains/shell/hooks/useScreens.ts
 #: src/routes/-WorkPage.tsx
-#: src/shared/navigation/screens.ts
 msgid "Work"
 msgstr "Trabajo"
 

@@ -1,36 +1,30 @@
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import ReactMarkdown, { defaultUrlTransform } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { remarkWikilinks } from './remarkWikilinks';
 import styles from './Markdown.module.scss';
 
 type Props = {
   children: string;
-  renderWikilink?: (target: string, label: ReactNode) => ReactNode;
+  plugins?: ComponentProps<typeof ReactMarkdown>['remarkPlugins'];
+  allowUrl?: (url: string) => boolean;
+  renderLink?: (href: string | undefined, label: ReactNode) => ReactNode | null;
 };
 
-const wikilinkScheme = 'wikilink:';
+export function Markdown({ children, plugins, allowUrl = () => false, renderLink = () => null }: Props) {
+  const urlTransform = (url: string) => (allowUrl(url) ? url : defaultUrlTransform(url));
 
-const urlTransform = (url: string) => (url.startsWith(wikilinkScheme) ? url : defaultUrlTransform(url));
-
-export function Markdown({ children, renderWikilink }: Props) {
   return (
     <div className={styles.markdown}>
       <ReactMarkdown
-        remarkPlugins={[remarkGfm, remarkWikilinks]}
+        remarkPlugins={[remarkGfm, ...(plugins ?? [])]}
         urlTransform={urlTransform}
         components={{
-          a: ({ href, children: label }) => {
-            if (href?.startsWith(wikilinkScheme)) {
-              const target = decodeURIComponent(href.slice(wikilinkScheme.length));
-              return <>{renderWikilink ? renderWikilink(target, label) : label}</>;
-            }
-            return (
+          a: ({ href, children: label }) =>
+            renderLink(href, label) ?? (
               <a href={href} target="_blank" rel="noopener noreferrer">
                 {label}
               </a>
-            );
-          },
+            ),
         }}
       >
         {children}

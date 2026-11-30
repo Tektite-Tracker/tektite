@@ -2,28 +2,25 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { Link } from '@tanstack/react-router';
 import type { ShowDoc } from '@/shared/api/generated/types.gen';
 import { Button } from '@/shared/components/Button/Button';
-import { GateList } from '@/shared/components/GateList/GateList';
+import { GateList } from '@/domains/nodes/components/GateList';
 import { Properties } from '@/shared/components/Properties/Properties';
-import { useNow } from '@/shared/time/useNow';
-import { formatTimeLeft } from '@/shared/utils/formatters';
-import type { Gate } from '@/shared/utils/parsers';
+import { useNow } from '@/shared/hooks/useNow';
+import { formatTimeLeft } from '@/shared/utils/time';
+import type { Gate } from '@/domains/nodes/utils/parsers';
 import styles from './Node.module.scss';
 
 type Props = { doc: ShowDoc; gates: readonly Gate[] };
 
 const secondMs = 1000;
 
-const copy = (text: string) => {
-  try {
-    void navigator.clipboard.writeText(text);
-  } catch {
-    return;
-  }
-};
+const copy = (text: string) => void navigator.clipboard?.writeText(text).catch(() => undefined);
 
 function MissingLink({ target }: { target: string }) {
-  const { t } = useLingui();
-  return <span className={styles.warning}>{t`${target} (not found)`}</span>;
+  return (
+    <span className={styles.warning}>
+      <Trans>{target} (not found)</Trans>
+    </span>
+  );
 }
 
 export function NodeSide({ doc, gates }: Props) {
@@ -31,7 +28,8 @@ export function NodeSide({ doc, gates }: Props) {
   const now = useNow(secondMs);
   const holder = doc.claim?.holder ?? '';
   const left = holder ? formatTimeLeft(doc.claim.expires_at, now) : '';
-  const priority = doc.fields.priority === undefined || doc.fields.priority === null ? '-' : String(doc.fields.priority);
+  const priority =
+    doc.fields.priority === undefined || doc.fields.priority === null ? '-' : String(doc.fields.priority);
   const labels = Array.isArray(doc.fields.labels) ? doc.fields.labels.join(', ') : '';
   const outgoing = doc.links ?? [];
   const incoming = doc.backlinks ?? [];
@@ -55,7 +53,10 @@ export function NodeSide({ doc, gates }: Props) {
               '-'
             ),
           },
-          { label: t`Lease holder`, value: holder ? (left ? t`${holder}, ${left} left` : t`${holder}, lease expired`) : '-' },
+          {
+            label: t`Lease holder`,
+            value: holder ? (left ? t`${holder}, ${left} left` : t`${holder}, lease expired`) : '-',
+          },
         ]}
       />
       <section className={styles.section} aria-label={t`Links`}>
@@ -124,7 +125,10 @@ export function NodeSide({ doc, gates }: Props) {
           </h2>
           <ul className={styles.list}>
             {(doc.diagnostics ?? []).map((diagnostic) => (
-              <li key={`${diagnostic.code}:${diagnostic.line ?? 0}:${diagnostic.message}`} className={styles.diagnostic}>
+              <li
+                key={`${diagnostic.code}:${diagnostic.line ?? 0}:${diagnostic.message}`}
+                className={styles.diagnostic}
+              >
                 <strong>{diagnostic.code}</strong> {diagnostic.message}
               </li>
             ))}

@@ -1,18 +1,18 @@
 .properties {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--tektite-space-2);
   margin: 0;
 }
 
 .row {
   display: grid;
   grid-template-columns: 7rem minmax(0, 1fr);
-  gap: var(--space-3);
+  gap: var(--tektite-space-3);
 }
 
 .term {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
+  color: var(--tektite-color-text-muted);
+  font-size: var(--tektite-text-sm);
 }
 
 .value {
