@@ -168,6 +168,10 @@ Layout:
   schemas/<kind>.md
 ```
 
+## Web UI
+
+`tektite serve` exposes an HTTP API, and the UI in [`ui/`](ui/) browses and edits the same files. See [`ui/README.md`](ui/README.md) to run and develop it.
+
 ## Library
 
 The `parse` package turns bytes into nodes, events and diagnostics with no I/O, so other tools can reuse it: `github.com/tektite-tracker/tektite/parse`.
