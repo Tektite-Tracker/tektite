@@ -12,7 +12,7 @@ Rules for changing `ui/`. The architecture brief is the Web UI spec (`web-ui-m87
 
 ## Utils
 
-A domain's `utils/` folder is flat and holds only these kinds, each file with an optional `.test.ts` beside it: `predicates.ts`, `filters.ts`, `selectors.ts`, `transforms.ts`, `comparators.ts`, `groupers.ts`, `formatters.ts`, `parsers.ts`. `src/shared/utils/` is generic machinery and is grouped by topic instead, also flat: `api.ts`, `diff.ts`, `dom.ts`, `fp.ts` (predicate combinators `and`, `or`, `not`, plus `partition`, `chunks`, `pipe`), `string.ts` and `time.ts`. Any other file name in either place is a lint error. Adding a kind or a topic is a deliberate decision, discussed first.
+A domain's `utils/` folder is flat and holds only these kinds, each file with an optional `.test.ts` beside it: `predicates.ts`, `filters.ts`, `selectors.ts`, `transforms.ts`, `comparators.ts`, `groupers.ts`, `formatters.ts`, `parsers.ts`. `src/shared/utils/` is generic machinery and is grouped by topic instead, also flat: `api.ts`, `diff.ts`, `dom.ts`, `fp.ts` (predicate combinators `and`, `or`, `not`, plus `partition`, `chunks`, `pipe`), `form.ts` (`requiredText` and `fieldErrors` for form schemas) and `time.ts`. Any other file name in either place is a lint error. Adding a kind or a topic is a deliberate decision, discussed first.
 
 ## End-to-end tests
 
@@ -50,7 +50,7 @@ UI commits and PR titles carry the `ui` scope (`feat(ui):`, `chore(ui):`), which
 
 ## Validation with zod
 
-Untrusted input is parsed with zod (v4), never by hand: URL search params and filters (TanStack Router `validateSearch`), the localStorage values (settings, collapsed sidebar), change-stream event payloads, API error bodies and form values. `pnpm codegen` generates schemas from `openapi.json` into `src/shared/api/generated/zod.gen.ts`; prefer them (`zResult`, `zApiError`) over hand-written ones. A hand-written schema lives in the `parsers.ts` of the relevant utils folder, shared or the domain, never in an ad hoc file, and its type comes from `z.infer`. Parsers fall back to defaults (`.catch`) instead of throwing, so bad input never breaks a screen. API responses are not validated at runtime: Hey API's sdk `validator: 'zod'` option exists, but the generated schemas are stricter than the real responses (int64 as bigint, nullability) and it broke every screen in the e2e run, so the client stays unvalidated and types come from `types.gen.ts`.
+Untrusted input is parsed with zod (v4), never by hand: URL search params and filters (TanStack Router `validateSearch`), the localStorage values (settings, collapsed sidebar), change-stream event payloads, API error bodies and form values: each form has a zod schema in its domain's `parsers.ts` and the component reads `safeParse` plus `fieldErrors`, never a hand-rolled null check. `pnpm codegen` generates schemas from `openapi.json` into `src/shared/api/generated/zod.gen.ts`; prefer them (`zResult`, `zApiError`) over hand-written ones. A hand-written schema lives in the `parsers.ts` of the relevant utils folder, shared or the domain, never in an ad hoc file, and its type comes from `z.infer`. Parsers fall back to defaults (`.catch`) instead of throwing, so bad input never breaks a screen. API responses are not validated at runtime: Hey API's sdk `validator: 'zod'` option exists, but the generated schemas are stricter than the real responses (int64 as bigint, nullability) and it broke every screen in the e2e run, so the client stays unvalidated and types come from `types.gen.ts`.
 
 ## Settings
 

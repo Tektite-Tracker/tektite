@@ -1,7 +1,7 @@
 import path from 'node:path';
 
 export const utilKinds = ['predicates', 'filters', 'selectors', 'transforms', 'comparators', 'groupers', 'formatters', 'parsers'];
-export const utilTopics = ['api', 'diff', 'dom', 'fp', 'string', 'time'];
+export const utilTopics = ['api', 'diff', 'dom', 'fp', 'form', 'time'];
 export const domainFolders = ['components', 'hooks', 'utils'];
 export const sharedFolders = ['api', 'components', 'hooks', 'i18n', 'styles', 'utils'];
 

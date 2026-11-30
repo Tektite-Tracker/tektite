@@ -11,7 +11,8 @@ import { Properties } from '@/shared/components/Properties/Properties';
 import { SkeletonBlock } from '@/shared/components/Skeleton/Skeleton';
 import { TextField } from '@/shared/components/TextField/TextField';
 import { useSession } from '@/shared/hooks/useSession';
-import { parseRequiredText } from '@/shared/utils/string';
+import { parseOverrideForm } from '@/domains/inbox/utils/parsers';
+import { fieldErrors } from '@/shared/utils/form';
 import { useInboxActions } from '@/domains/inbox/hooks/useInboxActions';
 import type { Need } from '@/domains/inbox/utils/transforms';
 import styles from './Inbox.module.scss';
@@ -41,16 +42,16 @@ function InboxDetailBody({ nodeRef, need, doc }: Props & { doc: ShowDoc }) {
 
   const latest = (doc.evidence ?? []).at(-1);
   const gates = policy.data?.gates ?? [];
-  const validReason = parseRequiredText(reason);
-  const reasonMissing = validReason === null;
+  const form = parseOverrideForm({ reason });
+  const errors = fieldErrors(form);
   const revision = doc.revision;
   const notHuman = t`Only a human session can do this`;
 
   const submitOverride = (event: FormEvent) => {
     event.preventDefault();
     setSubmitted(true);
-    if (validReason !== null) {
-      actions.override(validReason, () => {
+    if (form.success) {
+      actions.override(form.data.reason, () => {
         setOverrideOpen(false);
         setReason('');
         setSubmitted(false);
@@ -108,7 +109,7 @@ function InboxDetailBody({ nodeRef, need, doc }: Props & { doc: ShowDoc }) {
       <Dialog isOpen={overrideOpen} onOpenChange={setOverrideOpen} aria-label={t`Override the gate`}>
         <DialogTitle><Trans>Override the gate</Trans></DialogTitle>
         <form className={styles.overrideForm} onSubmit={submitOverride}>
-          <TextField label={t`Reason`} value={reason} onChange={setReason} error={submitted && reasonMissing ? t`A reason is required` : undefined} autoFocus />
+          <TextField label={t`Reason`} value={reason} onChange={setReason} error={submitted && errors.reason ? t`A reason is required` : undefined} autoFocus />
           {actions.overrideError ? <ActionError error={actions.overrideError} /> : null}
           <Button type="submit" isDisabled={actions.overriding}>
             <Trans>Override and mark done</Trans>

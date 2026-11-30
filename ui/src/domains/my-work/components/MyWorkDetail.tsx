@@ -6,7 +6,8 @@ import { Dialog, DialogTitle } from '@/shared/components/Dialog/Dialog';
 import { Properties } from '@/shared/components/Properties/Properties';
 import { TextField } from '@/shared/components/TextField/TextField';
 import { useSession } from '@/shared/hooks/useSession';
-import { parseRequiredText } from '@/shared/utils/string';
+import { parseReleaseForm } from '@/domains/my-work/utils/parsers';
+import { fieldErrors } from '@/shared/utils/form';
 import { useWorkActions } from '@/domains/my-work/hooks/useWorkActions';
 import { formatUntil } from '@/shared/utils/time';
 import { isLeaseLive } from '@/domains/my-work/utils/predicates';
@@ -24,8 +25,8 @@ export function MyWorkDetail({ row, now }: { row: WorkRow; now: number }) {
 
   const live = isLeaseLive({ holder: row.holder, expires_at: row.expiresAt }, now);
   const heldByOther = live && row.holder !== session.actor;
-  const validReason = parseRequiredText(reason);
-  const reasonMissing = validReason === null;
+  const form = parseReleaseForm({ reason });
+  const errors = fieldErrors(form);
   const holder = row.holder;
   const title = row.title;
   const until = formatUntil(row.expiresAt);
@@ -42,8 +43,8 @@ export function MyWorkDetail({ row, now }: { row: WorkRow; now: number }) {
   const submitRelease = (event: FormEvent) => {
     event.preventDefault();
     setSubmitted(true);
-    if (validReason !== null) {
-      actions.forceRelease(validReason, () => {
+    if (form.success) {
+      actions.forceRelease(form.data.reason, () => {
         setReleaseOpen(false);
         setReason('');
         setSubmitted(false);
@@ -89,7 +90,7 @@ export function MyWorkDetail({ row, now }: { row: WorkRow; now: number }) {
           <p>
             <Trans>Release {title} from {holder}?</Trans>
           </p>
-          <TextField label={t`Reason`} value={reason} onChange={setReason} error={submitted && reasonMissing ? t`A reason is required` : undefined} autoFocus />
+          <TextField label={t`Reason`} value={reason} onChange={setReason} error={submitted && errors.reason ? t`A reason is required` : undefined} autoFocus />
           {actions.releaseError ? <ActionError error={actions.releaseError} /> : null}
           <Button type="submit" isDisabled={actions.releasing}>
             <Trans>Release the lease</Trans>

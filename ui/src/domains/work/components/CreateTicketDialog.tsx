@@ -4,7 +4,8 @@ import { ActionError } from '@/domains/nodes/components/ActionError';
 import { Button } from '@/shared/components/Button/Button';
 import { Dialog, DialogTitle } from '@/shared/components/Dialog/Dialog';
 import { TextField } from '@/shared/components/TextField/TextField';
-import { parseRequiredText } from '@/shared/utils/string';
+import { parseCreateTicketForm } from '@/domains/work/utils/parsers';
+import { fieldErrors } from '@/shared/utils/form';
 import styles from './Work.module.scss';
 
 type Props = {
@@ -20,14 +21,14 @@ export function CreateTicketDialog({ open, onOpenChange, parent, creating, error
   const { t } = useLingui();
   const [title, setTitle] = useState('');
   const [submitted, setSubmitted] = useState(false);
-  const validTitle = parseRequiredText(title);
-  const missing = validTitle === null;
+  const form = parseCreateTicketForm({ title });
+  const errors = fieldErrors(form);
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
     setSubmitted(true);
-    if (validTitle !== null) {
-      onCreate(validTitle, parent, () => {
+    if (form.success) {
+      onCreate(form.data.title, parent, () => {
         onOpenChange(false);
         setTitle('');
         setSubmitted(false);
@@ -44,7 +45,7 @@ export function CreateTicketDialog({ open, onOpenChange, parent, creating, error
             <Trans>Created under {parent}</Trans>
           </p>
         ) : null}
-        <TextField label={t`Title`} value={title} onChange={setTitle} error={submitted && missing ? t`A title is required` : undefined} autoFocus />
+        <TextField label={t`Title`} value={title} onChange={setTitle} error={submitted && errors.title ? t`A title is required` : undefined} autoFocus />
         {error ? <ActionError error={error} /> : null}
         <Button type="submit" isDisabled={creating}>
           <Trans>Create ticket</Trans>
