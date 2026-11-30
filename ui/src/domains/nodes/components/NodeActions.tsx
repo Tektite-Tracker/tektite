@@ -24,12 +24,20 @@ export function NodeActions({ doc }: { doc: ShowDoc }) {
   const { mutate: mutateStatus } = setStatus;
   const { mutate: mutateClaim } = claim;
   const { mutate: mutateRelease } = release;
+  const statusPending = setStatus.isPending;
+  const leasePending = claim.isPending || release.isPending;
   const changeStatus = useCallback(
-    (status: string) => mutateStatus({ path: { ref }, body: { status } }),
-    [mutateStatus, ref],
+    (status: string) => (statusPending ? undefined : mutateStatus({ path: { ref }, body: { status } })),
+    [mutateStatus, ref, statusPending],
   );
-  const takeLease = useCallback(() => mutateClaim({ path: { ref }, body: {} }), [mutateClaim, ref]);
-  const dropLease = useCallback(() => mutateRelease({ path: { ref }, body: {} }), [mutateRelease, ref]);
+  const takeLease = useCallback(
+    () => (leasePending ? undefined : mutateClaim({ path: { ref }, body: {} })),
+    [mutateClaim, ref, leasePending],
+  );
+  const dropLease = useCallback(
+    () => (leasePending ? undefined : mutateRelease({ path: { ref }, body: {} })),
+    [mutateRelease, ref, leasePending],
+  );
   useNodeCommands({ title: doc.title, leased, setStatus: changeStatus, claim: takeLease, release: dropLease });
 
   return (
@@ -37,7 +45,7 @@ export function NodeActions({ doc }: { doc: ShowDoc }) {
       <Text as="h2">
         <Trans>Actions</Trans>
       </Text>
-      <RadioGroup label={t`Set status`} value={doc.status} onChange={changeStatus}>
+      <RadioGroup label={t`Set status`} value={doc.status} isDisabled={statusPending} onChange={changeStatus}>
         {statusOrder.map((status) => (
           <Radio key={status} value={status}>
             {status}
@@ -45,7 +53,9 @@ export function NodeActions({ doc }: { doc: ShowDoc }) {
         ))}
       </RadioGroup>
       {setStatus.error ? <ActionError error={setStatus.error} /> : null}
-      <Button onPress={leased ? dropLease : takeLease}>{leased ? t`Release` : t`Claim`}</Button>
+      <Button isDisabled={leasePending} onPress={leased ? dropLease : takeLease}>
+        {leased ? t`Release` : t`Claim`}
+      </Button>
       {leaseError ? <ActionError error={leaseError} /> : null}
       <NoteForm nodeRef={doc.ref} />
       <LinkForm nodeRef={doc.ref} />

@@ -35,7 +35,8 @@ export function BoardPage() {
     other: t`Other`,
   };
   const columns = toColumns(frozen ?? board.cards, filters.dropped === true);
-  const move = (ref: string, status: string) => setStatus.mutate({ path: { ref }, body: { status } });
+  const move = (ref: string, status: string) =>
+    setStatus.isPending ? undefined : setStatus.mutate({ path: { ref }, body: { status } });
   const change = (next: Filters) => void navigate({ to: '/board', search: toBoardSearch(next), replace: true });
 
   return (
