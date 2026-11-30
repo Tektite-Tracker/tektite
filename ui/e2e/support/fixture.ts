@@ -59,6 +59,7 @@ export const createFixtureRepo = (bin: string) => {
   );
   const shipped = create('ticket', 'Chunk large uploads', plan, 'priority=low');
   const gap = create('gap', 'No upload timeout', spec);
+  const leased = create('ticket', 'Agent held ticket', plan);
   const gated = create('ticket', 'Held by a gap', plan);
   const itemHost = create('ticket', 'Has an open item', plan, 'body=- [ ] <!-- g:g1 --> cover the timeout\n');
 
@@ -93,6 +94,7 @@ export const createFixtureRepo = (bin: string) => {
   revise(approvable, 'Only draft\n');
   run(agent, 'claim', retry);
   run(agent, 'claim', releaseMe);
+  run('agent:other', 'claim', leased);
   run(human, 'claim', policy);
   run(human, 'set-status', policy, 'active');
   run(human, 'set-status', shipped, 'review');
