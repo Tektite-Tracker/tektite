@@ -15,7 +15,13 @@ export function NodeBreadcrumbs({ params }: { params: Record<string, string> }) 
     <Breadcrumbs className={styles.list}>
       {crumbs.map((crumb) => (
         <Breadcrumb key={crumb.ref ?? crumb.label} className={styles.item}>
-          {crumb.ref ? <Link to="/nodes/$ref" params={{ ref: crumb.ref }} className={styles.link}>{crumb.label}</Link> : <span aria-current="page">{crumb.label}</span>}
+          {crumb.ref ? (
+            <Link to="/nodes/$ref" params={{ ref: crumb.ref }} className={styles.link}>
+              {crumb.label}
+            </Link>
+          ) : (
+            <span aria-current="page">{crumb.label}</span>
+          )}
         </Breadcrumb>
       ))}
     </Breadcrumbs>

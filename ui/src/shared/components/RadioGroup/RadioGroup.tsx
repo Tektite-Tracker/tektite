@@ -1,4 +1,10 @@
-import { Label, Radio as AriaRadio, RadioGroup as AriaRadioGroup, type RadioGroupProps, type RadioProps } from 'react-aria-components';
+import {
+  Label,
+  Radio as AriaRadio,
+  RadioGroup as AriaRadioGroup,
+  type RadioGroupProps,
+  type RadioProps,
+} from 'react-aria-components';
 import type { ReactNode } from 'react';
 import styles from './RadioGroup.module.scss';
 

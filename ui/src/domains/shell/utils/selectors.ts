@@ -1,4 +1,8 @@
-const normalize = (text: string) => text.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
+const normalize = (text: string) =>
+  text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '');
 
 const scoreToken = (token: string, text: string) => {
   const value = normalize(text);
@@ -15,6 +19,12 @@ const scoreToken = (token: string, text: string) => {
 
 export const selectMatchScore = (query: string, label: string, keywords: readonly string[] = []) => {
   const tokens = normalize(query).split(/\s+/).filter(Boolean);
-  const scores = tokens.map((token) => Math.max(scoreToken(token, label), ...keywords.map((keyword) => scoreToken(token, keyword) - 10)));
-  return tokens.length === 0 ? 1 : scores.some((score) => score <= 0) ? 0 : scores.reduce((total, score) => total + score, 0);
+  const scores = tokens.map((token) =>
+    Math.max(scoreToken(token, label), ...keywords.map((keyword) => scoreToken(token, keyword) - 10)),
+  );
+  return tokens.length === 0
+    ? 1
+    : scores.some((score) => score <= 0)
+      ? 0
+      : scores.reduce((total, score) => total + score, 0);
 };

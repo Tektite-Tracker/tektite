@@ -1,4 +1,10 @@
-import { Menu as AriaMenu, MenuItem as AriaMenuItem, MenuTrigger, type MenuItemProps, type MenuProps } from 'react-aria-components';
+import {
+  Menu as AriaMenu,
+  MenuItem as AriaMenuItem,
+  MenuTrigger,
+  type MenuItemProps,
+  type MenuProps,
+} from 'react-aria-components';
 import { Popover } from '@/shared/components/Popover/Popover';
 import styles from './Menu.module.scss';
 

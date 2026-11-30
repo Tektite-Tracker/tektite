@@ -30,10 +30,16 @@ export function MyWorkPage() {
   const content = (
     <>
       <VisuallyHidden>
-        <h1><Trans>My work</Trans></h1>
+        <h1>
+          <Trans>My work</Trans>
+        </h1>
       </VisuallyHidden>
       {!hasActiveWork(work.groups) ? (
-        <EmptyState title={t`No work is in progress`} hint={t`Nothing is leased and nothing was touched recently.`} action={{ label: t`Go to Work`, onPress: () => void navigate({ to: '/work' }) }} />
+        <EmptyState
+          title={t`No work is in progress`}
+          hint={t`Nothing is leased and nothing was touched recently.`}
+          action={{ label: t`Go to Work`, onPress: () => void navigate({ to: '/work' }) }}
+        />
       ) : null}
       {groups.length > 0 ? (
         <MasterDetail
@@ -47,7 +53,11 @@ export function MyWorkPage() {
               selected={selected}
               onSelect={setSelected}
               collapsed={collapsed}
-              onToggleGroup={(id) => setCollapsed((current) => (current.has(id) ? new Set([...current].filter((value) => value !== id)) : new Set([...current, id])))}
+              onToggleGroup={(id) =>
+                setCollapsed((current) =>
+                  current.has(id) ? new Set([...current].filter((value) => value !== id)) : new Set([...current, id]),
+                )
+              }
             />
           }
           detail={selectedRow ? <MyWorkDetail row={selectedRow} now={now} /> : null}
@@ -56,5 +66,11 @@ export function MyWorkPage() {
     </>
   );
 
-  return work.error ? <ErrorState error={work.error} onRetry={work.refetch} /> : work.isPending ? <SkeletonRows /> : content;
+  return work.error ? (
+    <ErrorState error={work.error} onRetry={work.refetch} />
+  ) : work.isPending ? (
+    <SkeletonRows />
+  ) : (
+    content
+  );
 }

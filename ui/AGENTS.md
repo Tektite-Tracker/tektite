@@ -26,7 +26,7 @@ No kind discriminators: do not model variants as a tagged union (`{ state: 'conn
 
 ## Checks
 
-`pnpm lint` enforces all of the above (`no-restricted-imports` plus the local `tektite/layout` rule in `eslint-rules/layout.js`). `pnpm test` runs Vitest over `src/**/utils/*.test.ts` only, in plain node with no DOM; there are no component tests and no coverage script, and it passes when there are no tests yet. Run `pnpm lint`, `pnpm lint:styles`, `pnpm typecheck`, `pnpm test` and `pnpm build` before pushing.
+`pnpm lint` enforces all of the above (`no-restricted-imports` plus the local `tektite/layout` rule in `eslint-rules/layout.js`). `pnpm test` runs Vitest over `src/**/utils/*.test.ts` only, in plain node with no DOM; there are no component tests and no coverage script, and it passes when there are no tests yet. Run `pnpm format` (Prettier: single quotes, 120 columns, trailing commas; `pnpm format:check` runs in CI), `pnpm lint`, `pnpm lint:styles`, `pnpm typecheck`, `pnpm test` and `pnpm build` before pushing.
 
 ## i18n
 

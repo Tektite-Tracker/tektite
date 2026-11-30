@@ -2,7 +2,11 @@ export type DiffLine = { text: string; mark: string; added: boolean; removed: bo
 
 const diffMetaPrefixes = ['+++', '---', 'diff ', 'index '];
 
-const diffLine = (text: string, mark: string, flags: Partial<Pick<DiffLine, 'added' | 'removed' | 'header'>> = {}): DiffLine => ({
+const diffLine = (
+  text: string,
+  mark: string,
+  flags: Partial<Pick<DiffLine, 'added' | 'removed' | 'header'>> = {},
+): DiffLine => ({
   text,
   mark,
   added: false,

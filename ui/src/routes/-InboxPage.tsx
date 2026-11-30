@@ -28,16 +28,27 @@ export function InboxPage() {
   const groups = inbox.groups.map((group) => ({ ...group, label: labels[group.id] }));
 
   const selectedRow = groups.flatMap((group) => group.items).find((row) => row.key === selected);
-  const filterBar = <InboxFilters filters={filters} onChange={(next) => void navigate({ to: '/inbox', search: toInboxSearch(next), replace: true })} />;
+  const filterBar = (
+    <InboxFilters
+      filters={filters}
+      onChange={(next) => void navigate({ to: '/inbox', search: toInboxSearch(next), replace: true })}
+    />
+  );
 
   const content = (
     <>
       <VisuallyHidden>
-        <h1><Trans>Inbox</Trans></h1>
+        <h1>
+          <Trans>Inbox</Trans>
+        </h1>
       </VisuallyHidden>
       {filterBar}
       {groups.length === 0 ? (
-        <EmptyState title={t`Nothing needs your attention`} hint={t`Nothing is waiting on a human right now.`} action={{ label: t`Go to My work`, onPress: () => void navigate({ to: '/my-work' }) }} />
+        <EmptyState
+          title={t`Nothing needs your attention`}
+          hint={t`Nothing is waiting on a human right now.`}
+          action={{ label: t`Go to My work`, onPress: () => void navigate({ to: '/my-work' }) }}
+        />
       ) : (
         <MasterDetail
           detailLabel={t`Preview`}
@@ -50,14 +61,26 @@ export function InboxPage() {
               selected={selected}
               onSelect={setSelected}
               collapsed={collapsed}
-              onToggleGroup={(id) => setCollapsed((current) => (current.has(id) ? new Set([...current].filter((value) => value !== id)) : new Set([...current, id])))}
+              onToggleGroup={(id) =>
+                setCollapsed((current) =>
+                  current.has(id) ? new Set([...current].filter((value) => value !== id)) : new Set([...current, id]),
+                )
+              }
             />
           }
-          detail={selectedRow ? <InboxDetail nodeRef={refOfKey(selectedRow.key) ?? ''} need={selectedRow.need} /> : null}
+          detail={
+            selectedRow ? <InboxDetail nodeRef={refOfKey(selectedRow.key) ?? ''} need={selectedRow.need} /> : null
+          }
         />
       )}
     </>
   );
 
-  return inbox.error ? <ErrorState error={inbox.error} onRetry={inbox.refetch} /> : inbox.isPending ? <SkeletonRows /> : content;
+  return inbox.error ? (
+    <ErrorState error={inbox.error} onRetry={inbox.refetch} />
+  ) : inbox.isPending ? (
+    <SkeletonRows />
+  ) : (
+    content
+  );
 }

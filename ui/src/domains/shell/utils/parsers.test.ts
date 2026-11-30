@@ -12,11 +12,19 @@ describe('parseChange', () => {
 describe('parseSettings', () => {
   it('Choosing a theme', () => {
     expect(parseSettings(null)).toEqual({ theme: 'system', density: 'comfortable', locale: 'en' });
-    expect(parseSettings('{"theme":"dark","density":"compact","locale":"es"}')).toEqual({ theme: 'dark', density: 'compact', locale: 'es' });
+    expect(parseSettings('{"theme":"dark","density":"compact","locale":"es"}')).toEqual({
+      theme: 'dark',
+      density: 'compact',
+      locale: 'es',
+    });
   });
 
   it('Choosing a language', () => {
-    expect(parseSettings('{"theme":"neon","locale":"fr"}')).toEqual({ theme: 'system', density: 'comfortable', locale: 'en' });
+    expect(parseSettings('{"theme":"neon","locale":"fr"}')).toEqual({
+      theme: 'system',
+      density: 'comfortable',
+      locale: 'en',
+    });
     expect(parseSettings('not json')).toEqual({ theme: 'system', density: 'comfortable', locale: 'en' });
     expect(parseSettings('[1]')).toEqual({ theme: 'system', density: 'comfortable', locale: 'en' });
   });

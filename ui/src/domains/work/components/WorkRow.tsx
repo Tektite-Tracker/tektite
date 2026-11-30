@@ -28,9 +28,23 @@ export function WorkRow({ item, lookup, now }: Props) {
         </span>
       ))}
       {parent ? <span className={styles.meta}>{parent}</span> : null}
-      {blockers ? <span className={styles.blocker}><Trans>Blocked by {blockers}</Trans></span> : null}
-      {holder && left ? <span className={styles.meta}><Trans>{holder}, {left} left</Trans></span> : null}
-      {holder && !left ? <span className={styles.expired}><Trans>{holder}, lease expired</Trans></span> : null}
+      {blockers ? (
+        <span className={styles.blocker}>
+          <Trans>Blocked by {blockers}</Trans>
+        </span>
+      ) : null}
+      {holder && left ? (
+        <span className={styles.meta}>
+          <Trans>
+            {holder}, {left} left
+          </Trans>
+        </span>
+      ) : null}
+      {holder && !left ? (
+        <span className={styles.expired}>
+          <Trans>{holder}, lease expired</Trans>
+        </span>
+      ) : null}
     </span>
   );
 }

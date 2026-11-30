@@ -12,7 +12,11 @@ import styles from './Inbox.module.scss';
 function FailingGates({ nodeRef }: { nodeRef: string }) {
   const policy = useQuery(explainPolicyOptions({ path: { ref: nodeRef } }));
   const names = selectUnmetGateNames(policy.data?.gates).join(', ');
-  return names ? <span className={styles.gates}><Trans>Fails: {names}</Trans></span> : null;
+  return names ? (
+    <span className={styles.gates}>
+      <Trans>Fails: {names}</Trans>
+    </span>
+  ) : null;
 }
 
 type Props = { item: ListItem; need: Need; now: number };
@@ -29,7 +33,11 @@ export function InboxRow({ item, need, now }: Props) {
         {item.status}
       </span>
       {item.parent ? <span className={styles.meta}>{item.parent}</span> : null}
-      {waited ? <span className={styles.meta}><Trans>waiting {waited}</Trans></span> : null}
+      {waited ? (
+        <span className={styles.meta}>
+          <Trans>waiting {waited}</Trans>
+        </span>
+      ) : null}
     </span>
   );
 }
