@@ -14,12 +14,8 @@ export function useActivity(filters: ActivityFilters) {
     getNextPageParam: (last) => last.cursor || undefined,
   });
   return {
+    ...feed,
     entries: toEntries(feed.data?.pages ?? []),
-    isPending: feed.isPending,
-    error: feed.error,
-    hasMore: feed.hasNextPage,
-    loadingMore: feed.isFetchingNextPage,
     loadMore: () => void (feed.hasNextPage && !feed.isFetchingNextPage ? feed.fetchNextPage() : undefined),
-    refetch: () => void feed.refetch(),
   };
 }
