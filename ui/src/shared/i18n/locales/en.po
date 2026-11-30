@@ -269,6 +269,10 @@ msgstr "Connecting to the server"
 msgid "Copy path"
 msgstr "Copy path"
 
+#: src/domains/health/components/HealthCounts.tsx
+msgid "Counts"
+msgstr "Counts"
+
 #: src/routes/-BoardPage.tsx
 #: src/routes/-WorkPage.tsx
 msgid "Create a ticket with tektite new ticket."
@@ -324,6 +328,11 @@ msgstr "Done"
 #: src/routes/-WorkPage.tsx
 msgid "Dropped"
 msgstr "Dropped"
+
+#: src/domains/health/components/HealthCounts.tsx
+#: src/routes/-HealthPage.tsx
+msgid "Errors"
+msgstr "Errors"
 
 #: src/domains/nodes/components/NodeTabs.tsx
 #: src/domains/shell/hooks/useScreens.ts
@@ -437,7 +446,7 @@ msgid "Go to Work"
 msgstr "Go to Work"
 
 #: src/domains/shell/hooks/useScreens.ts
-#: src/routes/health.tsx
+#: src/routes/-HealthPage.tsx
 msgid "Health"
 msgstr "Health"
 
@@ -473,6 +482,10 @@ msgstr "Idle, last active {last} ago"
 #: src/routes/-InboxPage.tsx
 msgid "Inbox"
 msgstr "Inbox"
+
+#: src/routes/-HealthPage.tsx
+msgid "Include the stale evidence check"
+msgstr "Include the stale evidence check"
 
 #: src/domains/inbox/components/InboxDetail.tsx
 #: src/domains/inbox/components/InboxFilters.tsx
@@ -528,6 +541,10 @@ msgstr "Leases"
 #: src/domains/shell/components/SettingsDialog.tsx
 msgid "Light"
 msgstr "Light"
+
+#: src/domains/health/components/Finding.tsx
+msgid "line {line}"
+msgstr "line {line}"
 
 #: src/domains/nodes/components/LinkForm.tsx
 msgid "Link type"
@@ -677,6 +694,11 @@ msgstr "Not the current commit"
 msgid "Note"
 msgstr "Note"
 
+#: src/domains/health/components/HealthCounts.tsx
+#: src/routes/-HealthPage.tsx
+msgid "Notes"
+msgstr "Notes"
+
 #: src/routes/-MyWorkPage.tsx
 msgid "Nothing is leased and nothing was touched recently."
 msgstr "Nothing is leased and nothing was touched recently."
@@ -812,6 +834,10 @@ msgstr "Plans and tickets"
 msgid "Policy"
 msgstr "Policy"
 
+#: src/routes/-HealthPage.tsx
+msgid "Policy violations"
+msgstr "Policy violations"
+
 #: src/domains/evidence/components/EvidenceDetail.tsx
 msgid "Possibly stale: later commits touched its files ({commits})."
 msgstr "Possibly stale: later commits touched its files ({commits})."
@@ -922,6 +948,10 @@ msgstr "Revisions"
 msgid "Running commands is off. Start the server with tektite serve --allow-run to enable it."
 msgstr "Running commands is off. Start the server with tektite serve --allow-run to enable it."
 
+#: src/routes/-HealthPage.tsx
+msgid "Running the stale check…"
+msgstr "Running the stale check…"
+
 #: src/domains/shell/components/Sidebar.tsx
 msgid "Screens"
 msgstr "Screens"
@@ -1006,6 +1036,10 @@ msgstr "System"
 msgid "Target"
 msgstr "Target"
 
+#: src/routes/-HealthPage.tsx
+msgid "tektite check reports no findings."
+msgstr "tektite check reports no findings."
+
 #: src/domains/nodes/components/ApprovalState.tsx
 msgid "The approval at revision {revision} no longer applies."
 msgstr "The approval at revision {revision} no longer applies."
@@ -1017,6 +1051,10 @@ msgstr "The body is read only here; edit the file in your editor."
 #: src/domains/nodes/components/PlanApproval.tsx
 msgid "The plan is now at revision {current}; you are looking at revision {viewed}."
 msgstr "The plan is now at revision {current}; you are looking at revision {viewed}."
+
+#: src/routes/-HealthPage.tsx
+msgid "The repository is healthy"
+msgstr "The repository is healthy"
 
 #: src/domains/shell/components/ConnectionGate.tsx
 msgid "The server is unreachable"
@@ -1057,6 +1095,10 @@ msgstr "There is no evidence yet"
 #: src/routes/-WorkPage.tsx
 msgid "There is no work yet"
 msgstr "There is no work yet"
+
+#: src/routes/-HealthPage.tsx
+msgid "These nodes skipped a gate that policy requires."
+msgstr "These nodes skipped a gate that policy requires."
 
 #: src/domains/evidence/components/EvidenceDetail.tsx
 msgid "This evidence lists no files, so staleness cannot be judged."
@@ -1136,6 +1178,11 @@ msgstr "waiting {waited}"
 #: src/routes/-InboxPage.tsx
 msgid "Waiting on a human"
 msgstr "Waiting on a human"
+
+#: src/domains/health/components/HealthCounts.tsx
+#: src/routes/-HealthPage.tsx
+msgid "Warnings"
+msgstr "Warnings"
 
 #: src/domains/shell/hooks/useScreens.ts
 #: src/routes/-WorkPage.tsx
