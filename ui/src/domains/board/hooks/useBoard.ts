@@ -4,10 +4,5 @@ import type { BoardFilters } from '@/domains/board/utils/parsers';
 
 export function useBoard(filters: BoardFilters) {
   const tickets = useQuery(listNodesOptions({ query: { kind: 'ticket', under: filters.under } }));
-  return {
-    cards: tickets.data ?? [],
-    isPending: tickets.isPending,
-    error: tickets.error,
-    refetch: () => void tickets.refetch(),
-  };
+  return { ...tickets, cards: tickets.data ?? [] };
 }

@@ -67,7 +67,7 @@ export function WorkPage() {
       <CreateNodeDialog kind="ticket" open={createOpen} onOpenChange={setCreateOpen} parent={filters.under} />
       <WorkFilters filters={filters} onChange={change} />
       <SaveViewButton screen="work" search={toWorkSearch(filters)} />
-      {work.error ? <ErrorState error={work.error} onRetry={work.refetch} /> : null}
+      {work.error ? <ErrorState error={work.error} onRetry={() => void work.refetch()} /> : null}
       {!work.error && work.isPending ? <SkeletonRows /> : null}
       {!work.error && !work.isPending && groups.length === 0 ? (
         hasFilters(filters) ? (

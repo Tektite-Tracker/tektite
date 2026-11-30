@@ -44,7 +44,7 @@ export function HealthPage() {
           </Text>
         ) : null}
       </Row>
-      {health.error ? <ErrorState error={health.error} onRetry={health.refetch} /> : null}
+      {health.error ? <ErrorState error={health.error} onRetry={() => void health.refetch()} /> : null}
       {!health.error && health.isPending ? <SkeletonRows /> : null}
       {!health.error && !health.isPending ? <HealthCounts counts={toCounts(health.problems)} /> : null}
       {healthy ? (

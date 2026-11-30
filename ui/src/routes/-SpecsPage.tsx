@@ -30,7 +30,7 @@ export function SpecsPage() {
           <Trans>Show archived</Trans>
         </Checkbox>
       </Stack>
-      {specs.error ? <ErrorState error={specs.error} onRetry={specs.refetch} /> : null}
+      {specs.error ? <ErrorState error={specs.error} onRetry={() => void specs.refetch()} /> : null}
       {!specs.error && specs.isPending ? <SkeletonRows /> : null}
       {!specs.error && !specs.isPending && specs.rollups.length === 0 ? (
         <EmptyState title={t`There are no specs yet`} hint={t`Create one with tektite new spec.`} />

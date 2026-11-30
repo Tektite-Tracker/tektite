@@ -23,5 +23,5 @@ export function useWork(filters: WorkFilters) {
   const everything = useQuery(listNodesOptions({ query: { superseded: true } }));
   const lookup: Lookup = new Map((everything.data ?? []).map((node) => [node.ref, { title: node.title }]));
   const rows: ListItem[] = items.data ?? [];
-  return { rows, lookup, isPending: items.isPending, error: items.error, refetch: () => void items.refetch() };
+  return { ...items, rows, lookup };
 }
