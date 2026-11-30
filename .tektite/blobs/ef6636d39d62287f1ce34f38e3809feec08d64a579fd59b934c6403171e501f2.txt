@@ -1,0 +1,2 @@
+PR #124 (merged into feat/web-ui). CI jobs changes, check, ui and e2e passed before merge. Local: format, lint, lint:styles, typecheck, 108 unit tests, build and 35 e2e tests passed.
+Six hand-written filter bars (activity, board, evidence, gaps, inbox, work) now build from the field config in FilterBar.
