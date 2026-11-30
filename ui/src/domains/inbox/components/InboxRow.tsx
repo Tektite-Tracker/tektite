@@ -7,6 +7,7 @@ import { formatElapsed } from '@/shared/utils/time';
 import { selectKindIcon, selectStatusIcon } from '@/domains/nodes/utils/selectors';
 import { selectUnmetGateNames } from '@/domains/inbox/utils/selectors';
 import type { Need } from '@/domains/inbox/utils/transforms';
+import { Meta } from '@/shared/components/Meta/Meta';
 import { Row } from '@/shared/components/Row/Row';
 import { Text } from '@/shared/components/Text/Text';
 
@@ -14,9 +15,9 @@ function FailingGates({ nodeRef }: { nodeRef: string }) {
   const policy = useQuery(explainPolicyOptions({ path: { ref: nodeRef } }));
   const names = selectUnmetGateNames(policy.data?.gates).join(', ');
   return names ? (
-    <Text tone="danger" size="sm">
+    <Meta tone="danger">
       <Trans>Fails: {names}</Trans>
-    </Text>
+    </Meta>
   ) : null;
 }
 
@@ -35,16 +36,8 @@ export function InboxRow({ item, need, now }: Props) {
         <Icon name={selectStatusIcon(item.status)} />
         {item.status}
       </Text>
-      {item.parent ? (
-        <Text tone="muted" size="sm">
-          {item.parent}
-        </Text>
-      ) : null}
-      {waited ? (
-        <Text tone="muted" size="sm">
-          <Trans>waiting {waited}</Trans>
-        </Text>
-      ) : null}
+      <Meta>{item.parent}</Meta>
+      <Meta>{waited ? <Trans>waiting {waited}</Trans> : null}</Meta>
     </Row>
   );
 }
