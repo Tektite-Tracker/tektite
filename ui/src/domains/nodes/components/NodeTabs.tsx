@@ -9,7 +9,7 @@ import { Tab, TabList, TabPanel, Tabs } from '@/shared/components/Tabs/Tabs';
 import { formatExitCode, formatTimestamp } from '@/domains/nodes/utils/formatters';
 import { selectGapRows, selectOwnEvents } from '@/domains/nodes/utils/selectors';
 import { Text } from '@/shared/components/Text/Text';
-import styles from './Node.module.scss';
+import styles from './NodeTabs.module.scss';
 
 function Empty({ children }: { children: ReactNode }) {
   return (

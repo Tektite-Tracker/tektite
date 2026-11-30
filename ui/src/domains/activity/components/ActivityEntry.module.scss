@@ -1,12 +1,3 @@
-.feed {
-  display: grid;
-  gap: var(--tektite-space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  overflow-anchor: auto;
-}
-
 .entry {
   display: flex;
   flex-wrap: wrap;
@@ -25,11 +16,4 @@
 
 .automated {
   border-left-color: var(--tektite-color-border-strong);
-}
-
-.more {
-  display: grid;
-  justify-items: start;
-  gap: var(--tektite-space-2);
-  margin-top: var(--tektite-space-4);
 }

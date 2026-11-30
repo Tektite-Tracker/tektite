@@ -4,7 +4,7 @@ import type { ApprovalState as State } from '@/domains/nodes/utils/selectors';
 import { formatTimestamp } from '@/domains/nodes/utils/formatters';
 import { Stack } from '@/shared/components/Stack/Stack';
 import { Text } from '@/shared/components/Text/Text';
-import styles from './Plan.module.scss';
+import styles from './ApprovalState.module.scss';
 
 type Held = { ref: string; title: string };
 

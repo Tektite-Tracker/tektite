@@ -10,7 +10,7 @@ import { formatTimeLeft } from '@/shared/utils/time';
 import type { Gate } from '@/domains/nodes/utils/parsers';
 import { Stack } from '@/shared/components/Stack/Stack';
 import { Text } from '@/shared/components/Text/Text';
-import styles from './Node.module.scss';
+import styles from './NodeSide.module.scss';
 
 type Props = { doc: ShowDoc; gates: readonly Gate[] };
 

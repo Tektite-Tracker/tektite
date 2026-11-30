@@ -64,6 +64,10 @@ Untrusted input is parsed with zod (v4), never by hand: URL search params and fi
 
 `shared/components/Markdown` renders a body with react-markdown and GFM. Raw HTML is shown as text, never run, and unsafe URLs are dropped. It knows nothing about nodes: `domains/nodes/components/NodeMarkdown` wraps it with `remarkWikilinks` so `[[target]]`, `[[target|label]]` and `[[target#anchor]]` in prose (not in code) become node links when given the resolved links, and plain labels otherwise. Use `NodeMarkdown` for any node body. `shared/components/DiffView` shows the unified diff string the API returns line by line (each line carries its gutter mark and `added`, `removed` and `header` flags), parsed by `parseUnifiedDiff` in `shared/utils/diff.ts`.
 
+## Style modules
+
+One component, one style module: `Foo.tsx` imports only `./Foo.module.scss` and no other file imports it. Never share a module between components, even in the same folder; if two components need the same rule, extract a shared component or a mixin. `tektite/css-module-pairing` in `eslint-rules/css-module-pairing.js` enforces it.
+
 ## Styles lint
 
 `pnpm lint:styles` runs Stylelint (`stylelint.config.js`, `stylelint-config-standard-scss`) over `src/**/*.scss`, and `pnpm lint:styles:fix` applies its fixes. It rejects literal colors, spacing, radii, shadows and z-index values (use the `var(--tektite-...)` tokens; `tokens.scss`, `_themes.scss` and `_mixins.scss` are exempt), `!important`, ID selectors, nesting deeper than three levels and class names that are not camelCase. `:global`, `:local` and `composes` are accepted. CI runs it in the ui job.

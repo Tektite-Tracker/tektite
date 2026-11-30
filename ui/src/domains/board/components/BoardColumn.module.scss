@@ -1,0 +1,11 @@
+.column {
+  display: grid;
+  align-content: start;
+  gap: var(--tektite-space-2);
+  min-width: 0;
+}
+
+.count {
+  color: var(--tektite-color-text-muted);
+  font-size: var(--tektite-text-sm);
+}

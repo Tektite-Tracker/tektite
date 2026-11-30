@@ -11,7 +11,7 @@ import { Menu, MenuItem, MenuTrigger } from '@/shared/components/Menu/Menu';
 import { selectMoveTargets } from '@/domains/board/utils/selectors';
 import { selectPriorityIcon, selectPriorityName } from '@/domains/work/utils/selectors';
 import { Text } from '@/shared/components/Text/Text';
-import styles from './Board.module.scss';
+import styles from './BoardCard.module.scss';
 
 type Props = {
   card: ListItem;

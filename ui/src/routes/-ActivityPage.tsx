@@ -11,7 +11,7 @@ import { ActivityEntry } from '@/domains/activity/components/ActivityEntry';
 import { ActivityFilters } from '@/domains/activity/components/ActivityFilters';
 import { useActivity } from '@/domains/activity/hooks/useActivity';
 import { hasActivityFilters, type ActivityFilters as Filters } from '@/domains/activity/utils/parsers';
-import styles from '@/domains/activity/components/Activity.module.scss';
+import styles from './-ActivityPage.module.scss';
 
 const minuteMs = 30_000;
 

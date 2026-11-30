@@ -7,7 +7,7 @@ import { formatElapsed } from '@/shared/utils/time';
 import { formatTimestamp } from '@/domains/nodes/utils/formatters';
 import { Text } from '@/shared/components/Text/Text';
 import { Badge } from '@/shared/components/Badge/Badge';
-import styles from './Activity.module.scss';
+import styles from './ActivityEntry.module.scss';
 
 export function ActivityEntry({ event, now }: { event: EventItem; now: number }) {
   const { t } = useLingui();

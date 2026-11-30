@@ -15,7 +15,7 @@ import { BoardFilters } from '@/domains/board/components/BoardFilters';
 import { useBoard } from '@/domains/board/hooks/useBoard';
 import { toBoardSearch, type BoardFilters as Filters } from '@/domains/board/utils/parsers';
 import { toColumns } from '@/domains/board/utils/transforms';
-import styles from '@/domains/board/components/Board.module.scss';
+import styles from './-BoardPage.module.scss';
 
 export function BoardPage() {
   const { t } = useLingui();

@@ -5,7 +5,7 @@ import type { GapRow as Entry } from '@/domains/gaps/utils/transforms';
 import { Meta } from '@/shared/components/Meta/Meta';
 import { Row } from '@/shared/components/Row/Row';
 import { Text } from '@/shared/components/Text/Text';
-import styles from './Gaps.module.scss';
+import styles from './GapRow.module.scss';
 
 export function GapRow({ row }: { row: Entry }) {
   const { t } = useLingui();

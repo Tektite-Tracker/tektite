@@ -1,0 +1,15 @@
+.feed {
+  display: grid;
+  gap: var(--tektite-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-anchor: auto;
+}
+
+.more {
+  display: grid;
+  justify-items: start;
+  gap: var(--tektite-space-2);
+  margin-top: var(--tektite-space-4);
+}
