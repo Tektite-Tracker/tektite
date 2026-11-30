@@ -5,6 +5,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
+import { earlyReturn } from './eslint-rules/early-return.js';
 import { layout } from './eslint-rules/layout.js';
 
 const restrict = (patterns, message) => ({ 'no-restricted-imports': ['error', { patterns: [{ group: patterns, message }] }] });
@@ -18,9 +19,15 @@ export default tseslint.config(
   {
     files: ['**/*.{ts,tsx}'],
     languageOptions: { globals: globals.browser },
+    settings: {
+      'import/extensions': ['.ts', '.tsx'],
+      'import/parsers': { '@typescript-eslint/parser': ['.ts', '.tsx'] },
+      'import/resolver': { typescript: { project: './tsconfig.json' } },
+    },
     plugins: { import: importPlugin, 'react-hooks': reactHooks, 'react-refresh': reactRefresh },
     rules: {
       ...reactHooks.configs.recommended.rules,
+      'import/no-cycle': 'error',
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
       quotes: ['error', 'single', { avoidEscape: true }],
       'import/order': [
@@ -39,8 +46,8 @@ export default tseslint.config(
   },
   {
     files: ['**/*.{ts,tsx}'],
-    plugins: { tektite: { rules: { layout } } },
-    rules: { 'tektite/layout': 'error' },
+    plugins: { tektite: { rules: { layout, 'early-return': earlyReturn } } },
+    rules: { 'tektite/layout': 'error', 'tektite/early-return': 'error' },
   },
   {
     files: ['src/shared/**/*.{ts,tsx}'],
@@ -48,6 +55,6 @@ export default tseslint.config(
   },
   {
     files: ['src/domains/**/*.{ts,tsx}'],
-    rules: restrict(['@/routes/**', '**/routes/**', '../../*'], 'a domain imports only shared and itself: no routes, and use the @ alias instead of going up two folders'),
+    rules: restrict(['@/routes/**', '**/routes/**', '../../*'], 'a domain imports shared and other domains, never routes, and uses the @ alias instead of going up two folders'),
   },
 );

@@ -2,24 +2,18 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { Link } from '@tanstack/react-router';
 import type { ShowDoc } from '@/shared/api/generated/types.gen';
 import { Button } from '@/shared/components/Button/Button';
-import { GateList } from '@/shared/components/GateList/GateList';
+import { GateList } from '@/domains/nodes/components/GateList';
 import { Properties } from '@/shared/components/Properties/Properties';
-import { useNow } from '@/shared/time/useNow';
+import { useNow } from '@/shared/hooks/useNow';
 import { formatTimeLeft } from '@/shared/utils/formatters';
-import type { Gate } from '@/shared/utils/parsers';
+import type { Gate } from '@/domains/nodes/utils/parsers';
 import styles from './Node.module.scss';
 
 type Props = { doc: ShowDoc; gates: readonly Gate[] };
 
 const secondMs = 1000;
 
-const copy = (text: string) => {
-  try {
-    void navigator.clipboard.writeText(text);
-  } catch {
-    return;
-  }
-};
+const copy = (text: string) => void navigator.clipboard?.writeText(text).catch(() => undefined);
 
 function MissingLink({ target }: { target: string }) {
   const { t } = useLingui();

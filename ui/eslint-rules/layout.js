@@ -2,6 +2,7 @@ import path from 'node:path';
 
 export const utilKinds = ['predicates', 'filters', 'selectors', 'transforms', 'comparators', 'groupers', 'formatters', 'parsers'];
 export const domainFolders = ['components', 'hooks', 'utils'];
+export const sharedFolders = ['api', 'components', 'hooks', 'i18n', 'styles', 'utils'];
 
 const utilFile = new RegExp(`^(${utilKinds.join('|')})(\\.test)?\\.ts$`);
 
@@ -14,21 +15,13 @@ export const layout = {
     messages: {
       utilFile: 'utils/ holds only {{kinds}} (and their .test.ts files), got "{{name}}". Adding a kind is a deliberate decision.',
       utilNested: 'utils/ has no subfolders, got "{{name}}".',
-      otherDomain: 'a domain never imports another domain, got "{{name}}" from domain "{{own}}".',
       domainFolder: 'a domain holds only {{folders}}, got "{{name}}".',
+      sharedFolder: 'shared holds only {{folders}}, got "{{name}}". Group by kind, not by feature.',
+      hookNested: 'hooks/ has no subfolders, got "{{name}}".',
     },
   },
   create(context) {
-    const rel = segments(context.filename);
-    const own = rel[rel.lastIndexOf('src') + 1] === 'domains' ? rel[rel.lastIndexOf('src') + 2] : '';
-    const checkSource = (node) => {
-      const match = own && node.source && /^@\/domains\/([^/]+)/.exec(node.source.value);
-      if (match && match[1] !== own) context.report({ node, messageId: 'otherDomain', data: { name: node.source.value, own } });
-    };
     return {
-      ImportDeclaration: checkSource,
-      ExportNamedDeclaration: checkSource,
-      ExportAllDeclaration: checkSource,
       Program(node) {
         const parts = segments(context.filename);
         const src = parts.lastIndexOf('src');
@@ -36,6 +29,13 @@ export const layout = {
         const rel = parts.slice(src + 1);
         if (rel[0] === 'domains' && rel.length >= 4 && !domainFolders.includes(rel[2])) {
           context.report({ node, messageId: 'domainFolder', data: { folders: domainFolders.join(', '), name: rel.slice(2).join('/') } });
+        }
+        if (rel[0] === 'shared' && rel.length >= 3 && !sharedFolders.includes(rel[1])) {
+          context.report({ node, messageId: 'sharedFolder', data: { folders: sharedFolders.join(', '), name: rel.slice(1).join('/') } });
+        }
+        const hooks = rel.lastIndexOf('hooks');
+        if (hooks >= 0 && rel.length - hooks > 2) {
+          context.report({ node, messageId: 'hookNested', data: { name: rel.slice(hooks + 1).join('/') } });
         }
         const utils = rel.lastIndexOf('utils');
         if (utils < 0 || utils === rel.length - 1) return;

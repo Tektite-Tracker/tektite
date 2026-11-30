@@ -11,7 +11,7 @@ import { InboxDetail } from '@/domains/inbox/components/InboxDetail';
 import { InboxFilters } from '@/domains/inbox/components/InboxFilters';
 import { InboxRow } from '@/domains/inbox/components/InboxRow';
 import { useInbox } from '@/domains/inbox/hooks/useInbox';
-import { useNow } from '@/shared/time/useNow';
+import { useNow } from '@/shared/hooks/useNow';
 import { toInboxSearch, type InboxFilters as Filters } from '@/domains/inbox/utils/parsers';
 import { refOfKey, type Need } from '@/domains/inbox/utils/transforms';
 
@@ -30,10 +30,7 @@ export function InboxPage() {
   const selectedRow = groups.flatMap((group) => group.items).find((row) => row.key === selected);
   const filterBar = <InboxFilters filters={filters} onChange={(next) => void navigate({ to: '/inbox', search: toInboxSearch(next), replace: true })} />;
 
-  if (inbox.error) return <ErrorState error={inbox.error} onRetry={inbox.refetch} />;
-  if (inbox.isPending) return <SkeletonRows />;
-
-  return (
+  const content = (
     <>
       <VisuallyHidden>
         <h1>{t`Inbox`}</h1>
@@ -61,4 +58,6 @@ export function InboxPage() {
       )}
     </>
   );
+
+  return inbox.error ? <ErrorState error={inbox.error} onRetry={inbox.refetch} /> : inbox.isPending ? <SkeletonRows /> : content;
 }

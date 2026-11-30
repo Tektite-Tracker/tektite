@@ -7,7 +7,7 @@ import { ErrorState } from '@/shared/components/ErrorState/ErrorState';
 import { List } from '@/shared/components/List/List';
 import { MasterDetail } from '@/shared/components/MasterDetail/MasterDetail';
 import { SkeletonRows } from '@/shared/components/Skeleton/Skeleton';
-import { useNow } from '@/shared/time/useNow';
+import { useNow } from '@/shared/hooks/useNow';
 import { MyWorkDetail } from '@/domains/my-work/components/MyWorkDetail';
 import { MyWorkRow } from '@/domains/my-work/components/MyWorkRow';
 import { useMyWork } from '@/domains/my-work/hooks/useMyWork';
@@ -27,10 +27,7 @@ export function MyWorkPage() {
   const groups = work.groups.map((group) => ({ id: group.id, label: labels[group.id], items: group.items }));
   const selectedRow = groups.flatMap((group) => group.items).find((row) => row.key === selected);
 
-  if (work.error) return <ErrorState error={work.error} onRetry={work.refetch} />;
-  if (work.isPending) return <SkeletonRows />;
-
-  return (
+  const content = (
     <>
       <VisuallyHidden>
         <h1>{t`My work`}</h1>
@@ -58,4 +55,6 @@ export function MyWorkPage() {
       ) : null}
     </>
   );
+
+  return work.error ? <ErrorState error={work.error} onRetry={work.refetch} /> : work.isPending ? <SkeletonRows /> : content;
 }

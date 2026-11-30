@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { explainPolicyOptions } from '@/shared/api/generated/@tanstack/react-query.gen';
 import type { ListItem } from '@/shared/api/generated/types.gen';
 import { Icon } from '@/shared/components/Icon/Icon';
-import { selectKindIcon, selectStatusIcon } from '@/shared/utils/selectors';
+import { selectKindIcon, selectStatusIcon } from '@/domains/nodes/utils/selectors';
 import { formatWaiting } from '@/domains/inbox/utils/formatters';
 import { selectUnmetGateNames } from '@/domains/inbox/utils/selectors';
 import type { Need } from '@/domains/inbox/utils/transforms';

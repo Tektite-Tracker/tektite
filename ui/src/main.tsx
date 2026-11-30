@@ -3,9 +3,9 @@ import { createRouter, RouterProvider } from '@tanstack/react-router';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { routeTree } from '@/routeTree.gen';
-import { I18nProvider } from '@/shared/i18n/I18nProvider';
-import { createQueryClient } from '@/shared/query/queryClient';
-import { loadSettings } from '@/shared/settings/settingsStore';
+import { I18nProvider } from '@/shared/components/I18nProvider/I18nProvider';
+import { createQueryClient } from '@/shared/api/queryClient';
+import { loadSettings } from '@/domains/shell/hooks/useSettings';
 import '@/shared/styles/global.scss';
 
 declare module '@tanstack/react-router' {

@@ -1,21 +1,28 @@
-export type InboxFilters = { kind?: string; label?: string[]; under?: string };
+import * as z from 'zod';
 
-const kinds = ['spec', 'plan', 'ticket', 'gap', 'evidence', 'decision'];
+const kinds = ['spec', 'plan', 'ticket', 'gap', 'evidence', 'decision'] as const;
 
-const text = (value: unknown) => (typeof value === 'string' && value.trim() !== '' ? value.trim() : undefined);
+const text = z.string().trim().min(1);
 
-export const parseInboxSearch = (search: Record<string, unknown>): InboxFilters => {
-  const kind = text(search.kind);
-  const labels = (text(search.label) ?? '')
-    .split(',')
-    .map((label) => label.trim())
-    .filter(Boolean);
-  return {
-    ...(kind && kinds.includes(kind) ? { kind } : {}),
-    ...(labels.length > 0 ? { label: labels } : {}),
-    ...(text(search.under) ? { under: text(search.under) } : {}),
-  };
-};
+const csv = z
+  .string()
+  .transform((value) =>
+    value
+      .split(',')
+      .map((item) => item.trim())
+      .filter(Boolean),
+  )
+  .transform((items) => (items.length > 0 ? items : undefined));
+
+const inboxSearchSchema = z.object({
+  kind: z.enum(kinds).optional().catch(undefined),
+  label: csv.optional().catch(undefined),
+  under: text.optional().catch(undefined),
+});
+
+export type InboxFilters = z.infer<typeof inboxSearchSchema>;
+
+export const parseInboxSearch = (search: Record<string, unknown>): InboxFilters => inboxSearchSchema.parse(search);
 
 export const toInboxSearch = (filters: InboxFilters): Record<string, string | undefined> => ({
   kind: filters.kind,

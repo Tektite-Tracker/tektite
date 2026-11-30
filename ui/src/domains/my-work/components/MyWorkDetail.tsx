@@ -1,11 +1,12 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useState, type FormEvent } from 'react';
+import { ActionError } from '@/domains/nodes/components/ActionError';
 import { Button } from '@/shared/components/Button/Button';
 import { Dialog, DialogTitle } from '@/shared/components/Dialog/Dialog';
-import { ErrorState } from '@/shared/components/ErrorState/ErrorState';
 import { Properties } from '@/shared/components/Properties/Properties';
 import { TextField } from '@/shared/components/TextField/TextField';
-import { useSession } from '@/shared/connection/useSession';
+import { useSession } from '@/shared/hooks/useSession';
+import { parseRequiredText } from '@/shared/utils/parsers';
 import { useWorkActions } from '@/domains/my-work/hooks/useWorkActions';
 import { formatUntil } from '@/shared/utils/formatters';
 import { isLeaseLive } from '@/domains/my-work/utils/predicates';
@@ -23,7 +24,8 @@ export function MyWorkDetail({ row, now }: { row: WorkRow; now: number }) {
 
   const live = isLeaseLive({ holder: row.holder, expires_at: row.expiresAt }, now);
   const heldByOther = live && row.holder !== session.actor;
-  const reasonMissing = reason.trim() === '';
+  const validReason = parseRequiredText(reason);
+  const reasonMissing = validReason === null;
   const holder = row.holder;
   const title = row.title;
   const until = formatUntil(row.expiresAt);
@@ -32,20 +34,21 @@ export function MyWorkDetail({ row, now }: { row: WorkRow; now: number }) {
   const claim = () => {
     if (heldByOther) {
       setBlocked(true);
-      return;
+    } else {
+      actions.claim();
     }
-    actions.claim();
   };
 
   const submitRelease = (event: FormEvent) => {
     event.preventDefault();
     setSubmitted(true);
-    if (reasonMissing) return;
-    actions.forceRelease(reason.trim(), () => {
-      setReleaseOpen(false);
-      setReason('');
-      setSubmitted(false);
-    });
+    if (validReason !== null) {
+      actions.forceRelease(validReason, () => {
+        setReleaseOpen(false);
+        setReason('');
+        setSubmitted(false);
+      });
+    }
   };
 
   return (
@@ -70,7 +73,7 @@ export function MyWorkDetail({ row, now }: { row: WorkRow; now: number }) {
             <Trans>Held by {holder} until {until}</Trans>
           </p>
         ) : null}
-        {actions.claimError ? <ErrorState error={actions.claimError} /> : null}
+        {actions.claimError ? <ActionError error={actions.claimError} /> : null}
         {heldByOther ? (
           <>
             <Button isDisabled={!session.isHuman} onPress={() => setReleaseOpen(true)}>
@@ -87,7 +90,7 @@ export function MyWorkDetail({ row, now }: { row: WorkRow; now: number }) {
             <Trans>Release {title} from {holder}?</Trans>
           </p>
           <TextField label={t`Reason`} value={reason} onChange={setReason} error={submitted && reasonMissing ? t`A reason is required` : undefined} autoFocus />
-          {actions.releaseError ? <ErrorState error={actions.releaseError} /> : null}
+          {actions.releaseError ? <ActionError error={actions.releaseError} /> : null}
           <Button type="submit" isDisabled={actions.releasing}>
             <Trans>Release the lease</Trans>
           </Button>

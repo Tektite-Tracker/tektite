@@ -1,3 +1,5 @@
+import type { IconName } from '@/shared/components/Icon/icons';
+
 export const statusOrder = ['active', 'review', 'blocked', 'open', 'done', 'dropped'] as const;
 export const closedStatuses: readonly string[] = ['done', 'dropped'];
 export const otherGroup = 'other';
@@ -12,3 +14,8 @@ export const selectPriorityRank = (priority: unknown): number => {
 };
 
 export const selectGroupId = (status: string): string => ((statusOrder as readonly string[]).includes(status) ? status : otherGroup);
+
+const known = (value: string, names: readonly string[], fallback: IconName): IconName =>
+  names.includes(value) ? (`priority-${value}` as IconName) : fallback;
+
+export const selectPriorityIcon = (priority: string): IconName => known(priority, priorityOrder, 'priority-medium');

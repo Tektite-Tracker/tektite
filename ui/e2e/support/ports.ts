@@ -13,14 +13,14 @@ export const freePort = () =>
 
 export const waitFor = async (url: string, timeoutMs = 60_000) => {
   const deadline = Date.now() + timeoutMs;
-  while (Date.now() < deadline) {
+  let ready = false;
+  while (!ready && Date.now() < deadline) {
     try {
-      const response = await fetch(url);
-      if (response.ok) return;
+      ready = (await fetch(url)).ok;
     } catch {
       // why: the server is still starting, so a refused connection means try again
     }
-    await new Promise((resolve) => setTimeout(resolve, 250));
+    if (!ready) await new Promise((resolve) => setTimeout(resolve, 250));
   }
-  throw new Error(`${url} did not become ready within ${timeoutMs}ms`);
+  if (!ready) throw new Error(`${url} did not become ready within ${timeoutMs}ms`);
 };

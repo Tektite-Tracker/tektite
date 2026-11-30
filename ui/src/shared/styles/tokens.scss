@@ -3,40 +3,40 @@
 :root {
   @include themes.light-colors;
 
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 3rem;
-  --space-8: 4rem;
-  --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', menlo, monospace;
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-md: 1rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.5rem;
-  --text-2xl: 2rem;
-  --leading-tight: 1.25;
-  --leading-normal: 1.5;
-  --weight-regular: 400;
-  --weight-medium: 500;
-  --weight-bold: 600;
-  --radius-sm: 0.25rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --radius-full: 9999px;
-  --icon-sm: 1rem;
-  --icon-md: 1.25rem;
-  --icon-lg: 1.5rem;
-  --z-base: 0;
-  --z-sticky: 100;
-  --z-dropdown: 200;
-  --z-overlay: 300;
-  --z-modal: 400;
-  --z-tooltip: 500;
+  --tektite-space-1: 0.25rem;
+  --tektite-space-2: 0.5rem;
+  --tektite-space-3: 0.75rem;
+  --tektite-space-4: 1rem;
+  --tektite-space-5: 1.5rem;
+  --tektite-space-6: 2rem;
+  --tektite-space-7: 3rem;
+  --tektite-space-8: 4rem;
+  --tektite-font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --tektite-font-mono: ui-monospace, 'SF Mono', menlo, monospace;
+  --tektite-text-xs: 0.75rem;
+  --tektite-text-sm: 0.875rem;
+  --tektite-text-md: 1rem;
+  --tektite-text-lg: 1.25rem;
+  --tektite-text-xl: 1.5rem;
+  --tektite-text-2xl: 2rem;
+  --tektite-leading-tight: 1.25;
+  --tektite-leading-normal: 1.5;
+  --tektite-weight-regular: 400;
+  --tektite-weight-medium: 500;
+  --tektite-weight-bold: 600;
+  --tektite-radius-sm: 0.25rem;
+  --tektite-radius-md: 0.5rem;
+  --tektite-radius-lg: 0.75rem;
+  --tektite-radius-full: 9999px;
+  --tektite-icon-sm: 1rem;
+  --tektite-icon-md: 1.25rem;
+  --tektite-icon-lg: 1.5rem;
+  --tektite-z-base: 0;
+  --tektite-z-sticky: 100;
+  --tektite-z-dropdown: 200;
+  --tektite-z-overlay: 300;
+  --tektite-z-modal: 400;
+  --tektite-z-tooltip: 500;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -50,8 +50,8 @@
 }
 
 :root[data-density='compact'] {
-  --space-2: 0.375rem;
-  --space-3: 0.5rem;
-  --space-4: 0.75rem;
-  --space-5: 1rem;
+  --tektite-space-2: 0.375rem;
+  --tektite-space-3: 0.5rem;
+  --tektite-space-4: 0.75rem;
+  --tektite-space-5: 1rem;
 }

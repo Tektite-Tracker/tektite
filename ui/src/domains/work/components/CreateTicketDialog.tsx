@@ -1,9 +1,10 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useState, type FormEvent } from 'react';
+import { ActionError } from '@/domains/nodes/components/ActionError';
 import { Button } from '@/shared/components/Button/Button';
 import { Dialog, DialogTitle } from '@/shared/components/Dialog/Dialog';
-import { ErrorState } from '@/shared/components/ErrorState/ErrorState';
 import { TextField } from '@/shared/components/TextField/TextField';
+import { parseRequiredText } from '@/shared/utils/parsers';
 import styles from './Work.module.scss';
 
 type Props = {
@@ -19,17 +20,19 @@ export function CreateTicketDialog({ open, onOpenChange, parent, creating, error
   const { t } = useLingui();
   const [title, setTitle] = useState('');
   const [submitted, setSubmitted] = useState(false);
-  const missing = title.trim() === '';
+  const validTitle = parseRequiredText(title);
+  const missing = validTitle === null;
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
     setSubmitted(true);
-    if (missing) return;
-    onCreate(title.trim(), parent, () => {
-      onOpenChange(false);
-      setTitle('');
-      setSubmitted(false);
-    });
+    if (validTitle !== null) {
+      onCreate(validTitle, parent, () => {
+        onOpenChange(false);
+        setTitle('');
+        setSubmitted(false);
+      });
+    }
   };
 
   return (
@@ -42,7 +45,7 @@ export function CreateTicketDialog({ open, onOpenChange, parent, creating, error
           </p>
         ) : null}
         <TextField label={t`Title`} value={title} onChange={setTitle} error={submitted && missing ? t`A title is required` : undefined} autoFocus />
-        {error ? <ErrorState error={error} /> : null}
+        {error ? <ActionError error={error} /> : null}
         <Button type="submit" isDisabled={creating}>
           <Trans>Create ticket</Trans>
         </Button>

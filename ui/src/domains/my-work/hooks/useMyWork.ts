@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { listEventsOptions, listNodesOptions, nextNodesOptions } from '@/shared/api/generated/@tanstack/react-query.gen';
 import { parseApiError } from '@/shared/utils/parsers';
-import { useSession } from '@/shared/connection/useSession';
+import { useSession } from '@/shared/hooks/useSession';
 import { toWorkGroups, type WorkGroup } from '@/domains/my-work/utils/transforms';
 
 type MyWork = { groups: WorkGroup[]; isPending: boolean; error: unknown; refetch: () => void };

@@ -15,8 +15,9 @@ function Empty({ children }: { children: string }) {
 function EvidenceTab({ doc }: { doc: ShowDoc }) {
   const { t } = useLingui();
   const evidence = doc.evidence ?? [];
-  if (evidence.length === 0) return <Empty>{t`No evidence yet`}</Empty>;
-  return (
+  return evidence.length === 0 ? (
+    <Empty>{t`No evidence yet`}</Empty>
+  ) : (
     <ul className={styles.table}>
       {evidence.map((item) => {
         const code = formatExitCode(item.exit_code);
@@ -41,8 +42,9 @@ function GapsTab({ doc }: { doc: ShowDoc }) {
   const { t } = useLingui();
   const gaps = useQuery(listNodesOptions({ query: { under: doc.ref, kind: 'gap', superseded: true } }));
   const rows = selectGapRows(doc.open_items, gaps.data);
-  if (rows.length === 0) return <Empty>{t`No open items or gaps`}</Empty>;
-  return (
+  return rows.length === 0 ? (
+    <Empty>{t`No open items or gaps`}</Empty>
+  ) : (
     <ul className={styles.table}>
       {rows.map((row) => (
         <li key={row.key} className={styles.entry}>
@@ -64,8 +66,9 @@ function HistoryTab({ doc }: { doc: ShowDoc }) {
   const { t } = useLingui();
   const events = useQuery(listEventsOptions({ query: { ancestor: doc.ref, limit: 200 } }));
   const own = selectOwnEvents(events.data?.events, doc.ref);
-  if (own.length === 0) return <Empty>{t`No history yet`}</Empty>;
-  return (
+  return own.length === 0 ? (
+    <Empty>{t`No history yet`}</Empty>
+  ) : (
     <ol className={styles.table}>
       {own.map((event) => (
         <li key={event.id} className={styles.entry}>

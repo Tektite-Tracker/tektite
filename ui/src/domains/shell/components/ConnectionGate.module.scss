@@ -1,0 +1,15 @@
+.notice {
+  display: grid;
+  gap: var(--tektite-space-2);
+  max-width: 32rem;
+  padding: var(--tektite-space-4);
+}
+
+.heading {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.retry {
+  justify-self: start;
+}

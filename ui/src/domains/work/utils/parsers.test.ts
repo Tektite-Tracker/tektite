@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { hasFilters, parseWorkSearch, toWorkSearch } from './parsers';
+import { hasFilters, parseWorkSearch, toWorkSearch, type WorkFilters } from './parsers';
 
 describe('parseWorkSearch', () => {
   it('Filtering by status, priority, kind and label', () => {
@@ -8,7 +8,7 @@ describe('parseWorkSearch', () => {
   });
 
   it('Filters survive a reload', () => {
-    const filters = { status: 'open', priority: ['high'], blocked: true, archived: true, under: 'plan-1' };
+    const filters: WorkFilters = { status: 'open', priority: ['high'], blocked: true, archived: true, under: 'plan-1' };
     expect(parseWorkSearch(toWorkSearch(filters) as Record<string, unknown>)).toEqual(filters);
     expect(parseWorkSearch({ blocked: 'true', superseded: 'true' })).toEqual({ blocked: true, superseded: true });
   });

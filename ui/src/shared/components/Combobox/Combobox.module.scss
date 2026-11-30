@@ -2,21 +2,21 @@
 
 .combobox {
   display: grid;
-  gap: var(--space-1);
+  gap: var(--tektite-space-1);
 }
 
 .label {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
+  color: var(--tektite-color-text-muted);
+  font-size: var(--tektite-text-sm);
 }
 
 .input {
   min-height: 2.5rem;
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-md);
-  background: var(--color-surface-raised);
-  color: var(--color-text);
+  padding: var(--tektite-space-2) var(--tektite-space-3);
+  border: 1px solid var(--tektite-color-border-strong);
+  border-radius: var(--tektite-radius-md);
+  background: var(--tektite-color-surface-raised);
+  color: var(--tektite-color-text);
   font: inherit;
 
   &[data-focused] {

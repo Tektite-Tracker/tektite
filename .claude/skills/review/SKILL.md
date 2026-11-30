@@ -28,6 +28,12 @@ Scope is the argument (a path or a diff such as `main...HEAD`), else the whole r
 - **Security.** Anything built from untrusted input (refs, frontmatter, imported files, flags): path confinement, size and depth limits, failures as diagnostics rather than panics, command execution, file permissions.
 - **Performance.** Repeated loads of the same data, quadratic scans, work that scales badly with large stores or imports. Measure before changing a hot path.
 
+## UI lens (when the scope includes `ui/`)
+
+Read `ui/AGENTS.md` too.
+
+- **No state in `data-*` attributes.** Our own components must not hold or pass state through `data-*` attributes (`data-open`, `data-active`, `data-variant`, `data-state` and the like), neither to style from SCSS nor to read from JS or tests. Express state with props and typed variants mapped to SCSS module classes. The one exception is styling against the `data-*` attributes React Aria Components sets itself (`data-pressed`, `data-focused`, `data-selected`, ...), which is reported only if our code also sets or reads them by hand. Test hooks use roles, labels and text, not `data-testid`, unless nothing accessible fits.
+
 ## Output
 
 Findings first, ranked, then stop.

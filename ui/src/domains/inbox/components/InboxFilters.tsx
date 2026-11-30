@@ -12,7 +12,7 @@ export function InboxFilters({ filters, onChange }: Props) {
   const { t } = useLingui();
   return (
     <form className={styles.filters} role="search" aria-label={t`Filters`} onSubmit={(event) => event.preventDefault()}>
-      <RadioGroup label={t`Kind`} value={filters.kind ?? all} onChange={(kind) => onChange({ ...filters, kind: kind === all ? undefined : kind })}>
+      <RadioGroup label={t`Kind`} value={filters.kind ?? all} onChange={(kind) => onChange({ ...filters, kind: kind === all ? undefined : (kind as Filters['kind']) })}>
         <Radio value={all}>{t`All`}</Radio>
         <Radio value="plan">{t`Plan`}</Radio>
         <Radio value="ticket">{t`Ticket`}</Radio>

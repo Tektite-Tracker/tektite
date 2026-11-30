@@ -1,3 +1,5 @@
+import type { IconName } from '@/shared/components/Icon/icons';
+
 type OpenItem = { block: string; closed: boolean; text: string; evidence?: string };
 type GapNode = { ref: string; title: string; status: string };
 
@@ -9,3 +11,14 @@ export const selectGapRows = (items: ReadonlyArray<OpenItem> | null | undefined,
 ];
 
 export const selectOwnEvents = <T extends { ref: string }>(events: ReadonlyArray<T> | null | undefined, ref: string): T[] => (events ?? []).filter((event) => event.ref === ref);
+
+const known = (prefix: string, value: string, names: readonly string[], fallback: IconName): IconName =>
+  names.includes(value) ? (`${prefix}-${value}` as IconName) : fallback;
+
+export const selectStatusIcon = (status: string): IconName =>
+  known('status', status, ['open', 'active', 'blocked', 'review', 'done', 'dropped'], 'status-open');
+
+export const selectKindIcon = (kind: string): IconName =>
+  known('kind', kind, ['spec', 'plan', 'ticket', 'gap', 'evidence', 'decision'], 'kind-ticket');
+
+export const selectLeaseIcon = (claimed: boolean): IconName => (claimed ? 'lease-claimed' : 'lease-free');

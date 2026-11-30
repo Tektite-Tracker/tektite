@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { selectGapRows, selectOwnEvents } from './selectors';
+import { selectGapRows, selectKindIcon, selectLeaseIcon, selectOwnEvents, selectStatusIcon } from './selectors';
 
 describe('selectGapRows', () => {
   it('Gaps tab', () => {
@@ -14,5 +14,19 @@ describe('selectOwnEvents', () => {
   it('History tab', () => {
     expect(selectOwnEvents([{ ref: 'a', id: 1 }, { ref: 'b', id: 2 }, { ref: 'a', id: 3 }], 'a').map((event) => event.id)).toEqual([1, 3]);
     expect(selectOwnEvents(null, 'a')).toEqual([]);
+  });
+});
+
+describe('icon selectors', () => {
+  it('picks an icon for every status, kind and lease state', () => {
+    expect(selectStatusIcon('review')).toBe('status-review');
+    expect(selectKindIcon('decision')).toBe('kind-decision');
+    expect(selectLeaseIcon(true)).toBe('lease-claimed');
+    expect(selectLeaseIcon(false)).toBe('lease-free');
+  });
+
+  it('falls back for values the server adds later', () => {
+    expect(selectStatusIcon('paused')).toBe('status-open');
+    expect(selectKindIcon('epic')).toBe('kind-ticket');
   });
 });

@@ -7,7 +7,7 @@ import { ErrorState } from '@/shared/components/ErrorState/ErrorState';
 import { List } from '@/shared/components/List/List';
 import { MasterDetail } from '@/shared/components/MasterDetail/MasterDetail';
 import { SkeletonRows } from '@/shared/components/Skeleton/Skeleton';
-import { useNow } from '@/shared/time/useNow';
+import { useNow } from '@/shared/hooks/useNow';
 import { CreateTicketDialog } from '@/domains/work/components/CreateTicketDialog';
 import { WorkDetail } from '@/domains/work/components/WorkDetail';
 import { WorkFilters } from '@/domains/work/components/WorkFilters';

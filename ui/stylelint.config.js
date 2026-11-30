@@ -8,6 +8,7 @@ export default {
   ignoreFiles: ['dist/**', 'node_modules/**', 'src/shared/api/generated/**'],
   rules: {
     'selector-class-pattern': ['^[a-z][a-zA-Z0-9]*$', { message: 'Class names in modules are camelCase' }],
+    'custom-property-pattern': ['^(tektite-.+|trigger-width)$', { message: 'Custom properties start with tektite- (react-aria injects trigger-width)' }],
     'selector-max-id': 0,
     'declaration-no-important': true,
     'max-nesting-depth': [3, { ignoreAtRules: ['include', 'media'] }],

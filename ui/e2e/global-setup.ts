@@ -9,11 +9,12 @@ const uiDir = join(dirname(fileURLToPath(import.meta.url)), '..');
 const repoDir = join(uiDir, '..');
 
 const stop = (child: ChildProcess) => {
-  if (child.pid === undefined || child.exitCode !== null) return;
-  try {
-    process.kill(-child.pid, 'SIGTERM');
-  } catch {
-    child.kill('SIGTERM');
+  if (child.pid !== undefined && child.exitCode === null) {
+    try {
+      process.kill(-child.pid, 'SIGTERM');
+    } catch {
+      child.kill('SIGTERM');
+    }
   }
 };
 

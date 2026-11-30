@@ -2,7 +2,7 @@ import { useMemo, type ReactNode } from 'react';
 import { Heading } from 'react-aria-components';
 import { Button } from '@/shared/components/Button/Button';
 import { ListBox, ListBoxItem } from '@/shared/components/ListBox/ListBox';
-import { useListShortcuts } from './useListShortcuts';
+import { useListShortcuts } from '@/shared/hooks/useListShortcuts';
 import styles from './List.module.scss';
 
 export type ListGroup<T extends { key: string }> = {

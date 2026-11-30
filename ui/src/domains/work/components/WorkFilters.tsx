@@ -19,7 +19,7 @@ export function WorkFilters({ filters, onChange }: Props) {
 
   return (
     <form className={styles.filters} role="search" aria-label={t`Filters`} onSubmit={(event) => event.preventDefault()}>
-      <RadioGroup label={t`Status`} value={filters.status ?? all} onChange={(status) => onChange({ ...filters, status: status === all ? undefined : status })}>
+      <RadioGroup label={t`Status`} value={filters.status ?? all} onChange={(status) => onChange({ ...filters, status: status === all ? undefined : (status as Filters['status']) })}>
         <Radio value={all}>{t`All`}</Radio>
         {statusOrder.map((status) => (
           <Radio key={status} value={status}>
@@ -27,7 +27,7 @@ export function WorkFilters({ filters, onChange }: Props) {
           </Radio>
         ))}
       </RadioGroup>
-      <RadioGroup label={t`Kind`} value={filters.kind ?? all} onChange={(kind) => onChange({ ...filters, kind: kind === all ? undefined : kind })}>
+      <RadioGroup label={t`Kind`} value={filters.kind ?? all} onChange={(kind) => onChange({ ...filters, kind: kind === all ? undefined : (kind as Filters['kind']) })}>
         <Radio value={all}>{t`All`}</Radio>
         {kinds.map((kind) => (
           <Radio key={kind} value={kind}>
@@ -35,7 +35,7 @@ export function WorkFilters({ filters, onChange }: Props) {
           </Radio>
         ))}
       </RadioGroup>
-      <CheckboxGroup label={t`Priority`} value={filters.priority ?? []} onChange={(priority) => onChange({ ...filters, priority })}>
+      <CheckboxGroup label={t`Priority`} value={filters.priority ?? []} onChange={(priority) => onChange({ ...filters, priority: priority as Filters['priority'] })}>
         {priorities.map((priority) => (
           <Checkbox key={priority} value={priority}>
             {priority}

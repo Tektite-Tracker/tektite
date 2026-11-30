@@ -1,0 +1,29 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tektite-space-1) var(--tektite-space-4);
+  color: var(--tektite-color-text-muted);
+  font-size: var(--tektite-text-xs);
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tektite-space-1);
+
+  &[data-state]::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--tektite-color-text-muted);
+  }
+
+  &[data-state='ok']::before {
+    background: var(--tektite-color-success);
+  }
+
+  &[data-state='warn']::before {
+    background: var(--tektite-color-warning);
+  }
+}

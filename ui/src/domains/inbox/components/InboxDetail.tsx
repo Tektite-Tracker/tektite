@@ -2,13 +2,16 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { useState, type FormEvent } from 'react';
 import { explainPolicyOptions, showNodeOptions } from '@/shared/api/generated/@tanstack/react-query.gen';
+import type { ShowDoc } from '@/shared/api/generated/types.gen';
+import { ActionError } from '@/domains/nodes/components/ActionError';
 import { Button } from '@/shared/components/Button/Button';
 import { Dialog, DialogTitle } from '@/shared/components/Dialog/Dialog';
 import { ErrorState } from '@/shared/components/ErrorState/ErrorState';
 import { Properties } from '@/shared/components/Properties/Properties';
 import { SkeletonBlock } from '@/shared/components/Skeleton/Skeleton';
 import { TextField } from '@/shared/components/TextField/TextField';
-import { useSession } from '@/shared/connection/useSession';
+import { useSession } from '@/shared/hooks/useSession';
+import { parseRequiredText } from '@/shared/utils/parsers';
 import { useInboxActions } from '@/domains/inbox/hooks/useInboxActions';
 import type { Need } from '@/domains/inbox/utils/transforms';
 import styles from './Inbox.module.scss';
@@ -16,8 +19,19 @@ import styles from './Inbox.module.scss';
 type Props = { nodeRef: string; need: Need };
 
 export function InboxDetail({ nodeRef, need }: Props) {
-  const { t } = useLingui();
   const node = useQuery(showNodeOptions({ path: { ref: nodeRef } }));
+
+  return node.isError ? (
+    <ErrorState error={node.error} onRetry={() => void node.refetch()} />
+  ) : node.data ? (
+    <InboxDetailBody nodeRef={nodeRef} need={need} doc={node.data} />
+  ) : (
+    <SkeletonBlock />
+  );
+}
+
+function InboxDetailBody({ nodeRef, need, doc }: Props & { doc: ShowDoc }) {
+  const { t } = useLingui();
   const policy = useQuery(explainPolicyOptions({ path: { ref: nodeRef } }));
   const session = useSession();
   const actions = useInboxActions(nodeRef);
@@ -25,25 +39,23 @@ export function InboxDetail({ nodeRef, need }: Props) {
   const [reason, setReason] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
-  if (node.isError) return <ErrorState error={node.error} onRetry={() => void node.refetch()} />;
-  if (!node.data) return <SkeletonBlock />;
-
-  const doc = node.data;
   const latest = (doc.evidence ?? []).at(-1);
   const gates = policy.data?.gates ?? [];
-  const reasonMissing = reason.trim() === '';
+  const validReason = parseRequiredText(reason);
+  const reasonMissing = validReason === null;
   const revision = doc.revision;
   const notHuman = t`Only a human session can do this`;
 
   const submitOverride = (event: FormEvent) => {
     event.preventDefault();
     setSubmitted(true);
-    if (reasonMissing) return;
-    actions.override(reason.trim(), () => {
-      setOverrideOpen(false);
-      setReason('');
-      setSubmitted(false);
-    });
+    if (validReason !== null) {
+      actions.override(validReason, () => {
+        setOverrideOpen(false);
+        setReason('');
+        setSubmitted(false);
+      });
+    }
   };
 
   return (
@@ -82,7 +94,7 @@ export function InboxDetail({ nodeRef, need }: Props) {
             {revision > 0 ? <Trans>Approve revision {revision}</Trans> : <Trans>Approve</Trans>}
           </Button>
           {!session.isHuman ? <p className={styles.muted}>{notHuman}</p> : null}
-          {actions.approveError ? <ErrorState error={actions.approveError} /> : null}
+          {actions.approveError ? <ActionError error={actions.approveError} /> : null}
         </div>
       ) : null}
       {need === 'override' ? (
@@ -97,7 +109,7 @@ export function InboxDetail({ nodeRef, need }: Props) {
         <DialogTitle>{t`Override the gate`}</DialogTitle>
         <form className={styles.overrideForm} onSubmit={submitOverride}>
           <TextField label={t`Reason`} value={reason} onChange={setReason} error={submitted && reasonMissing ? t`A reason is required` : undefined} autoFocus />
-          {actions.overrideError ? <ErrorState error={actions.overrideError} /> : null}
+          {actions.overrideError ? <ActionError error={actions.overrideError} /> : null}
           <Button type="submit" isDisabled={actions.overriding}>
             <Trans>Override and mark done</Trans>
           </Button>

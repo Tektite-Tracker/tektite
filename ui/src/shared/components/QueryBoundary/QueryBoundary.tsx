@@ -14,8 +14,13 @@ type Props<T> = {
 };
 
 export function QueryBoundary<T>({ query, loading = <SkeletonRows />, isEmpty, empty, children }: Props<T>) {
-  if (query.isError) return <ErrorState error={query.error} onRetry={() => void query.refetch()} />;
-  if (query.isPending || query.data === undefined) return loading;
-  if (isEmpty?.(query.data)) return <EmptyState {...empty} />;
-  return children(query.data);
+  return query.isError ? (
+    <ErrorState error={query.error} onRetry={() => void query.refetch()} />
+  ) : query.isPending || query.data === undefined ? (
+    loading
+  ) : isEmpty?.(query.data) ? (
+    <EmptyState {...empty} />
+  ) : (
+    children(query.data)
+  );
 }
