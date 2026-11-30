@@ -1,4 +1,4 @@
-import { useLingui } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { useNavigate, useSearch } from '@tanstack/react-router';
 import { useMemo, useState } from 'react';
 import { VisuallyHidden } from 'react-aria-components';
@@ -50,7 +50,7 @@ export function WorkPage() {
   return (
     <>
       <VisuallyHidden>
-        <h1>{t`Work`}</h1>
+        <h1><Trans>Work</Trans></h1>
       </VisuallyHidden>
       <CreateTicketDialog open={createOpen} onOpenChange={setCreateOpen} parent={filters.under} creating={actions.creating} error={actions.createError} onCreate={actions.createTicket} />
       <WorkFilters filters={filters} onChange={change} />

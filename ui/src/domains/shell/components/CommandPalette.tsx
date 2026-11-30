@@ -1,4 +1,4 @@
-import { useLingui } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { Autocomplete, Input, TextField } from 'react-aria-components';
 import { Dialog } from '@/shared/components/Dialog/Dialog';
 import { Icon } from '@/shared/components/Icon/Icon';
@@ -37,7 +37,7 @@ export function CommandPalette({ open, onOpenChange, query, onQueryChange, extra
         <TextField autoFocus aria-label={t`Search screens and nodes`} className={styles.field}>
           <Input className={styles.input} placeholder={t`Search screens and nodes`} />
         </TextField>
-        <ListBox aria-label={t`Results`} onAction={run} renderEmptyState={() => <p className={styles.empty}>{t`Nothing matches`}</p>}>
+        <ListBox aria-label={t`Results`} onAction={run} renderEmptyState={() => <p className={styles.empty}><Trans>Nothing matches</Trans></p>}>
           {results.map((command) => (
             <ListBoxItem key={command.id} id={command.id} textValue={command.label}>
               <span className={styles.row}>

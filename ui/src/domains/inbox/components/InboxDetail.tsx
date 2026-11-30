@@ -106,7 +106,7 @@ function InboxDetailBody({ nodeRef, need, doc }: Props & { doc: ShowDoc }) {
         </div>
       ) : null}
       <Dialog isOpen={overrideOpen} onOpenChange={setOverrideOpen} aria-label={t`Override the gate`}>
-        <DialogTitle>{t`Override the gate`}</DialogTitle>
+        <DialogTitle><Trans>Override the gate</Trans></DialogTitle>
         <form className={styles.overrideForm} onSubmit={submitOverride}>
           <TextField label={t`Reason`} value={reason} onChange={setReason} error={submitted && reasonMissing ? t`A reason is required` : undefined} autoFocus />
           {actions.overrideError ? <ActionError error={actions.overrideError} /> : null}

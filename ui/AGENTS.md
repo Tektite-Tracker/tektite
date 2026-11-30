@@ -30,7 +30,7 @@ No kind discriminators: do not model variants as a tagged union (`{ state: 'conn
 
 ## i18n
 
-Lingui with source locale `en` and locales `en` and `es`. `src/shared/i18n/` owns the setup (`i18n.ts`; `I18nProvider` is in `shared/components`) and the committed `.po` catalogs in `src/shared/i18n/locales/`; the app root activates `en` before rendering. Write user-facing strings with the Lingui macros (`Trans`, `useLingui`) and run `pnpm i18n:extract` to update the catalogs. There is no compile step: the Vite plugin loads the `.po` files directly and splits one chunk per locale. `pnpm i18n:check` extracts and fails if the catalogs changed, so commit the catalogs with the code that changed them; CI runs it.
+Lingui with source locale `en` and locales `en` and `es`. `src/shared/i18n/` owns the setup (`i18n.ts`; `I18nProvider` is in `shared/components`) and the committed `.po` catalogs in `src/shared/i18n/locales/`; the app root activates `en` before rendering. Write user-facing strings with the Lingui macros (`Trans`, `useLingui`): use `<Trans>` for text inside JSX and `t` only where a string is required (attributes, props, plain code) and run `pnpm i18n:extract` to update the catalogs. There is no compile step: the Vite plugin loads the `.po` files directly and splits one chunk per locale. `pnpm i18n:check` extracts and fails if the catalogs changed, so commit the catalogs with the code that changed them; CI runs it.
 
 ## API client
 

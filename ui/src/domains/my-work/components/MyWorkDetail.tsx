@@ -84,7 +84,7 @@ export function MyWorkDetail({ row, now }: { row: WorkRow; now: number }) {
         ) : null}
       </div>
       <Dialog isOpen={releaseOpen} onOpenChange={setReleaseOpen} aria-label={t`Force release`}>
-        <DialogTitle>{t`Force release`}</DialogTitle>
+        <DialogTitle><Trans>Force release</Trans></DialogTitle>
         <form className={styles.form} onSubmit={submitRelease}>
           <p>
             <Trans>Release {title} from {holder}?</Trans>

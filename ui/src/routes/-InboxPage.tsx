@@ -1,4 +1,4 @@
-import { useLingui } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { useNavigate, useSearch } from '@tanstack/react-router';
 import { useState } from 'react';
 import { VisuallyHidden } from 'react-aria-components';
@@ -33,7 +33,7 @@ export function InboxPage() {
   const content = (
     <>
       <VisuallyHidden>
-        <h1>{t`Inbox`}</h1>
+        <h1><Trans>Inbox</Trans></h1>
       </VisuallyHidden>
       {filterBar}
       {groups.length === 0 ? (

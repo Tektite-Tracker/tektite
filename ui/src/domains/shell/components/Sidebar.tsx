@@ -1,4 +1,4 @@
-import { useLingui } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { Link } from '@tanstack/react-router';
 import { Icon } from '@/shared/components/Icon/Icon';
 import { Button } from '@/shared/components/Button/Button';
@@ -38,7 +38,7 @@ export function Sidebar({ title, badges = {}, collapsed, onToggleCollapsed, onOp
       </ul>
       <Button onPress={onOpenSettings}>
         <Icon name="settings" />
-        <span className={styles.label}>{t`Settings`}</span>
+        <span className={styles.label}><Trans>Settings</Trans></span>
       </Button>
       <Button onPress={onToggleCollapsed} aria-expanded={!collapsed}>
         {toggleLabel}

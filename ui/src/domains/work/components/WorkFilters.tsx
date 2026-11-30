@@ -1,4 +1,4 @@
-import { useLingui } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { Button } from '@/shared/components/Button/Button';
 import { Checkbox, CheckboxGroup } from '@/shared/components/Checkbox/Checkbox';
 import { Radio, RadioGroup } from '@/shared/components/RadioGroup/RadioGroup';
@@ -20,7 +20,7 @@ export function WorkFilters({ filters, onChange }: Props) {
   return (
     <form className={styles.filters} role="search" aria-label={t`Filters`} onSubmit={(event) => event.preventDefault()}>
       <RadioGroup label={t`Status`} value={filters.status ?? all} onChange={(status) => onChange({ ...filters, status: status === all ? undefined : (status as Filters['status']) })}>
-        <Radio value={all}>{t`All`}</Radio>
+        <Radio value={all}><Trans>All</Trans></Radio>
         {statusOrder.map((status) => (
           <Radio key={status} value={status}>
             {status}
@@ -28,7 +28,7 @@ export function WorkFilters({ filters, onChange }: Props) {
         ))}
       </RadioGroup>
       <RadioGroup label={t`Kind`} value={filters.kind ?? all} onChange={(kind) => onChange({ ...filters, kind: kind === all ? undefined : (kind as Filters['kind']) })}>
-        <Radio value={all}>{t`All`}</Radio>
+        <Radio value={all}><Trans>All</Trans></Radio>
         {kinds.map((kind) => (
           <Radio key={kind} value={kind}>
             {kind}
@@ -47,15 +47,15 @@ export function WorkFilters({ filters, onChange }: Props) {
         value={toggles}
         onChange={(next) => onChange({ ...filters, blocked: next.includes('blocked') || undefined, archived: next.includes('archived') || undefined, superseded: next.includes('superseded') || undefined })}
       >
-        <Checkbox value="blocked">{t`Blocked`}</Checkbox>
-        <Checkbox value="archived">{t`Show archived`}</Checkbox>
-        <Checkbox value="superseded">{t`Show superseded`}</Checkbox>
+        <Checkbox value="blocked"><Trans>Blocked</Trans></Checkbox>
+        <Checkbox value="archived"><Trans>Show archived</Trans></Checkbox>
+        <Checkbox value="superseded"><Trans>Show superseded</Trans></Checkbox>
       </CheckboxGroup>
       <TextField label={t`Labels (comma separated)`} value={filters.label?.join(',') ?? ''} onChange={(label) => onChange({ ...filters, label: label.split(',').map((item) => item.trim()).filter(Boolean) })} />
       <TextField label={t`Under (spec or plan reference)`} value={filters.under ?? ''} onChange={(under) => onChange({ ...filters, under: under.trim() === '' ? undefined : under })} />
       {hasFilters(filters) ? (
         <div className={styles.wide}>
-          <Button onPress={() => onChange({})}>{t`Clear filters`}</Button>
+          <Button onPress={() => onChange({})}><Trans>Clear filters</Trans></Button>
         </div>
       ) : null}
     </form>

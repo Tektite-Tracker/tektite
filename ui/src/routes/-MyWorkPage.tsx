@@ -1,4 +1,4 @@
-import { useLingui } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
 import { VisuallyHidden } from 'react-aria-components';
@@ -30,7 +30,7 @@ export function MyWorkPage() {
   const content = (
     <>
       <VisuallyHidden>
-        <h1>{t`My work`}</h1>
+        <h1><Trans>My work</Trans></h1>
       </VisuallyHidden>
       {!hasActiveWork(work.groups) ? (
         <EmptyState title={t`No work is in progress`} hint={t`Nothing is leased and nothing was touched recently.`} action={{ label: t`Go to Work`, onPress: () => void navigate({ to: '/work' }) }} />

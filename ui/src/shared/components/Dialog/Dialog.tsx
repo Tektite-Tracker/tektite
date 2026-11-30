@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Dialog as AriaDialog, DialogTrigger, Heading, Modal, ModalOverlay, type DialogProps } from 'react-aria-components';
 import styles from './Dialog.module.scss';
 
@@ -15,7 +16,7 @@ export function Dialog({ isOpen, onOpenChange, ...props }: Props) {
   );
 }
 
-export function DialogTitle({ children }: { children: string }) {
+export function DialogTitle({ children }: { children: ReactNode }) {
   return (
     <Heading slot="title" className={styles.title}>
       {children}

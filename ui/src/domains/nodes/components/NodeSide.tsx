@@ -16,8 +16,7 @@ const secondMs = 1000;
 const copy = (text: string) => void navigator.clipboard?.writeText(text).catch(() => undefined);
 
 function MissingLink({ target }: { target: string }) {
-  const { t } = useLingui();
-  return <span className={styles.warning}>{t`${target} (not found)`}</span>;
+  return <span className={styles.warning}><Trans>{target} (not found)</Trans></span>;
 }
 
 export function NodeSide({ doc, gates }: Props) {

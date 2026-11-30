@@ -1,4 +1,4 @@
-import { useLingui } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { parseUnifiedDiff } from '@/shared/utils/parsers';
 import styles from './DiffView.module.scss';
 
@@ -7,7 +7,7 @@ export function DiffView({ diff }: { diff: string }) {
   const lines = parseUnifiedDiff(diff);
 
   return lines.length === 0 ? (
-    <p className={styles.same}>{t`No differences`}</p>
+    <p className={styles.same}><Trans>No differences</Trans></p>
   ) : (
     <pre className={styles.diff} aria-label={t`Differences`}>
       {lines.map((line, index) => (

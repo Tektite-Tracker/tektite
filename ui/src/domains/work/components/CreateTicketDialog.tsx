@@ -37,7 +37,7 @@ export function CreateTicketDialog({ open, onOpenChange, parent, creating, error
 
   return (
     <Dialog isOpen={open} onOpenChange={onOpenChange} aria-label={t`New ticket`}>
-      <DialogTitle>{t`New ticket`}</DialogTitle>
+      <DialogTitle><Trans>New ticket</Trans></DialogTitle>
       <form className={styles.form} onSubmit={submit}>
         {parent ? (
           <p className={styles.muted}>
