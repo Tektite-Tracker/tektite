@@ -1,11 +1,11 @@
 import { useLingui } from '@lingui/react/macro';
 import { Link } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
+import { Text } from '@/shared/components/Text/Text';
 import { parseWikilinkTarget } from '@/domains/nodes/utils/parsers';
 import { isWikilinkUrl } from '@/domains/nodes/utils/predicates';
 import { remarkWikilinks } from '@/domains/nodes/utils/transforms';
 import { Markdown } from '@/shared/components/Markdown/Markdown';
-import styles from './Node.module.scss';
 
 type Props = { children: string; resolved?: ReadonlyMap<string, string> };
 
@@ -22,9 +22,9 @@ export function NodeMarkdown({ children, resolved }: Props) {
         {label}
       </Link>
     ) : (
-      <span className={styles.warning} title={t`This link points to a node that does not exist`}>
+      <Text tone="warning" title={t`This link points to a node that does not exist`}>
         {label}
-      </span>
+      </Text>
     );
   };
 

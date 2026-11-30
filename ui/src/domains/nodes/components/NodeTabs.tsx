@@ -4,13 +4,19 @@ import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { listEventsOptions, listNodesOptions } from '@/shared/api/generated/@tanstack/react-query.gen';
 import type { ShowDoc } from '@/shared/api/generated/types.gen';
+import { Stack } from '@/shared/components/Stack/Stack';
 import { Tab, TabList, TabPanel, Tabs } from '@/shared/components/Tabs/Tabs';
 import { formatExitCode, formatTimestamp } from '@/domains/nodes/utils/formatters';
 import { selectGapRows, selectOwnEvents } from '@/domains/nodes/utils/selectors';
+import { Text } from '@/shared/components/Text/Text';
 import styles from './Node.module.scss';
 
 function Empty({ children }: { children: ReactNode }) {
-  return <p className={styles.muted}>{children}</p>;
+  return (
+    <Text as="p" tone="muted">
+      {children}
+    </Text>
+  );
 }
 
 function EvidenceTab({ doc }: { doc: ShowDoc }) {
@@ -20,23 +26,27 @@ function EvidenceTab({ doc }: { doc: ShowDoc }) {
       <Trans>No evidence yet</Trans>
     </Empty>
   ) : (
-    <ul className={styles.table}>
+    <Stack as="ul" gap={3}>
       {evidence.map((item) => {
         const code = formatExitCode(item.exit_code);
         return (
-          <li key={item.ref} className={styles.entry}>
+          <Stack as="li" gap={1} className={styles.entry} key={item.ref}>
             <Link to="/nodes/$ref" params={{ ref: item.ref }}>
               {item.claim || item.title}
             </Link>
-            {item.command ? <code className={styles.code}>{item.command}</code> : null}
-            <span className={styles.entryMeta}>
+            {item.command ? (
+              <Text as="code" size="sm" mono>
+                {item.command}
+              </Text>
+            ) : null}
+            <Text tone="muted" size="sm">
               <Trans>Exit code {code}</Trans>
               {item.commit ? ` · ${item.commit}` : ''}
-            </span>
-          </li>
+            </Text>
+          </Stack>
         );
       })}
-    </ul>
+    </Stack>
   );
 }
 
@@ -49,9 +59,9 @@ function GapsTab({ doc }: { doc: ShowDoc }) {
       <Trans>No open items or gaps</Trans>
     </Empty>
   ) : (
-    <ul className={styles.table}>
+    <Stack as="ul" gap={3}>
       {rows.map((row) => (
-        <li key={row.key} className={styles.entry}>
+        <Stack as="li" gap={1} className={styles.entry} key={row.key}>
           {row.ref ? (
             <Link to="/nodes/$ref" params={{ ref: row.ref }} className={row.closed ? styles.closed : undefined}>
               {row.text}
@@ -59,10 +69,12 @@ function GapsTab({ doc }: { doc: ShowDoc }) {
           ) : (
             <span className={row.closed ? styles.closed : undefined}>{row.text}</span>
           )}
-          <span className={styles.entryMeta}>{row.closed ? t`Closed` : t`Open`}</span>
-        </li>
+          <Text tone="muted" size="sm">
+            {row.closed ? t`Closed` : t`Open`}
+          </Text>
+        </Stack>
       ))}
-    </ul>
+    </Stack>
   );
 }
 
@@ -74,17 +86,17 @@ function HistoryTab({ doc }: { doc: ShowDoc }) {
       <Trans>No history yet</Trans>
     </Empty>
   ) : (
-    <ol className={styles.table}>
+    <Stack as="ol" gap={3}>
       {own.map((event) => (
-        <li key={event.id} className={styles.entry}>
+        <Stack as="li" gap={1} className={styles.entry} key={event.id}>
           <strong>{event.type}</strong>
-          <span className={styles.entryMeta}>
+          <Text tone="muted" size="sm">
             {event.actor} · {formatTimestamp(event.at)}
             {event.commit ? ` · ${event.commit}` : ''}
-          </span>
-        </li>
+          </Text>
+        </Stack>
       ))}
-    </ol>
+    </Stack>
   );
 }
 

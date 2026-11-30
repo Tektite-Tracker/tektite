@@ -6,7 +6,9 @@ import { selectStatusIcon } from '@/domains/nodes/utils/selectors';
 import { selectPriorityIcon } from '@/domains/work/utils/selectors';
 import type { Lookup } from '@/domains/work/hooks/useWork';
 import { selectPriorityName } from '@/domains/work/utils/selectors';
-import styles from './Work.module.scss';
+import { Row } from '@/shared/components/Row/Row';
+import { Text } from '@/shared/components/Text/Text';
+import { Badge } from '@/shared/components/Badge/Badge';
 
 type Props = { item: ListItem; lookup: Lookup; now: number };
 
@@ -18,33 +20,37 @@ export function WorkRow({ item, lookup, now }: Props) {
   const left = holder ? formatTimeLeft(item.claim.expires_at, now) : '';
 
   return (
-    <span className={styles.row}>
+    <Row as="span">
       <Icon name={selectStatusIcon(item.status)} label={item.status} />
       {priority ? <Icon name={selectPriorityIcon(priority)} label={priority} /> : null}
-      <span className={styles.title}>{item.title}</span>
+      <Text weight="medium" grow>
+        {item.title}
+      </Text>
       {(item.labels ?? []).map((label) => (
-        <span key={label} className={styles.label}>
-          {label}
-        </span>
+        <Badge key={label}>{label}</Badge>
       ))}
-      {parent ? <span className={styles.meta}>{parent}</span> : null}
+      {parent ? (
+        <Text tone="muted" size="sm">
+          {parent}
+        </Text>
+      ) : null}
       {blockers ? (
-        <span className={styles.blocker}>
+        <Text tone="danger">
           <Trans>Blocked by {blockers}</Trans>
-        </span>
+        </Text>
       ) : null}
       {holder && left ? (
-        <span className={styles.meta}>
+        <Text tone="muted" size="sm">
           <Trans>
             {holder}, {left} left
           </Trans>
-        </span>
+        </Text>
       ) : null}
       {holder && !left ? (
-        <span className={styles.expired}>
+        <Text tone="warning" size="sm">
           <Trans>{holder}, lease expired</Trans>
-        </span>
+        </Text>
       ) : null}
-    </span>
+    </Row>
   );
 }

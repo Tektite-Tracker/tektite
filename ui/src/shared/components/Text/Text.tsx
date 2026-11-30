@@ -3,9 +3,9 @@ import { cx } from '@/shared/utils/dom';
 import styles from './Text.module.scss';
 
 type Props = Omit<HTMLAttributes<HTMLElement>, 'className'> & {
-  as?: 'span' | 'p' | 'h2' | 'h3' | 'strong' | 'code' | 'small' | 'time';
+  as?: 'span' | 'p' | 'h1' | 'h2' | 'h3' | 'strong' | 'code' | 'small' | 'time';
   tone?: 'default' | 'muted' | 'success' | 'warning' | 'danger';
-  size?: 'xs' | 'sm' | 'md' | 'lg';
+  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   weight?: 'regular' | 'medium';
   mono?: boolean;
   grow?: boolean;
@@ -21,7 +21,7 @@ const tones = {
   warning: styles.warning,
   danger: styles.danger,
 } as const;
-const sizes = { xs: styles.xs, sm: styles.sm, md: undefined, lg: styles.lg } as const;
+const sizes = { xs: styles.xs, sm: styles.sm, md: undefined, lg: styles.lg, xl: styles.xl } as const;
 
 export function Text({
   as: Tag = 'span',

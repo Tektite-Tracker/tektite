@@ -7,15 +7,16 @@ import { formatElapsed } from '@/shared/utils/time';
 import { selectKindIcon, selectStatusIcon } from '@/domains/nodes/utils/selectors';
 import { selectUnmetGateNames } from '@/domains/inbox/utils/selectors';
 import type { Need } from '@/domains/inbox/utils/transforms';
-import styles from './Inbox.module.scss';
+import { Row } from '@/shared/components/Row/Row';
+import { Text } from '@/shared/components/Text/Text';
 
 function FailingGates({ nodeRef }: { nodeRef: string }) {
   const policy = useQuery(explainPolicyOptions({ path: { ref: nodeRef } }));
   const names = selectUnmetGateNames(policy.data?.gates).join(', ');
   return names ? (
-    <span className={styles.gates}>
+    <Text tone="danger" size="sm">
       <Trans>Fails: {names}</Trans>
-    </span>
+    </Text>
   ) : null;
 }
 
@@ -24,20 +25,26 @@ type Props = { item: ListItem; need: Need; now: number };
 export function InboxRow({ item, need, now }: Props) {
   const waited = formatElapsed(item.waiting_since, now);
   return (
-    <span className={styles.row}>
+    <Row as="span">
       <Icon name={selectKindIcon(item.kind)} label={item.kind} />
-      <span className={styles.title}>{item.title}</span>
+      <Text weight="medium" grow>
+        {item.title}
+      </Text>
       {need === 'override' ? <FailingGates nodeRef={item.ref} /> : null}
-      <span className={styles.meta}>
+      <Text tone="muted" size="sm">
         <Icon name={selectStatusIcon(item.status)} />
         {item.status}
-      </span>
-      {item.parent ? <span className={styles.meta}>{item.parent}</span> : null}
-      {waited ? (
-        <span className={styles.meta}>
-          <Trans>waiting {waited}</Trans>
-        </span>
+      </Text>
+      {item.parent ? (
+        <Text tone="muted" size="sm">
+          {item.parent}
+        </Text>
       ) : null}
-    </span>
+      {waited ? (
+        <Text tone="muted" size="sm">
+          <Trans>waiting {waited}</Trans>
+        </Text>
+      ) : null}
+    </Row>
   );
 }

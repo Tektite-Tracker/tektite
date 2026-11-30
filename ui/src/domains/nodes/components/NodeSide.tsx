@@ -8,6 +8,8 @@ import { Properties } from '@/shared/components/Properties/Properties';
 import { useNow } from '@/shared/hooks/useNow';
 import { formatTimeLeft } from '@/shared/utils/time';
 import type { Gate } from '@/domains/nodes/utils/parsers';
+import { Stack } from '@/shared/components/Stack/Stack';
+import { Text } from '@/shared/components/Text/Text';
 import styles from './Node.module.scss';
 
 type Props = { doc: ShowDoc; gates: readonly Gate[] };
@@ -16,9 +18,9 @@ const secondMs = 1000;
 
 function MissingLink({ target }: { target: string }) {
   return (
-    <span className={styles.warning}>
+    <Text tone="warning">
       <Trans>{target} (not found)</Trans>
-    </span>
+    </Text>
   );
 }
 
@@ -34,7 +36,7 @@ export function NodeSide({ doc, gates }: Props) {
   const incoming = doc.backlinks ?? [];
 
   return (
-    <div className={styles.side}>
+    <Stack gap={4}>
       <Properties
         label={t`Properties`}
         items={[
@@ -59,19 +61,21 @@ export function NodeSide({ doc, gates }: Props) {
         ]}
       />
       <NodeActions doc={doc} />
-      <section className={styles.section} aria-label={t`Links`}>
-        <h2 className={styles.sectionTitle}>
+      <Stack as="section" gap={2} aria-label={t`Links`}>
+        <Text as="h2">
           <Trans>Links</Trans>
-        </h2>
+        </Text>
         {outgoing.length === 0 && incoming.length === 0 ? (
-          <p className={styles.muted}>
+          <Text as="p" tone="muted">
             <Trans>No links</Trans>
-          </p>
+          </Text>
         ) : (
-          <ul className={styles.list}>
+          <Stack as="ul" gap={1}>
             {outgoing.map((link) => (
               <li key={`out:${link.rel}:${link.target}:${link.line}`}>
-                <span className={styles.rel}>{link.rel}</span>{' '}
+                <Text tone="muted" size="sm">
+                  {link.rel}
+                </Text>{' '}
                 {link.ref ? (
                   <Link to="/nodes/$ref" params={{ ref: link.ref }}>
                     {link.display || link.target}
@@ -83,42 +87,44 @@ export function NodeSide({ doc, gates }: Props) {
             ))}
             {incoming.map((link) => (
               <li key={`in:${link.rel}:${link.ref}:${link.line}`}>
-                <span className={styles.rel}>{link.rel}</span>{' '}
+                <Text tone="muted" size="sm">
+                  {link.rel}
+                </Text>{' '}
                 <Link to="/nodes/$ref" params={{ ref: link.ref }}>
                   {link.title || link.ref}
                 </Link>
               </li>
             ))}
-          </ul>
+          </Stack>
         )}
-      </section>
-      <section className={styles.section} aria-label={t`Gates`}>
-        <h2 className={styles.sectionTitle}>
+      </Stack>
+      <Stack as="section" gap={2} aria-label={t`Gates`}>
+        <Text as="h2">
           <Trans>Gates</Trans>
-        </h2>
+        </Text>
         {gates.length === 0 ? (
-          <p className={styles.muted}>
+          <Text as="p" tone="muted">
             <Trans>No gates apply</Trans>
-          </p>
+          </Text>
         ) : (
           <GateList gates={gates} label={t`Gates`} />
         )}
-      </section>
-      <section className={styles.section} aria-label={t`File`}>
-        <h2 className={styles.sectionTitle}>
+      </Stack>
+      <Stack as="section" gap={2} aria-label={t`File`}>
+        <Text as="h2">
           <Trans>File</Trans>
-        </h2>
+        </Text>
         <CopyPath path={doc.path} />
-        <p className={styles.muted}>
+        <Text as="p" tone="muted">
           <Trans>The body is read only here; edit the file in your editor.</Trans>
-        </p>
-      </section>
+        </Text>
+      </Stack>
       {(doc.diagnostics ?? []).length > 0 ? (
-        <section className={styles.section} aria-label={t`Diagnostics`}>
-          <h2 className={styles.sectionTitle}>
+        <Stack as="section" gap={2} aria-label={t`Diagnostics`}>
+          <Text as="h2">
             <Trans>Diagnostics</Trans>
-          </h2>
-          <ul className={styles.list}>
+          </Text>
+          <Stack as="ul" gap={1}>
             {(doc.diagnostics ?? []).map((diagnostic) => (
               <li
                 key={`${diagnostic.code}:${diagnostic.line ?? 0}:${diagnostic.message}`}
@@ -127,9 +133,9 @@ export function NodeSide({ doc, gates }: Props) {
                 <strong>{diagnostic.code}</strong> {diagnostic.message}
               </li>
             ))}
-          </ul>
-        </section>
+          </Stack>
+        </Stack>
       ) : null}
-    </div>
+    </Stack>
   );
 }

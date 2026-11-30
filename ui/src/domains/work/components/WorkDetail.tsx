@@ -11,7 +11,8 @@ import { Radio, RadioGroup } from '@/shared/components/RadioGroup/RadioGroup';
 import { SkeletonBlock } from '@/shared/components/Skeleton/Skeleton';
 import { statusOrder } from '@/domains/nodes/utils/selectors';
 import { selectPriorityName } from '@/domains/work/utils/selectors';
-import styles from './Work.module.scss';
+import { Stack } from '@/shared/components/Stack/Stack';
+import { Text } from '@/shared/components/Text/Text';
 
 export function WorkDetail({ nodeRef }: { nodeRef: string }) {
   const node = useQuery(showNodeOptions({ path: { ref: nodeRef } }));
@@ -31,8 +32,10 @@ function WorkDetailBody({ nodeRef, doc }: { nodeRef: string; doc: ShowDoc }) {
   const claim = useMutation(claimMutation());
   const unleased = !doc.claim?.holder;
   return (
-    <div className={styles.detail}>
-      <h2 className={styles.detailTitle}>{doc.title}</h2>
+    <Stack gap={4}>
+      <Text as="h2" size="lg">
+        {doc.title}
+      </Text>
       <Properties
         label={t`Properties`}
         items={[
@@ -55,14 +58,14 @@ function WorkDetailBody({ nodeRef, doc }: { nodeRef: string; doc: ShowDoc }) {
       </RadioGroup>
       {setStatus.error ? <ActionError error={setStatus.error} /> : null}
       {unleased ? (
-        <div className={styles.actions}>
+        <Stack start>
           <Button onPress={() => claim.mutate({ path: { ref: nodeRef }, body: {} })}>
             <Trans>Claim</Trans>
           </Button>
           {claim.error ? <ActionError error={claim.error} /> : null}
-        </div>
+        </Stack>
       ) : null}
       <NodeMarkdown>{doc.body}</NodeMarkdown>
-    </div>
+    </Stack>
   );
 }

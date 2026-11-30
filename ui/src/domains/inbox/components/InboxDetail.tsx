@@ -15,7 +15,8 @@ import { Properties } from '@/shared/components/Properties/Properties';
 import { SkeletonBlock } from '@/shared/components/Skeleton/Skeleton';
 import { useSession } from '@/shared/hooks/useSession';
 import type { Need } from '@/domains/inbox/utils/transforms';
-import styles from './Inbox.module.scss';
+import { Stack } from '@/shared/components/Stack/Stack';
+import { Text } from '@/shared/components/Text/Text';
 
 type Props = { nodeRef: string; need: Need };
 
@@ -44,8 +45,10 @@ function InboxDetailBody({ nodeRef, need, doc }: Props & { doc: ShowDoc }) {
   const notHuman = t`Only a human session can do this`;
 
   return (
-    <div className={styles.detail}>
-      <h2 className={styles.detailTitle}>{doc.title}</h2>
+    <Stack gap={4}>
+      <Text as="h2" size="lg">
+        {doc.title}
+      </Text>
       <Properties
         label={t`Properties`}
         items={[
@@ -56,49 +59,55 @@ function InboxDetailBody({ nodeRef, need, doc }: Props & { doc: ShowDoc }) {
         ]}
       />
       <section aria-label={t`Gates`}>
-        <h3 className={styles.sectionTitle}>
+        <Text as="h3">
           <Trans>Gates</Trans>
-        </h3>
+        </Text>
         {gates.length === 0 ? (
-          <p className={styles.muted}>
+          <Text as="p" tone="muted">
             <Trans>No gates apply</Trans>
-          </p>
+          </Text>
         ) : (
-          <ul className={styles.gateList}>
+          <Stack as="ul" gap={1}>
             {gates.map((gate) => (
-              <li key={`${gate.name}:${gate.rule}`} className={gate.met ? undefined : styles.unmet}>
-                <strong>{gate.name}</strong> {gate.met ? t`met` : gate.reason}
+              <li key={`${gate.name}:${gate.rule}`}>
+                <Text tone={gate.met ? 'default' : 'danger'}>
+                  <strong>{gate.name}</strong> {gate.met ? t`met` : gate.reason}
+                </Text>
               </li>
             ))}
-          </ul>
+          </Stack>
         )}
       </section>
       <section aria-label={t`Latest evidence`}>
-        <h3 className={styles.sectionTitle}>
+        <Text as="h3">
           <Trans>Latest evidence</Trans>
-        </h3>
+        </Text>
         {latest ? (
           <p>{latest.claim || latest.title}</p>
         ) : (
-          <p className={styles.muted}>
+          <Text as="p" tone="muted">
             <Trans>No evidence yet</Trans>
-          </p>
+          </Text>
         )}
       </section>
       {need === 'approval' && doc.kind === 'plan' ? (
-        <div className={styles.actions}>
+        <Stack start>
           <Button
             isDisabled={!session.isHuman || approve.isPending}
             onPress={() => approve.mutate({ path: { ref: nodeRef }, body: revision > 0 ? { revision } : {} })}
           >
             {revision > 0 ? <Trans>Approve revision {revision}</Trans> : <Trans>Approve</Trans>}
           </Button>
-          {!session.isHuman ? <p className={styles.muted}>{notHuman}</p> : null}
+          {!session.isHuman ? (
+            <Text as="p" tone="muted">
+              {notHuman}
+            </Text>
+          ) : null}
           {approve.error ? <ActionError error={approve.error} /> : null}
-        </div>
+        </Stack>
       ) : null}
       {need === 'override' ? (
-        <div className={styles.actions}>
+        <Stack start>
           <PromptDialog
             trigger={
               <Button isDisabled={!session.isHuman}>
@@ -117,9 +126,13 @@ function InboxDetailBody({ nodeRef, need, doc }: Props & { doc: ShowDoc }) {
               )
             }
           />
-          {!session.isHuman ? <p className={styles.muted}>{notHuman}</p> : null}
-        </div>
+          {!session.isHuman ? (
+            <Text as="p" tone="muted">
+              {notHuman}
+            </Text>
+          ) : null}
+        </Stack>
       ) : null}
-    </div>
+    </Stack>
   );
 }
