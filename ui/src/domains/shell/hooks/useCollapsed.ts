@@ -1,25 +1,14 @@
 import { useState } from 'react';
 import { parseCollapsed } from '@/domains/shell/utils/parsers';
+import { readStorage, writeStorage } from '@/shared/utils/storage';
 
 const storageKey = 'tektite.sidebar.collapsed';
 
-const read = () => {
-  try {
-    return parseCollapsed(window.localStorage.getItem(storageKey));
-  } catch {
-    return false;
-  }
-};
-
 export function useCollapsed(): [boolean, () => void] {
-  const [collapsed, setCollapsed] = useState(read);
+  const [collapsed, setCollapsed] = useState(() => parseCollapsed(readStorage(storageKey)));
   const toggle = () =>
     setCollapsed((current) => {
-      try {
-        window.localStorage.setItem(storageKey, String(!current));
-      } catch {
-        return !current;
-      }
+      writeStorage(storageKey, String(!current));
       return !current;
     });
   return [collapsed, toggle];
