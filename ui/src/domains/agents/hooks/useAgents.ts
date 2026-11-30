@@ -13,7 +13,7 @@ export function useAgents() {
   return {
     rows: toActorRows(list, tickets.data ?? [], loaded),
     isPending: events.isPending || tickets.isPending,
-    error: events.error ?? tickets.error ?? null,
-    refetch: () => void events.refetch(),
+    error: events.error ?? tickets.error ?? docs.find((doc) => doc.error)?.error ?? null,
+    refetch: () => [events, tickets, ...docs].forEach((query) => void query.refetch()),
   };
 }
