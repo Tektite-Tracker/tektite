@@ -1,6 +1,11 @@
 import * as z from 'zod';
-import { describe, expect, it } from 'vitest';
-import { fieldErrors, requiredText } from './form';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { i18n } from '@/shared/i18n/i18n';
+import { fieldErrors, parseTextForm, requiredText, selectFieldMessage } from './form';
+
+beforeAll(() => {
+  i18n.loadAndActivate({ locale: 'en', messages: {} });
+});
 
 const schema = z.object({ reason: requiredText });
 
@@ -10,5 +15,15 @@ describe('form validation', () => {
     expect(fieldErrors(schema.safeParse({ reason: '   ' })).reason).toHaveLength(1);
     expect(fieldErrors(schema.safeParse({ reason: '' })).reason).toHaveLength(1);
     expect(fieldErrors(schema.safeParse({ reason: 'ok' }))).toEqual({});
+  });
+});
+
+describe('text form', () => {
+  it('A value is required', () => {
+    expect(parseTextForm({ text: ' hi ' })).toBe('hi');
+    expect(parseTextForm({ text: ' ' })).toBeNull();
+    expect(parseTextForm({})).toBeNull();
+    expect(selectFieldMessage([{ message: 'a' }, 'raw', { message: 'b' }])).toBe('a, b');
+    expect(selectFieldMessage([])).toBeUndefined();
   });
 });

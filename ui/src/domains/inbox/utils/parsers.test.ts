@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseInboxSearch, parseOverrideForm, toInboxSearch } from './parsers';
+import { parseInboxSearch, toInboxSearch } from './parsers';
 
 describe('parseInboxSearch', () => {
   it('Filtering by kind, label or ancestor', () => {
@@ -14,12 +14,5 @@ describe('parseInboxSearch', () => {
       label: 'a,b',
       under: undefined,
     });
-  });
-});
-
-describe('parseOverrideForm', () => {
-  it('A reason is required', () => {
-    expect(parseOverrideForm({ reason: ' ship it ' })).toMatchObject({ success: true, data: { reason: 'ship it' } });
-    expect(parseOverrideForm({ reason: '' }).success).toBe(false);
   });
 });

@@ -56,7 +56,3 @@ export const toWorkSearch = (filters: WorkFilters): Record<string, string | bool
 
 export const hasFilters = (filters: WorkFilters) =>
   Object.values(filters).some((value) => value !== undefined && (!Array.isArray(value) || value.length > 0));
-
-const createTicketSchema = z.object({ title: text });
-
-export const parseCreateTicketForm = (values: { title: string }) => createTicketSchema.safeParse(values);

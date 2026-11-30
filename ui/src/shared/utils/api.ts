@@ -18,3 +18,28 @@ export const parseApiError = (error: unknown): ParsedError => {
 };
 
 export const isHumanActor = (actor: string) => actor.startsWith('human:');
+
+type KeyHead = { _id?: string; path?: { ref?: string } };
+
+const statusId = 'status';
+
+export const isAffectedByChange = (queryKey: readonly unknown[], refs: readonly string[]) => {
+  const head = (queryKey[0] ?? {}) as KeyHead;
+  const ref = head.path?.ref;
+  return head._id !== statusId && (ref === undefined || refs.some((touched) => touched.includes(ref)));
+};
+
+const touchedSchema = z.object({
+  path: z.object({ ref: z.string() }).optional().catch(undefined),
+  body: z
+    .object({ target: z.string().optional().catch(undefined), parent: z.string().optional().catch(undefined) })
+    .optional()
+    .catch(undefined),
+});
+
+export const parseTouchedRefs = (variables: unknown): string[] => {
+  const parsed = touchedSchema.safeParse(variables);
+  return parsed.success
+    ? [parsed.data.path?.ref, parsed.data.body?.target, parsed.data.body?.parent].filter((ref) => ref !== undefined)
+    : [];
+};

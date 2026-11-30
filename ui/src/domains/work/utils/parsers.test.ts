@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { hasFilters, parseCreateTicketForm, parseWorkSearch, toWorkSearch, type WorkFilters } from './parsers';
+import { hasFilters, parseWorkSearch, toWorkSearch, type WorkFilters } from './parsers';
 
 describe('parseWorkSearch', () => {
   it('Filtering by status, priority, kind and label', () => {
@@ -19,12 +19,5 @@ describe('parseWorkSearch', () => {
     expect(hasFilters({})).toBe(false);
     expect(hasFilters({ label: [] })).toBe(false);
     expect(hasFilters({ blocked: true })).toBe(true);
-  });
-});
-
-describe('parseCreateTicketForm', () => {
-  it('A title is required', () => {
-    expect(parseCreateTicketForm({ title: ' Fix it ' })).toMatchObject({ success: true, data: { title: 'Fix it' } });
-    expect(parseCreateTicketForm({ title: '' }).success).toBe(false);
   });
 });

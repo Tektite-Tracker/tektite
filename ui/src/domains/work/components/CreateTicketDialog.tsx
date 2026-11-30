@@ -1,64 +1,34 @@
 import { Trans, useLingui } from '@lingui/react/macro';
-import { useState, type FormEvent } from 'react';
-import { ActionError } from '@/domains/nodes/components/ActionError';
-import { Button } from '@/shared/components/Button/Button';
-import { Dialog, DialogTitle } from '@/shared/components/Dialog/Dialog';
-import { TextField } from '@/shared/components/TextField/TextField';
-import { parseCreateTicketForm } from '@/domains/work/utils/parsers';
-import { fieldErrors } from '@/shared/utils/form';
+import { useMutation } from '@tanstack/react-query';
+import { newNodeMutation } from '@/shared/api/generated/@tanstack/react-query.gen';
+import { PromptDialog } from '@/domains/nodes/components/PromptDialog';
 import styles from './Work.module.scss';
 
-type Props = {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  parent?: string;
-  creating: boolean;
-  error: unknown;
-  onCreate: (title: string, parent: string | undefined, onDone: () => void) => void;
-};
+type Props = { open: boolean; onOpenChange: (open: boolean) => void; parent?: string };
 
-export function CreateTicketDialog({ open, onOpenChange, parent, creating, error, onCreate }: Props) {
+export function CreateTicketDialog({ open, onOpenChange, parent }: Props) {
   const { t } = useLingui();
-  const [title, setTitle] = useState('');
-  const [submitted, setSubmitted] = useState(false);
-  const form = parseCreateTicketForm({ title });
-  const errors = fieldErrors(form);
-
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
-    setSubmitted(true);
-    if (form.success) {
-      onCreate(form.data.title, parent, () => {
-        onOpenChange(false);
-        setTitle('');
-        setSubmitted(false);
-      });
-    }
-  };
+  const create = useMutation(newNodeMutation());
 
   return (
-    <Dialog isOpen={open} onOpenChange={onOpenChange} aria-label={t`New ticket`}>
-      <DialogTitle>
-        <Trans>New ticket</Trans>
-      </DialogTitle>
-      <form className={styles.form} onSubmit={submit}>
-        {parent ? (
+    <PromptDialog
+      isOpen={open}
+      onOpenChange={onOpenChange}
+      title={t`New ticket`}
+      intro={
+        parent ? (
           <p className={styles.muted}>
             <Trans>Created under {parent}</Trans>
           </p>
-        ) : null}
-        <TextField
-          label={t`Title`}
-          value={title}
-          onChange={setTitle}
-          error={submitted && errors.title ? t`A title is required` : undefined}
-          autoFocus
-        />
-        {error ? <ActionError error={error} /> : null}
-        <Button type="submit" isDisabled={creating}>
-          <Trans>Create ticket</Trans>
-        </Button>
-      </form>
-    </Dialog>
+        ) : null
+      }
+      fieldLabel={t`Title`}
+      submitLabel={t`Create ticket`}
+      pending={create.isPending}
+      error={create.error}
+      onSubmit={(title, close) =>
+        create.mutate({ body: { kind: 'ticket', title, ...(parent ? { parent } : {}) } }, { onSuccess: close })
+      }
+    />
   );
 }

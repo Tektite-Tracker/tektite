@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isHumanActor, parseApiError } from './api';
+import { isAffectedByChange, isHumanActor, parseApiError, parseTouchedRefs } from './api';
 
 describe('parseApiError', () => {
   it('A request fails', () => {
@@ -38,5 +38,24 @@ describe('isHumanActor', () => {
     expect(isHumanActor('human:ana')).toBe(true);
     expect(isHumanActor('agent:claude')).toBe(false);
     expect(isHumanActor('')).toBe(false);
+  });
+});
+
+describe('isAffectedByChange', () => {
+  it('A file changes on disk', () => {
+    expect(isAffectedByChange([{ _id: 'showNode', path: { ref: 'auth-retry-3fa' } }], ['auth-retry-3fa'])).toBe(true);
+    expect(isAffectedByChange([{ _id: 'showNode', path: { ref: '3fa' } }], ['auth-retry-3fa'])).toBe(true);
+    expect(isAffectedByChange([{ _id: 'showNode', path: { ref: 'other-1ab' } }], ['auth-retry-3fa'])).toBe(false);
+    expect(isAffectedByChange([{ _id: 'listNodes' }], ['auth-retry-3fa'])).toBe(true);
+    expect(isAffectedByChange([{ _id: 'status' }], ['auth-retry-3fa'])).toBe(false);
+  });
+});
+
+describe('parseTouchedRefs', () => {
+  it('A mutation succeeds', () => {
+    expect(parseTouchedRefs({ path: { ref: 'a-1' }, body: { target: 'b-2', rel: 'blocks' } })).toEqual(['a-1', 'b-2']);
+    expect(parseTouchedRefs({ path: { ref: 'a-1' }, body: { status: 'done' } })).toEqual(['a-1']);
+    expect(parseTouchedRefs({ body: { kind: 'ticket', parent: 'p-1' } })).toEqual(['p-1']);
+    expect(parseTouchedRefs(undefined)).toEqual([]);
   });
 });

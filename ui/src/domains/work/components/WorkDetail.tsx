@@ -1,6 +1,6 @@
 import { Trans, useLingui } from '@lingui/react/macro';
-import { useQuery } from '@tanstack/react-query';
-import { showNodeOptions } from '@/shared/api/generated/@tanstack/react-query.gen';
+import { useMutation, useQuery } from '@tanstack/react-query';
+import { claimMutation, setStatusMutation, showNodeOptions } from '@/shared/api/generated/@tanstack/react-query.gen';
 import type { ShowDoc } from '@/shared/api/generated/types.gen';
 import { ActionError } from '@/domains/nodes/components/ActionError';
 import { NodeMarkdown } from '@/domains/nodes/components/NodeMarkdown';
@@ -9,8 +9,8 @@ import { ErrorState } from '@/shared/components/ErrorState/ErrorState';
 import { Properties } from '@/shared/components/Properties/Properties';
 import { Radio, RadioGroup } from '@/shared/components/RadioGroup/RadioGroup';
 import { SkeletonBlock } from '@/shared/components/Skeleton/Skeleton';
-import { useWorkActions } from '@/domains/work/hooks/useWorkActions';
-import { selectPriorityName, statusOrder } from '@/domains/work/utils/selectors';
+import { statusOrder } from '@/domains/nodes/utils/selectors';
+import { selectPriorityName } from '@/domains/work/utils/selectors';
 import styles from './Work.module.scss';
 
 export function WorkDetail({ nodeRef }: { nodeRef: string }) {
@@ -27,7 +27,8 @@ export function WorkDetail({ nodeRef }: { nodeRef: string }) {
 
 function WorkDetailBody({ nodeRef, doc }: { nodeRef: string; doc: ShowDoc }) {
   const { t } = useLingui();
-  const actions = useWorkActions();
+  const setStatus = useMutation(setStatusMutation());
+  const claim = useMutation(claimMutation());
   const unleased = !doc.claim?.holder;
   return (
     <div className={styles.detail}>
@@ -41,20 +42,24 @@ function WorkDetailBody({ nodeRef, doc }: { nodeRef: string; doc: ShowDoc }) {
           { label: t`Parent`, value: doc.parent || '-' },
         ]}
       />
-      <RadioGroup label={t`Set status`} value={doc.status} onChange={(status) => actions.setStatus(nodeRef, status)}>
+      <RadioGroup
+        label={t`Set status`}
+        value={doc.status}
+        onChange={(status) => setStatus.mutate({ path: { ref: nodeRef }, body: { status } })}
+      >
         {statusOrder.map((status) => (
           <Radio key={status} value={status}>
             {status}
           </Radio>
         ))}
       </RadioGroup>
-      {actions.statusError ? <ActionError error={actions.statusError} /> : null}
+      {setStatus.error ? <ActionError error={setStatus.error} /> : null}
       {unleased ? (
         <div className={styles.actions}>
-          <Button onPress={() => actions.claim(nodeRef)}>
+          <Button onPress={() => claim.mutate({ path: { ref: nodeRef }, body: {} })}>
             <Trans>Claim</Trans>
           </Button>
-          {actions.claimError ? <ActionError error={actions.claimError} /> : null}
+          {claim.error ? <ActionError error={claim.error} /> : null}
         </div>
       ) : null}
       <NodeMarkdown>{doc.body}</NodeMarkdown>

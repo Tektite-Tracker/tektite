@@ -1,14 +1,12 @@
 import { Trans, useLingui } from '@lingui/react/macro';
-import { useState, type FormEvent } from 'react';
+import { useMutation } from '@tanstack/react-query';
+import { claimMutation, releaseMutation } from '@/shared/api/generated/@tanstack/react-query.gen';
 import { ActionError } from '@/domains/nodes/components/ActionError';
 import { Button } from '@/shared/components/Button/Button';
-import { Dialog, DialogTitle } from '@/shared/components/Dialog/Dialog';
+import { Dialog, DialogTitle, DialogTrigger } from '@/shared/components/Dialog/Dialog';
+import { PromptDialog } from '@/domains/nodes/components/PromptDialog';
 import { Properties } from '@/shared/components/Properties/Properties';
-import { TextField } from '@/shared/components/TextField/TextField';
 import { useSession } from '@/shared/hooks/useSession';
-import { parseReleaseForm } from '@/domains/my-work/utils/parsers';
-import { fieldErrors } from '@/shared/utils/form';
-import { useWorkActions } from '@/domains/my-work/hooks/useWorkActions';
 import { formatUntil } from '@/shared/utils/time';
 import { isLeaseLive } from '@/domains/my-work/utils/predicates';
 import type { WorkRow } from '@/domains/my-work/utils/transforms';
@@ -17,40 +15,20 @@ import styles from './MyWork.module.scss';
 export function MyWorkDetail({ row, now }: { row: WorkRow; now: number }) {
   const { t } = useLingui();
   const session = useSession();
-  const actions = useWorkActions(row.ref);
-  const [releaseOpen, setReleaseOpen] = useState(false);
-  const [reason, setReason] = useState('');
-  const [submitted, setSubmitted] = useState(false);
-  const [blocked, setBlocked] = useState(false);
+  const claim = useMutation(claimMutation());
+  const release = useMutation(releaseMutation());
 
   const live = isLeaseLive({ holder: row.holder, expires_at: row.expiresAt }, now);
   const heldByOther = live && row.holder !== session.actor;
-  const form = parseReleaseForm({ reason });
-  const errors = fieldErrors(form);
   const holder = row.holder;
   const title = row.title;
   const until = formatUntil(row.expiresAt);
   const canClaim = row.holder === '' || !live;
-
-  const claim = () => {
-    if (heldByOther) {
-      setBlocked(true);
-    } else {
-      actions.claim();
-    }
-  };
-
-  const submitRelease = (event: FormEvent) => {
-    event.preventDefault();
-    setSubmitted(true);
-    if (form.success) {
-      actions.forceRelease(form.data.reason, () => {
-        setReleaseOpen(false);
-        setReason('');
-        setSubmitted(false);
-      });
-    }
-  };
+  const claimButton = (
+    <Button isDisabled={claim.isPending} onPress={() => claim.mutate({ path: { ref: row.ref }, body: {} })}>
+      <Trans>Claim</Trans>
+    </Button>
+  );
 
   return (
     <div className={styles.detail}>
@@ -64,24 +42,49 @@ export function MyWorkDetail({ row, now }: { row: WorkRow; now: number }) {
         ]}
       />
       <div className={styles.actions}>
-        {(canClaim || heldByOther) && row.group !== 'mine' ? (
-          <Button isDisabled={actions.claiming} onPress={claim}>
-            <Trans>Claim</Trans>
-          </Button>
+        {canClaim && row.group !== 'mine' ? claimButton : null}
+        {heldByOther && row.group !== 'mine' ? (
+          <DialogTrigger>
+            <Button>
+              <Trans>Claim</Trans>
+            </Button>
+            <Dialog role="alertdialog" aria-label={t`Held by someone else`}>
+              <DialogTitle>
+                <Trans>Held by someone else</Trans>
+              </DialogTitle>
+              <p role="alert">
+                <Trans>
+                  Held by {holder} until {until}
+                </Trans>
+              </p>
+            </Dialog>
+          </DialogTrigger>
         ) : null}
-        {blocked ? (
-          <p role="alert" className={styles.muted}>
-            <Trans>
-              Held by {holder} until {until}
-            </Trans>
-          </p>
-        ) : null}
-        {actions.claimError ? <ActionError error={actions.claimError} /> : null}
+        {claim.error ? <ActionError error={claim.error} /> : null}
         {heldByOther ? (
           <>
-            <Button isDisabled={!session.isHuman} onPress={() => setReleaseOpen(true)}>
-              <Trans>Force release</Trans>
-            </Button>
+            <PromptDialog
+              trigger={
+                <Button isDisabled={!session.isHuman}>
+                  <Trans>Force release</Trans>
+                </Button>
+              }
+              title={t`Force release`}
+              intro={
+                <p>
+                  <Trans>
+                    Release {title} from {holder}?
+                  </Trans>
+                </p>
+              }
+              fieldLabel={t`Reason`}
+              submitLabel={t`Release the lease`}
+              pending={release.isPending}
+              error={release.error}
+              onSubmit={(reason, close) =>
+                release.mutate({ path: { ref: row.ref }, body: { force: true, reason } }, { onSuccess: close })
+              }
+            />
             {!session.isHuman ? (
               <p className={styles.muted}>
                 <Trans>Only a human session can force-release a lease</Trans>
@@ -90,29 +93,6 @@ export function MyWorkDetail({ row, now }: { row: WorkRow; now: number }) {
           </>
         ) : null}
       </div>
-      <Dialog isOpen={releaseOpen} onOpenChange={setReleaseOpen} aria-label={t`Force release`}>
-        <DialogTitle>
-          <Trans>Force release</Trans>
-        </DialogTitle>
-        <form className={styles.form} onSubmit={submitRelease}>
-          <p>
-            <Trans>
-              Release {title} from {holder}?
-            </Trans>
-          </p>
-          <TextField
-            label={t`Reason`}
-            value={reason}
-            onChange={setReason}
-            error={submitted && errors.reason ? t`A reason is required` : undefined}
-            autoFocus
-          />
-          {actions.releaseError ? <ActionError error={actions.releaseError} /> : null}
-          <Button type="submit" isDisabled={actions.releasing}>
-            <Trans>Release the lease</Trans>
-          </Button>
-        </form>
-      </Dialog>
     </div>
   );
 }

@@ -4,7 +4,7 @@ import { Checkbox, CheckboxGroup } from '@/shared/components/Checkbox/Checkbox';
 import { Radio, RadioGroup } from '@/shared/components/RadioGroup/RadioGroup';
 import { TextField } from '@/shared/components/TextField/TextField';
 import { hasFilters, type WorkFilters as Filters } from '@/domains/work/utils/parsers';
-import { statusOrder } from '@/domains/work/utils/selectors';
+import { statusOrder } from '@/domains/nodes/utils/selectors';
 import styles from './Work.module.scss';
 
 type Props = { filters: Filters; onChange: (filters: Filters) => void };
