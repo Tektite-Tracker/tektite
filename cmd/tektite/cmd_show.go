@@ -81,7 +81,7 @@ func (a *app) printShow(d view.ShowDoc) {
 		}
 		a.printf(a.out, "evidence: %s\n", line)
 	}
-	for _, g := range d.Gaps {
+	for _, g := range d.OpenItems {
 		state := event.StatusOpen
 		if g.Closed {
 			state = "closed"
@@ -89,7 +89,7 @@ func (a *app) printShow(d view.ShowDoc) {
 				state += " by " + g.Evidence
 			}
 		}
-		a.printf(a.out, "gap %s: %s (%s)\n", g.Block, g.Text, state)
+		a.printf(a.out, "open item %s: %s (%s)\n", g.Block, g.Text, state)
 	}
 	if d.Body != "" {
 		a.printf(a.out, "\n%s\n", d.Body)
@@ -106,6 +106,9 @@ func (a *app) printShow(d view.ShowDoc) {
 			line := fmt.Sprintf("  %s  %s  %s", h.At, h.Actor, h.Type)
 			if h.Override != "" {
 				line += fmt.Sprintf(" (override: %s)", h.Override)
+			}
+			if h.Forced {
+				line += fmt.Sprintf(" (forced, lease of %s released: %s)", h.Released, h.Reason)
 			}
 			a.printf(a.out, "%s\n", line)
 		}

@@ -1,0 +1,28 @@
+@use '@/shared/styles/mixins';
+
+.menu {
+  display: grid;
+  padding: var(--tektite-space-1);
+  outline: none;
+}
+
+.item {
+  padding: var(--tektite-space-2) var(--tektite-space-3);
+  border-radius: var(--tektite-radius-sm);
+  cursor: pointer;
+  outline: none;
+
+  &[data-focused] {
+    background: var(--tektite-color-surface-hover);
+  }
+
+  &[data-focus-visible] {
+    @include mixins.focus-ring;
+
+    outline-offset: -2px;
+  }
+
+  &[data-disabled] {
+    opacity: 0.5;
+  }
+}

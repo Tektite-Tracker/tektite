@@ -89,12 +89,12 @@ Feature: Policy gates
       Then no event is appended
       And the command exits with code 5
 
-    Scenario: Open gaps block completion
-      Given a policy "no open gaps before done"
-      And a ticket with one open gap
+    Scenario: Open items block completion
+      Given a policy "no open items before done"
+      And a ticket with one open item
       When an actor runs `tektite set-status auth-retry-3fa done`
       Then the command exits with code 5
-      And the output lists the open gap
+      And the output lists the open item
 
     Scenario: A human can override a gate with a reason
       Given a failing completion gate

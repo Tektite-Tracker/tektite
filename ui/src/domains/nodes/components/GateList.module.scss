@@ -1,0 +1,17 @@
+.gate {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--tektite-space-2);
+
+  &.met {
+    color: var(--tektite-color-success);
+  }
+
+  &.unmet {
+    color: var(--tektite-color-danger);
+  }
+}
+
+.reason {
+  color: var(--tektite-color-text);
+}

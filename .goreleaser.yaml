@@ -5,6 +5,7 @@ project_name: tektite
 before:
   hooks:
     - go mod tidy
+    - scripts/openapi.sh dist/openapi.json {{ .Version }}
 
 builds:
   - main: ./cmd/tektite
@@ -22,6 +23,10 @@ archives:
     format_overrides:
       - goos: windows
         formats: [zip]
+
+release:
+  extra_files:
+    - glob: dist/openapi.json
 
 checksum:
   name_template: checksums.txt
@@ -42,6 +47,7 @@ changelog:
       - '^docs:'
       - '^test:'
       - '^chore:'
+      - '^[a-z]+\(ui\)!?:'
       - '^Merge pull request'
 
 brews:

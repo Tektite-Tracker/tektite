@@ -13,6 +13,7 @@ import (
 type Result struct {
 	Name   string   `json:"name"`
 	Rule   string   `json:"rule"`
+	Blocks string   `json:"blocks"`
 	Met    bool     `json:"met"`
 	Reason string   `json:"reason"`
 	Items  []string `json:"items,omitempty"`
@@ -47,7 +48,7 @@ func (e *Env) approval(nf *store.NodeFile, g Gate, at time.Time) (Result, bool) 
 		events = before(events, at)
 	}
 	met, why := event.Fold(events, event.Options{}).Approved()
-	res := Result{Name: g.Name, Rule: g.Rule, Met: met}
+	res := Result{Name: g.Name, Rule: g.Rule, Blocks: g.Action(), Met: met}
 	if met {
 		res.Reason = fmt.Sprintf("plan %s is %s", plan.Ref, why)
 	} else {
@@ -67,7 +68,7 @@ func before(events []*parse.Event, at time.Time) []*parse.Event {
 }
 
 func (e *Env) evidence(nf *store.NodeFile, g Gate) Result {
-	res := Result{Name: g.Name, Rule: g.Rule}
+	res := Result{Name: g.Name, Rule: g.Rule, Blocks: g.Action()}
 	all := e.Snap.EvidenceFor(e.Graph, nf.Ref)
 	failing := 0
 	for _, ev := range all {
@@ -90,11 +91,11 @@ func (e *Env) evidence(nf *store.NodeFile, g Gate) Result {
 	return res
 }
 
-func (e *Env) OpenGaps(nf *store.NodeFile) []string {
+func (e *Env) OpenItems(nf *store.NodeFile) []string {
 	closed := e.Snap.ClosedBlocks(nf.Ref)
 	out := []string{}
 	for _, b := range nf.Node.Blocks {
-		if !b.Gap || b.Checked || (b.ID != "" && hasKey(closed, strings.ToLower(b.ID))) {
+		if !b.Open || b.Checked || (b.ID != "" && hasKey(closed, strings.ToLower(b.ID))) {
 			continue
 		}
 		item := b.Text
@@ -115,13 +116,13 @@ func (e *Env) OpenGaps(nf *store.NodeFile) []string {
 	return out
 }
 
-func (e *Env) gaps(nf *store.NodeFile, g Gate) Result {
-	open := e.OpenGaps(nf)
-	res := Result{Name: g.Name, Rule: g.Rule, Met: len(open) == 0, Items: open}
+func (e *Env) items(nf *store.NodeFile, g Gate) Result {
+	open := e.OpenItems(nf)
+	res := Result{Name: g.Name, Rule: g.Rule, Blocks: g.Action(), Met: len(open) == 0, Items: open}
 	if res.Met {
-		res.Reason = fmt.Sprintf("%s has no open gaps", nf.Ref)
+		res.Reason = fmt.Sprintf("%s has no open items", nf.Ref)
 	} else {
-		res.Reason = fmt.Sprintf("%s has %d open gap(s)", nf.Ref, len(open))
+		res.Reason = fmt.Sprintf("%s has %d open item(s)", nf.Ref, len(open))
 	}
 	return res
 }
@@ -154,8 +155,8 @@ func (p *Policy) Done(e *Env, nf *store.NodeFile) []Result {
 		switch g.Rule {
 		case RuleEvidence:
 			out = append(out, e.evidence(nf, g))
-		case RuleNoGaps:
-			out = append(out, e.gaps(nf, g))
+		case RuleNoItems:
+			out = append(out, e.items(nf, g))
 		}
 	}
 	return out
@@ -177,8 +178,8 @@ func (p *Policy) Explain(e *Env, nf *store.NodeFile) []Result {
 			}
 		case RuleEvidence:
 			out = append(out, e.evidence(nf, g))
-		case RuleNoGaps:
-			out = append(out, e.gaps(nf, g))
+		case RuleNoItems:
+			out = append(out, e.items(nf, g))
 		}
 	}
 	return out

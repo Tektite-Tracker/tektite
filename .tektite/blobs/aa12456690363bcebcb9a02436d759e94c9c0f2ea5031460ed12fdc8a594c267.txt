@@ -1,0 +1,1 @@
+ui: lint, lint:styles, typecheck, test (20 passed), build pass. Vitest scenarios: Wikilinks and typed links, Comparing two revisions. A node script confirmed a body with a script tag and raw HTML renders as escaped text and a javascript: link is dropped.

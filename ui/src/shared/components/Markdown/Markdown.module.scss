@@ -1,0 +1,53 @@
+.markdown {
+  min-width: 0;
+  line-height: var(--tektite-leading-normal);
+  overflow-wrap: anywhere;
+
+  :where(h1, h2, h3, h4) {
+    margin: var(--tektite-space-5) 0 var(--tektite-space-2);
+    line-height: var(--tektite-leading-tight);
+  }
+
+  :where(p, ul, ol, pre, blockquote, table) {
+    margin: 0 0 var(--tektite-space-3);
+  }
+
+  :where(code) {
+    padding: 0 var(--tektite-space-1);
+    border-radius: var(--tektite-radius-sm);
+    background: var(--tektite-color-surface-hover);
+    font-family: var(--tektite-font-mono);
+    font-size: 0.9em;
+  }
+
+  :where(pre) {
+    padding: var(--tektite-space-3);
+    border-radius: var(--tektite-radius-md);
+    background: var(--tektite-color-surface);
+    overflow-x: auto;
+  }
+
+  :where(pre code) {
+    padding: 0;
+    background: none;
+  }
+
+  :where(blockquote) {
+    padding-inline-start: var(--tektite-space-3);
+    border-inline-start: 3px solid var(--tektite-color-border-strong);
+    color: var(--tektite-color-text-muted);
+  }
+
+  :where(table) {
+    border-collapse: collapse;
+  }
+
+  :where(th, td) {
+    padding: var(--tektite-space-1) var(--tektite-space-3);
+    border: 1px solid var(--tektite-color-border);
+  }
+
+  :where(a) {
+    color: var(--tektite-color-accent);
+  }
+}

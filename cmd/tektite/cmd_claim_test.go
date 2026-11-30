@@ -139,6 +139,24 @@ func TestCLI_Claims(t *testing.T) {
 		}
 	})
 
+	t.Run("Lease start and length", func(t *testing.T) {
+		s := claimSandbox(t)
+		s.actorEvent("auth-retry-3fa", e1, "claim", "agent:a", "2026-11-27T11:50:00Z", "ttl: 30m\n")
+		var doc struct {
+			Claim struct {
+				Holder     string `json:"holder"`
+				StartedAt  string `json:"started_at"`
+				TTLSeconds int    `json:"ttl_seconds"`
+				ExpiresAt  string `json:"expires_at"`
+			} `json:"claim"`
+		}
+		decode(t, s.tektite("show", "auth-retry-3fa", "--json").stdout, &doc)
+		c := doc.Claim
+		if c.Holder != "agent:a" || c.StartedAt != "2026-11-27T11:50:00Z" || c.TTLSeconds != 1800 || c.ExpiresAt != "2026-11-27T12:20:00Z" {
+			t.Errorf("claim = %+v", c)
+		}
+	})
+
 	t.Run("Show and ls display the current claim", func(t *testing.T) {
 		s := claimSandbox(t)
 		s.actorEvent("auth-retry-3fa", e1, "claim", "agent:a", "2026-11-27T11:50:00Z", "ttl: 30m\n")
@@ -272,6 +290,79 @@ func TestCLI_Next(t *testing.T) {
 		again := s.as("agent:b", "next", "--claim")
 		if again.code != 0 || !strings.HasPrefix(again.stdout, "high-old-3f2") {
 			t.Errorf("second agent: %+v", again)
+		}
+	})
+}
+
+func TestCLI_ForceRelease(t *testing.T) {
+	claimed := func(t *testing.T) *sandbox {
+		s := claimSandbox(t)
+		s.actorEvent("auth-retry-3fa", e1, "claim", "agent:a", "2026-11-27T11:50:00Z", "ttl: 30m\n")
+		return s
+	}
+
+	t.Run("Force-releasing a live lease", func(t *testing.T) {
+		s := claimed(t)
+		got := s.as("human:ana", "release", "auth-retry-3fa", "--force", "--reason", "agent stuck")
+		if got.code != 0 {
+			t.Fatalf("result = %+v", got)
+		}
+		files := eventFiles(t, s, "auth-retry-3fa")
+		src := s.read(".tektite/events/auth-retry-3fa/" + files[len(files)-1])
+		for _, want := range []string{"type: release", "actor: human:ana", "force: true", "reason: agent stuck"} {
+			if !strings.Contains(src, want) {
+				t.Errorf("event lacks %q:\n%s", want, src)
+			}
+		}
+		var doc map[string]any
+		decode(t, s.tektite("show", "auth-retry-3fa", "--json").stdout, &doc)
+		if doc["claim"] != nil {
+			t.Errorf("claim = %v", doc["claim"])
+		}
+	})
+
+	t.Run("A reason is required", func(t *testing.T) {
+		s := claimed(t)
+		got := s.as("human:ana", "release", "auth-retry-3fa", "--force")
+		if got.code != exitUsage || len(eventFiles(t, s, "auth-retry-3fa")) != 1 {
+			t.Errorf("result = %+v", got)
+		}
+	})
+
+	t.Run("Only a human can force", func(t *testing.T) {
+		s := claimed(t)
+		got := s.as("agent:b", "release", "auth-retry-3fa", "--force", "--reason", "x")
+		if got.code != exitPolicy || len(eventFiles(t, s, "auth-retry-3fa")) != 1 {
+			t.Errorf("result = %+v", got)
+		}
+	})
+
+	t.Run("Releasing without force is unchanged", func(t *testing.T) {
+		s := claimed(t)
+		got := s.as("agent:b", "release", "auth-retry-3fa")
+		if got.code != exitConflict || len(eventFiles(t, s, "auth-retry-3fa")) != 1 {
+			t.Errorf("result = %+v", got)
+		}
+	})
+
+	t.Run("The history shows the force", func(t *testing.T) {
+		s := claimed(t)
+		s.as("human:ana", "release", "auth-retry-3fa", "--force", "--reason", "agent stuck")
+		out := s.tektite("show", "auth-retry-3fa").stdout
+		if !strings.Contains(out, "human:ana  release (forced, lease of agent:a released: agent stuck)") {
+			t.Errorf("show =\n%s", out)
+		}
+		var doc struct {
+			History []struct {
+				Forced   bool   `json:"forced"`
+				Reason   string `json:"reason"`
+				Released string `json:"released"`
+			} `json:"history"`
+		}
+		decode(t, s.tektite("show", "auth-retry-3fa", "--json").stdout, &doc)
+		last := doc.History[len(doc.History)-1]
+		if !last.Forced || last.Reason != "agent stuck" || last.Released != "agent:a" {
+			t.Errorf("history = %+v", doc.History)
 		}
 	})
 }

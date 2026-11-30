@@ -23,6 +23,9 @@ func (s *Service) loadPolicy() (*policy.Policy, []parse.Diagnostic, error) {
 	if err != nil {
 		return nil, nil, fmt.Errorf("load policy: %w", err)
 	}
+	if p != nil && p.Renamed {
+		return p, []parse.Diagnostic{parse.Deprecated(policy.RenamedRuleNote)}, nil
+	}
 	return p, nil, nil
 }
 
@@ -65,7 +68,7 @@ func (s *Service) gateClaim(c context, now time.Time) ([]parse.Diagnostic, error
 		return nil, err
 	}
 	if failed := policy.Failed(p.Claim(policy.NewEnv(c.snap), c.nf, c.actor, now)); len(failed) > 0 {
-		return nil, gateBlocked("claim", c.nf.Ref, failed, false)
+		return nil, gateBlocked(parse.EventClaim, c.nf.Ref, failed, false)
 	}
 	return warnings, nil
 }
@@ -105,4 +108,35 @@ func (s *Service) Explain(ref string) (*Explained, error) {
 		return nil, fmt.Errorf("policy explain: %w", err)
 	}
 	return &Explained{Ref: nf.Ref, Gates: p.Explain(policy.NewEnv(snap), nf), Warnings: warnings}, nil
+}
+
+type PolicyGate struct {
+	Name   string   `json:"name"`
+	Rule   string   `json:"rule"`
+	Kinds  []string `json:"kinds"`
+	Labels []string `json:"labels"`
+	Blocks string   `json:"blocks"`
+}
+
+type PolicyDoc struct {
+	Path     string             `json:"path"`
+	Version  int                `json:"version"`
+	Gates    []PolicyGate       `json:"gates"`
+	Warnings []parse.Diagnostic `json:"warnings"`
+}
+
+func (s *Service) Policy() (*PolicyDoc, error) {
+	p, warnings, err := s.loadPolicy()
+	if err != nil {
+		return nil, err
+	}
+	doc := &PolicyDoc{Gates: []PolicyGate{}, Warnings: append([]parse.Diagnostic{}, warnings...)}
+	if p == nil {
+		return doc, nil
+	}
+	doc.Path, doc.Version = s.Repo.Rel(policy.Path(s.Repo)), p.Version
+	for _, g := range p.Gates {
+		doc.Gates = append(doc.Gates, PolicyGate{Name: g.Name, Rule: g.Rule, Kinds: append([]string{}, g.Kinds...), Labels: append([]string{}, g.Labels...), Blocks: g.Action()})
+	}
+	return doc, nil
 }

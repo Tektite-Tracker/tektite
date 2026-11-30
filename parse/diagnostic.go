@@ -34,6 +34,7 @@ const (
 	CodeConcurrentStatus     = "TKT-N003"
 	CodeClaimConflict        = "TKT-N004"
 	CodeIgnoredLeaseEvent    = "TKT-N005"
+	CodeDeprecatedName       = "TKT-N006"
 )
 
 type Diagnostic struct {
@@ -42,6 +43,10 @@ type Diagnostic struct {
 	Message  string   `json:"message"`
 	Line     int      `json:"line,omitempty"`
 	Field    string   `json:"field,omitempty"`
+}
+
+func Deprecated(message string) Diagnostic {
+	return Diagnostic{Code: CodeDeprecatedName, Severity: SeverityNote, Message: message}
 }
 
 func severityOf(code string) Severity {

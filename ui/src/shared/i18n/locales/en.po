@@ -1,0 +1,1354 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-11-29 22:21+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+#: src/domains/policy/components/GateCard.tsx
+msgid " Missing: {missing}"
+msgstr " Missing: {missing}"
+
+#: src/domains/specs/components/SpecRow.tsx
+msgid "{awaiting} awaiting approval"
+msgstr "{awaiting} awaiting approval"
+
+#: src/domains/board/components/BoardCard.tsx
+msgid "{blockers} blockers"
+msgstr "{blockers} blockers"
+
+#: src/domains/specs/components/SpecProgress.tsx
+msgid "{done} of {total} done"
+msgstr "{done} of {total} done"
+
+#: src/domains/nodes/components/NodeSide.tsx
+#: src/domains/work/components/WorkRow.tsx
+msgid "{holder}, {left} left"
+msgstr "{holder}, {left} left"
+
+#: src/domains/nodes/components/NodeSide.tsx
+#: src/domains/work/components/WorkRow.tsx
+msgid "{holder}, lease expired"
+msgstr "{holder}, lease expired"
+
+#: src/domains/agents/components/AgentLeases.tsx
+#: src/domains/my-work/components/MyWorkRow.tsx
+msgid "{left} left"
+msgstr "{left} left"
+
+#: src/domains/specs/components/SpecRow.tsx
+msgid "{openGaps} open gaps"
+msgstr "{openGaps} open gaps"
+
+#: src/domains/nodes/components/NodeSide.tsx
+msgid "{target} (not found)"
+msgstr "{target} (not found)"
+
+#: src/domains/gaps/components/GapDetail.tsx
+msgid "A gap, with its own status"
+msgstr "A gap, with its own status"
+
+#: src/domains/shell/components/StatusBar.tsx
+msgid "Acting as {actor}"
+msgstr "Acting as {actor}"
+
+#: src/domains/nodes/components/NodeActions.tsx
+msgid "Actions"
+msgstr "Actions"
+
+#: src/routes/-BoardPage.tsx
+#: src/routes/-WorkPage.tsx
+msgid "Active"
+msgstr "Active"
+
+#: src/domains/shell/hooks/useScreens.ts
+#: src/routes/-ActivityPage.tsx
+msgid "Activity"
+msgstr "Activity"
+
+#: src/domains/activity/components/ActivityFilters.tsx
+msgid "Actor"
+msgstr "Actor"
+
+#: src/routes/-AgentsPage.tsx
+msgid "Actors"
+msgstr "Actors"
+
+#: src/domains/nodes/hooks/useCreateNodeCommands.ts
+msgid "add"
+msgstr "add"
+
+#: src/domains/nodes/components/LinkForm.tsx
+msgid "Add a link"
+msgstr "Add a link"
+
+#: src/domains/nodes/components/NoteForm.tsx
+msgid "Add a note"
+msgstr "Add a note"
+
+#: src/routes/-PolicyPage.tsx
+msgid "Add gates to .tektite/policy.md to enforce rules."
+msgstr "Add gates to .tektite/policy.md to enforce rules."
+
+#: src/domains/nodes/components/LinkForm.tsx
+msgid "Add link"
+msgstr "Add link"
+
+#: src/domains/nodes/components/NoteForm.tsx
+msgid "Add note"
+msgstr "Add note"
+
+#: src/routes/-AgentsPage.tsx
+msgid "Agent setup documentation"
+msgstr "Agent setup documentation"
+
+#: src/domains/shell/hooks/useScreens.ts
+#: src/routes/-AgentsPage.tsx
+#: src/routes/-MyWorkPage.tsx
+msgid "Agents"
+msgstr "Agents"
+
+#: src/shared/components/FilterBar/FilterBar.tsx
+msgid "All"
+msgstr "All"
+
+#: src/routes/-AgentsPage.tsx
+msgid "An agent gets work by running tektite next and claiming a ticket. Set it up from the documentation."
+msgstr "An agent gets work by running tektite next and claiming a ticket. Set it up from the documentation."
+
+#: src/domains/gaps/components/GapDetail.tsx
+msgid "An open item in the body of {host}"
+msgstr "An open item in the body of {host}"
+
+#: src/domains/shell/components/StatusBar.tsx
+msgid "API {apiVersion}"
+msgstr "API {apiVersion}"
+
+#: src/domains/shell/hooks/useSettingsCommands.ts
+msgid "appearance"
+msgstr "appearance"
+
+#: src/domains/policy/components/GateCard.tsx
+msgid "Applies to {kinds}"
+msgstr "Applies to {kinds}"
+
+#: src/domains/policy/components/GateCard.tsx
+msgid "Applies to every kind"
+msgstr "Applies to every kind"
+
+#: src/routes/-ViewsPage.tsx
+msgid "Apply filters on Work, Board or Inbox and choose Save view. Views stay on this device."
+msgstr "Apply filters on Work, Board or Inbox and choose Save view. Views stay on this device."
+
+#: src/routes/-InboxPage.tsx
+msgid "Approval"
+msgstr "Approval"
+
+#: src/domains/inbox/components/InboxDetail.tsx
+#: src/domains/nodes/components/PlanApproval.tsx
+msgid "Approve"
+msgstr "Approve"
+
+#: src/domains/inbox/components/InboxDetail.tsx
+msgid "Approve revision {revision}"
+msgstr "Approve revision {revision}"
+
+#: src/domains/nodes/components/PlanApproval.tsx
+msgid "Approve revision {viewed}"
+msgstr "Approve revision {viewed}"
+
+#: src/domains/specs/components/SpecTree.tsx
+msgid "Approved at revision {revision}"
+msgstr "Approved at revision {revision}"
+
+#: src/domains/nodes/components/ApprovalState.tsx
+msgid "Approved by {actor} at revision {revision} on {when}"
+msgstr "Approved by {actor} at revision {revision} on {when}"
+
+#: src/routes/-EvidencePage.tsx
+msgid "Attach some with tektite attach-evidence."
+msgstr "Attach some with tektite attach-evidence."
+
+#: src/domains/nodes/components/NodeTabs.tsx
+msgid "Attached to this node"
+msgstr "Attached to this node"
+
+#: src/domains/activity/components/ActivityEntry.tsx
+#: src/domains/agents/components/AgentCard.tsx
+msgid "Automated"
+msgstr "Automated"
+
+#: src/domains/specs/components/SpecTree.tsx
+msgid "Awaiting approval"
+msgstr "Awaiting approval"
+
+#: src/domains/nodes/components/ApprovalState.tsx
+msgid "Awaiting approval. These tickets are held back:"
+msgstr "Awaiting approval. These tickets are held back:"
+
+#: src/domains/work/components/WorkFilters.tsx
+#: src/routes/-BoardPage.tsx
+#: src/routes/-WorkPage.tsx
+msgid "Blocked"
+msgstr "Blocked"
+
+#: src/domains/work/components/WorkRow.tsx
+msgid "Blocked by {blockers}"
+msgstr "Blocked by {blockers}"
+
+#: src/domains/gaps/components/GapDetail.tsx
+msgid "Blocks"
+msgstr "Blocks"
+
+#: src/domains/gaps/components/GapRow.tsx
+msgid "Blocks {blocked}"
+msgstr "Blocks {blocked}"
+
+#: src/domains/gaps/components/GapRow.tsx
+msgid "Blocks {blocked} from done"
+msgstr "Blocks {blocked} from done"
+
+#: src/domains/policy/components/GateCard.tsx
+msgid "Blocks {blocks}"
+msgstr "Blocks {blocks}"
+
+#: src/domains/gaps/components/GapDetail.tsx
+#: src/domains/specs/components/SpecOverview.tsx
+msgid "Blocks nothing"
+msgstr "Blocks nothing"
+
+#: src/domains/shell/hooks/useScreens.ts
+#: src/routes/-BoardPage.tsx
+msgid "Board"
+msgstr "Board"
+
+#: src/routes/-PolicyPage.tsx
+msgid "Check a node (reference)"
+msgstr "Check a node (reference)"
+
+#: src/domains/shell/components/ConnectionGate.tsx
+msgid "Check that tektite serve is running, then retry."
+msgstr "Check that tektite serve is running, then retry."
+
+#: src/domains/my-work/components/MyWorkDetail.tsx
+#: src/domains/nodes/components/NodeActions.tsx
+#: src/domains/work/components/WorkDetail.tsx
+msgid "Claim"
+msgstr "Claim"
+
+#: src/domains/nodes/hooks/useNodeCommands.ts
+msgid "Claim {title}"
+msgstr "Claim {title}"
+
+#: src/domains/agents/components/AgentLeases.tsx
+msgid "claimed {since} ago"
+msgstr "claimed {since} ago"
+
+#: src/routes/-ActivityPage.tsx
+#: src/routes/-EvidencePage.tsx
+#: src/routes/-WorkPage.tsx
+#: src/shared/components/FilterBar/FilterBar.tsx
+msgid "Clear filters"
+msgstr "Clear filters"
+
+#: src/domains/gaps/components/CloseItemDialog.tsx
+msgid "Close open item"
+msgstr "Close open item"
+
+#: src/domains/gaps/components/GapDetail.tsx
+#: src/domains/nodes/components/NodeTabs.tsx
+msgid "Closed"
+msgstr "Closed"
+
+#: src/domains/gaps/components/GapDetail.tsx
+msgid "Closed with evidence {evidence}"
+msgstr "Closed with evidence {evidence}"
+
+#: src/domains/evidence/components/EvidenceDetail.tsx
+msgid "Collapse output"
+msgstr "Collapse output"
+
+#: src/domains/shell/components/Sidebar.tsx
+msgid "Collapse the sidebar"
+msgstr "Collapse the sidebar"
+
+#: src/domains/shell/components/SettingsDialog.tsx
+msgid "Comfortable"
+msgstr "Comfortable"
+
+#: src/domains/evidence/components/EvidenceDetail.tsx
+msgid "Command output"
+msgstr "Command output"
+
+#: src/domains/shell/components/CommandPalette.tsx
+msgid "Command palette"
+msgstr "Command palette"
+
+#: src/domains/evidence/components/EvidenceDetail.tsx
+msgid "Commit"
+msgstr "Commit"
+
+#: src/domains/shell/components/SettingsDialog.tsx
+msgid "Compact"
+msgstr "Compact"
+
+#: src/domains/shell/components/StatusBar.tsx
+msgid "Connected"
+msgstr "Connected"
+
+#: src/domains/shell/components/ConnectionGate.tsx
+msgid "Connecting to the server"
+msgstr "Connecting to the server"
+
+#: src/domains/views/components/ViewRow.tsx
+msgid "Copy address"
+msgstr "Copy address"
+
+#: src/domains/views/components/ViewRow.tsx
+msgid "Copy address of {name}"
+msgstr "Copy address of {name}"
+
+#: src/shared/components/CopyPath/CopyPath.tsx
+msgid "Copy path"
+msgstr "Copy path"
+
+#: src/domains/health/components/HealthCounts.tsx
+msgid "Counts"
+msgstr "Counts"
+
+#: src/domains/nodes/hooks/useCreateNodeCommands.ts
+msgid "create"
+msgstr "create"
+
+#: src/routes/-BoardPage.tsx
+#: src/routes/-WorkPage.tsx
+msgid "Create a ticket with tektite new ticket."
+msgstr "Create a ticket with tektite new ticket."
+
+#: src/domains/gaps/components/CreateGapDialog.tsx
+msgid "Create gap"
+msgstr "Create gap"
+
+#: src/routes/-SpecsPage.tsx
+msgid "Create one with tektite new spec."
+msgstr "Create one with tektite new spec."
+
+#: src/domains/nodes/components/CreateNodeDialog.tsx
+msgid "Create plan"
+msgstr "Create plan"
+
+#: src/domains/nodes/components/CreateNodeDialog.tsx
+msgid "Create ticket"
+msgstr "Create ticket"
+
+#: src/domains/nodes/components/CreateNodeDialog.tsx
+msgid "Created under {parent}"
+msgstr "Created under {parent}"
+
+#: src/domains/shell/components/SettingsDialog.tsx
+msgid "Dark"
+msgstr "Dark"
+
+#: src/domains/views/components/ViewRow.tsx
+msgid "Delete"
+msgstr "Delete"
+
+#: src/domains/views/components/ViewRow.tsx
+msgid "Delete {name}"
+msgstr "Delete {name}"
+
+#: src/domains/shell/components/SettingsDialog.tsx
+msgid "Density"
+msgstr "Density"
+
+#: src/routes/-MyWorkPage.tsx
+#: src/routes/-WorkPage.tsx
+msgid "Details"
+msgstr "Details"
+
+#: src/domains/nodes/components/NodeSide.tsx
+msgid "Diagnostics"
+msgstr "Diagnostics"
+
+#: src/shared/components/DiffView/DiffView.tsx
+msgid "Differences"
+msgstr "Differences"
+
+#: src/routes/-BoardPage.tsx
+#: src/routes/-WorkPage.tsx
+msgid "Done"
+msgstr "Done"
+
+#: src/routes/-BoardPage.tsx
+#: src/routes/-WorkPage.tsx
+msgid "Dropped"
+msgstr "Dropped"
+
+#: src/domains/health/components/HealthCounts.tsx
+#: src/routes/-HealthPage.tsx
+msgid "Errors"
+msgstr "Errors"
+
+#: src/domains/activity/components/ActivityFilters.tsx
+msgid "Event type"
+msgstr "Event type"
+
+#: src/routes/-ActivityPage.tsx
+msgid "Events appear here as people and agents act."
+msgstr "Events appear here as people and agents act."
+
+#: src/routes/-ActivityPage.tsx
+msgid "Events, newest first"
+msgstr "Events, newest first"
+
+#: src/domains/nodes/components/NodeTabs.tsx
+#: src/domains/shell/hooks/useScreens.ts
+#: src/routes/-EvidencePage.tsx
+msgid "Evidence"
+msgstr "Evidence"
+
+#: src/routes/-EvidencePage.tsx
+msgid "Evidence details"
+msgstr "Evidence details"
+
+#: src/domains/evidence/components/EvidenceRow.tsx
+#: src/domains/nodes/components/NodeTabs.tsx
+msgid "Exit code {code}"
+msgstr "Exit code {code}"
+
+#: src/domains/evidence/components/EvidenceDetail.tsx
+msgid "Exit code {code} · {actor} · {when}"
+msgstr "Exit code {code} · {actor} · {when}"
+
+#: src/domains/shell/components/Sidebar.tsx
+msgid "Expand the sidebar"
+msgstr "Expand the sidebar"
+
+#: src/domains/agents/components/AgentLeases.tsx
+msgid "Expired, anyone can claim it"
+msgstr "Expired, anyone can claim it"
+
+#: src/domains/agents/components/AgentCard.tsx
+#: src/domains/evidence/components/EvidenceFilters.tsx
+#: src/domains/evidence/components/EvidenceRow.tsx
+#: src/routes/-EvidencePage.tsx
+msgid "Failing"
+msgstr "Failing"
+
+#: src/domains/nodes/components/ActionError.tsx
+msgid "Failing gates"
+msgstr "Failing gates"
+
+#: src/domains/nodes/components/GateList.tsx
+#: src/domains/policy/components/GateCard.tsx
+msgid "Fails"
+msgstr "Fails"
+
+#: src/domains/inbox/components/InboxRow.tsx
+msgid "Fails: {names}"
+msgstr "Fails: {names}"
+
+#: src/domains/nodes/components/NodeSide.tsx
+msgid "File"
+msgstr "File"
+
+#: src/shared/components/FilterBar/FilterBar.tsx
+msgid "Filters"
+msgstr "Filters"
+
+#: src/domains/agents/components/AgentLeases.tsx
+#: src/domains/my-work/components/MyWorkDetail.tsx
+msgid "Force release"
+msgstr "Force release"
+
+#: src/domains/agents/components/AgentLeases.tsx
+msgid "Force release {ticket}"
+msgstr "Force release {ticket}"
+
+#: src/domains/nodes/components/RevisionCompare.tsx
+msgid "From revision"
+msgstr "From revision"
+
+#: src/domains/gaps/components/GapRow.tsx
+#: src/domains/inbox/components/InboxFilters.tsx
+msgid "Gap"
+msgstr "Gap"
+
+#: src/routes/-GapsPage.tsx
+msgid "Gap details"
+msgstr "Gap details"
+
+#: src/domains/nodes/components/NodeTabs.tsx
+#: src/domains/shell/hooks/useScreens.ts
+#: src/routes/-GapsPage.tsx
+msgid "Gaps"
+msgstr "Gaps"
+
+#: src/routes/-GapsPage.tsx
+msgid "Gaps and open items"
+msgstr "Gaps and open items"
+
+#: src/domains/inbox/components/InboxDetail.tsx
+#: src/domains/nodes/components/NodeSide.tsx
+#: src/routes/-PolicyPage.tsx
+msgid "Gates"
+msgstr "Gates"
+
+#: src/domains/shell/hooks/useScreenCommands.ts
+msgid "Go to {label}"
+msgstr "Go to {label}"
+
+#: src/routes/-InboxPage.tsx
+msgid "Go to My work"
+msgstr "Go to My work"
+
+#: src/routes/-NotFound.tsx
+msgid "Go to the Inbox"
+msgstr "Go to the Inbox"
+
+#: src/routes/-MyWorkPage.tsx
+msgid "Go to Work"
+msgstr "Go to Work"
+
+#: src/domains/shell/hooks/useScreens.ts
+#: src/routes/-HealthPage.tsx
+msgid "Health"
+msgstr "Health"
+
+#: src/domains/nodes/components/ApprovalState.tsx
+msgid "Held back"
+msgstr "Held back"
+
+#: src/domains/my-work/components/MyWorkDetail.tsx
+msgid "Held by {holder} until {until}"
+msgstr "Held by {holder} until {until}"
+
+#: src/domains/my-work/components/MyWorkDetail.tsx
+msgid "Held by someone else"
+msgstr "Held by someone else"
+
+#: src/domains/nodes/components/NodeTabs.tsx
+msgid "History"
+msgstr "History"
+
+#: src/domains/activity/components/ActivityEntry.tsx
+#: src/domains/agents/components/AgentCard.tsx
+msgid "Human"
+msgstr "Human"
+
+#: src/domains/agents/components/AgentCard.tsx
+msgid "Idle"
+msgstr "Idle"
+
+#: src/domains/agents/components/AgentCard.tsx
+msgid "Idle, last active {last} ago"
+msgstr "Idle, last active {last} ago"
+
+#: src/domains/shell/hooks/useScreens.ts
+#: src/routes/-InboxPage.tsx
+msgid "Inbox"
+msgstr "Inbox"
+
+#: src/routes/-HealthPage.tsx
+msgid "Include the stale evidence check"
+msgstr "Include the stale evidence check"
+
+#: src/domains/inbox/components/InboxDetail.tsx
+#: src/domains/inbox/components/InboxFilters.tsx
+#: src/domains/my-work/components/MyWorkDetail.tsx
+#: src/domains/nodes/components/NodeSide.tsx
+#: src/domains/work/components/WorkDetail.tsx
+#: src/domains/work/components/WorkFilters.tsx
+msgid "Kind"
+msgstr "Kind"
+
+#: src/domains/nodes/components/NodeSide.tsx
+msgid "Labels"
+msgstr "Labels"
+
+#: src/domains/inbox/components/InboxFilters.tsx
+#: src/domains/work/components/WorkFilters.tsx
+msgid "Labels (comma separated)"
+msgstr "Labels (comma separated)"
+
+#: src/domains/policy/components/GateCard.tsx
+msgid "Labels {labels}"
+msgstr "Labels {labels}"
+
+#: src/domains/shell/components/SettingsDialog.tsx
+msgid "Language"
+msgstr "Language"
+
+#: src/domains/shell/hooks/useSettingsCommands.ts
+msgid "Language: English"
+msgstr "Language: English"
+
+#: src/domains/shell/hooks/useSettingsCommands.ts
+msgid "Language: Spanish"
+msgstr "Language: Spanish"
+
+#: src/domains/inbox/components/InboxDetail.tsx
+msgid "Latest evidence"
+msgstr "Latest evidence"
+
+#: src/domains/nodes/hooks/useNodeCommands.ts
+msgid "lease"
+msgstr "lease"
+
+#: src/domains/my-work/components/MyWorkRow.tsx
+msgid "Lease expired"
+msgstr "Lease expired"
+
+#: src/domains/my-work/components/MyWorkDetail.tsx
+#: src/domains/nodes/components/NodeSide.tsx
+msgid "Lease holder"
+msgstr "Lease holder"
+
+#: src/domains/agents/components/AgentCard.tsx
+msgid "Lease on {title} released by a human ({by})"
+msgstr "Lease on {title} released by a human ({by})"
+
+#: src/domains/agents/components/AgentCard.tsx
+msgid "Leases"
+msgstr "Leases"
+
+#: src/domains/shell/components/SettingsDialog.tsx
+msgid "Light"
+msgstr "Light"
+
+#: src/domains/health/components/Finding.tsx
+msgid "line {line}"
+msgstr "line {line}"
+
+#: src/domains/nodes/components/LinkForm.tsx
+msgid "Link type"
+msgstr "Link type"
+
+#: src/domains/nodes/components/NodeSide.tsx
+msgid "Links"
+msgstr "Links"
+
+#: src/domains/shell/components/StatusBar.tsx
+msgid "Live updates"
+msgstr "Live updates"
+
+#: src/routes/-ActivityPage.tsx
+msgid "Load older events"
+msgstr "Load older events"
+
+#: src/shared/components/Skeleton/Skeleton.tsx
+msgid "Loading"
+msgstr "Loading"
+
+#: src/domains/gaps/components/GapDetail.tsx
+msgid "Mark done"
+msgstr "Mark done"
+
+#: src/shared/components/AppFrame/AppFrame.tsx
+msgid "Menu"
+msgstr "Menu"
+
+#: src/domains/inbox/components/InboxDetail.tsx
+msgid "met"
+msgstr "met"
+
+#: src/routes/-MyWorkPage.tsx
+msgid "Mine"
+msgstr "Mine"
+
+#: src/domains/nodes/components/ActionError.tsx
+#: src/domains/nodes/components/GateList.tsx
+msgid "Missing: {list}"
+msgstr "Missing: {list}"
+
+#: src/domains/board/components/BoardCard.tsx
+msgid "Move"
+msgstr "Move"
+
+#: src/domains/board/components/BoardCard.tsx
+msgid "Move {title}"
+msgstr "Move {title}"
+
+#: src/domains/shell/hooks/useScreens.ts
+#: src/routes/-MyWorkPage.tsx
+msgid "My work"
+msgstr "My work"
+
+#: src/domains/views/components/SaveViewButton.tsx
+#: src/domains/views/components/ViewRow.tsx
+msgid "Name"
+msgstr "Name"
+
+#: src/domains/gaps/components/CreateGapDialog.tsx
+msgid "New gap"
+msgstr "New gap"
+
+#: src/domains/nodes/components/CreateNodeDialog.tsx
+#: src/domains/nodes/hooks/useCreateNodeCommands.ts
+#: src/domains/specs/components/SpecOverview.tsx
+msgid "New plan"
+msgstr "New plan"
+
+#: src/domains/nodes/components/CreateNodeDialog.tsx
+#: src/domains/nodes/hooks/useCreateNodeCommands.ts
+#: src/domains/specs/components/SpecOverview.tsx
+msgid "New ticket"
+msgstr "New ticket"
+
+#: src/routes/-MyWorkPage.tsx
+msgid "Next up"
+msgstr "Next up"
+
+#: src/routes/-AgentsPage.tsx
+msgid "No agent has acted yet"
+msgstr "No agent has acted yet"
+
+#: src/domains/evidence/components/EvidenceDetail.tsx
+msgid "No commit recorded"
+msgstr "No commit recorded"
+
+#: src/shared/components/DiffView/DiffView.tsx
+msgid "No differences"
+msgstr "No differences"
+
+#: src/routes/-ActivityPage.tsx
+msgid "No events match these filters"
+msgstr "No events match these filters"
+
+#: src/routes/-EvidencePage.tsx
+msgid "No evidence matches these filters"
+msgstr "No evidence matches these filters"
+
+#: src/domains/inbox/components/InboxDetail.tsx
+#: src/domains/nodes/components/NodeTabs.tsx
+msgid "No evidence yet"
+msgstr "No evidence yet"
+
+#: src/domains/inbox/components/InboxDetail.tsx
+#: src/domains/nodes/components/NodeSide.tsx
+#: src/routes/-PolicyPage.tsx
+msgid "No gates apply"
+msgstr "No gates apply"
+
+#: src/domains/nodes/components/NodeTabs.tsx
+msgid "No history yet"
+msgstr "No history yet"
+
+#: src/domains/evidence/components/EvidenceDetail.tsx
+msgid "No later commit touched its files."
+msgstr "No later commit touched its files."
+
+#: src/domains/nodes/components/NodeSide.tsx
+msgid "No links"
+msgstr "No links"
+
+#: src/routes/-WorkPage.tsx
+msgid "No nodes match these filters"
+msgstr "No nodes match these filters"
+
+#: src/domains/specs/components/SpecOverview.tsx
+#: src/routes/-GapsPage.tsx
+msgid "No open gaps"
+msgstr "No open gaps"
+
+#: src/domains/nodes/components/NodeTabs.tsx
+msgid "No open items or gaps"
+msgstr "No open items or gaps"
+
+#: src/domains/agents/components/AgentCard.tsx
+msgid "No result"
+msgstr "No result"
+
+#: src/routes/-ViewsPage.tsx
+msgid "No saved views"
+msgstr "No saved views"
+
+#: src/domains/specs/components/SpecOverview.tsx
+#: src/domains/specs/components/SpecProgress.tsx
+msgid "No tickets yet"
+msgstr "No tickets yet"
+
+#: src/routes/-MyWorkPage.tsx
+msgid "No work is in progress"
+msgstr "No work is in progress"
+
+#: src/domains/my-work/components/MyWorkDetail.tsx
+msgid "Nobody"
+msgstr "Nobody"
+
+#: src/domains/activity/components/ActivityFilters.tsx
+msgid "Node kind"
+msgstr "Node kind"
+
+#: src/domains/shell/components/StatusBar.tsx
+msgid "Not connected"
+msgstr "Not connected"
+
+#: src/domains/evidence/components/EvidenceDetail.tsx
+msgid "Not the current commit"
+msgstr "Not the current commit"
+
+#: src/domains/nodes/components/NoteForm.tsx
+msgid "Note"
+msgstr "Note"
+
+#: src/domains/health/components/HealthCounts.tsx
+#: src/routes/-HealthPage.tsx
+msgid "Notes"
+msgstr "Notes"
+
+#: src/routes/-ActivityPage.tsx
+msgid "Nothing has happened yet"
+msgstr "Nothing has happened yet"
+
+#: src/routes/-MyWorkPage.tsx
+msgid "Nothing is leased and nothing was touched recently."
+msgstr "Nothing is leased and nothing was touched recently."
+
+#: src/routes/-InboxPage.tsx
+msgid "Nothing is waiting on a human right now."
+msgstr "Nothing is waiting on a human right now."
+
+#: src/domains/shell/components/CommandPalette.tsx
+msgid "Nothing matches"
+msgstr "Nothing matches"
+
+#: src/routes/-NotFound.tsx
+msgid "Nothing matches this address."
+msgstr "Nothing matches this address."
+
+#: src/routes/-InboxPage.tsx
+msgid "Nothing needs your attention"
+msgstr "Nothing needs your attention"
+
+#: src/domains/specs/components/SpecOverview.tsx
+msgid "Nothing under this spec yet"
+msgstr "Nothing under this spec yet"
+
+#: src/domains/nodes/components/PlanApproval.tsx
+msgid "Only a human session can approve"
+msgstr "Only a human session can approve"
+
+#: src/domains/agents/components/AgentLeases.tsx
+#: src/domains/gaps/components/GapDetail.tsx
+#: src/domains/inbox/components/InboxDetail.tsx
+msgid "Only a human session can do this"
+msgstr "Only a human session can do this"
+
+#: src/domains/my-work/components/MyWorkDetail.tsx
+msgid "Only a human session can force-release a lease"
+msgstr "Only a human session can force-release a lease"
+
+#: src/domains/nodes/components/NodeTabs.tsx
+#: src/routes/-BoardPage.tsx
+#: src/routes/-WorkPage.tsx
+msgid "Open"
+msgstr "Open"
+
+#: src/domains/specs/components/SpecOverview.tsx
+msgid "Open gaps"
+msgstr "Open gaps"
+
+#: src/domains/gaps/components/GapRow.tsx
+msgid "Open item"
+msgstr "Open item"
+
+#: src/domains/gaps/components/GapRow.tsx
+msgid "Open item in {host}"
+msgstr "Open item in {host}"
+
+#: src/routes/-GapsPage.tsx
+msgid "Open items"
+msgstr "Open items"
+
+#: src/domains/shell/hooks/useSettingsCommands.ts
+msgid "Open settings"
+msgstr "Open settings"
+
+#: src/routes/-BoardPage.tsx
+#: src/routes/-WorkPage.tsx
+msgid "Other"
+msgstr "Other"
+
+#: src/domains/evidence/components/EvidenceDetail.tsx
+msgid "Output"
+msgstr "Output"
+
+#: src/routes/-InboxPage.tsx
+msgid "Override"
+msgstr "Override"
+
+#: src/domains/inbox/components/InboxDetail.tsx
+msgid "Override and mark done"
+msgstr "Override and mark done"
+
+#: src/domains/inbox/components/InboxDetail.tsx
+msgid "Override the gate"
+msgstr "Override the gate"
+
+#: src/routes/-NotFound.tsx
+msgid "Page not found"
+msgstr "Page not found"
+
+#: src/domains/inbox/components/InboxDetail.tsx
+#: src/domains/nodes/components/NodeSide.tsx
+#: src/domains/work/components/WorkDetail.tsx
+msgid "Parent"
+msgstr "Parent"
+
+#: src/domains/nodes/components/GateList.tsx
+#: src/domains/policy/components/GateCard.tsx
+msgid "Passes"
+msgstr "Passes"
+
+#: src/domains/policy/components/GateCard.tsx
+msgid "Passes for this node"
+msgstr "Passes for this node"
+
+#: src/domains/agents/components/AgentCard.tsx
+#: src/domains/evidence/components/EvidenceFilters.tsx
+#: src/domains/evidence/components/EvidenceRow.tsx
+#: src/routes/-EvidencePage.tsx
+msgid "Passing"
+msgstr "Passing"
+
+#: src/domains/gaps/components/CloseItemDialog.tsx
+msgid "Passing evidence"
+msgstr "Passing evidence"
+
+#: src/domains/gaps/utils/parsers.ts
+msgid "Passing evidence for that node is required"
+msgstr "Passing evidence for that node is required"
+
+#: src/domains/nodes/components/RevisionCompare.tsx
+msgid "Pick an older and a newer revision"
+msgstr "Pick an older and a newer revision"
+
+#: src/domains/inbox/components/InboxFilters.tsx
+msgid "Plan"
+msgstr "Plan"
+
+#: src/domains/nodes/components/PlanApproval.tsx
+msgid "Plan approval"
+msgstr "Plan approval"
+
+#: src/domains/specs/components/SpecOverview.tsx
+msgid "Plans and tickets"
+msgstr "Plans and tickets"
+
+#: src/domains/shell/hooks/useScreens.ts
+#: src/routes/-PolicyPage.tsx
+msgid "Policy"
+msgstr "Policy"
+
+#: src/routes/-PolicyPage.tsx
+msgid "Policy is read only here; edit the file in your repository."
+msgstr "Policy is read only here; edit the file in your repository."
+
+#: src/routes/-PolicyPage.tsx
+msgid "Policy problems"
+msgstr "Policy problems"
+
+#: src/routes/-HealthPage.tsx
+msgid "Policy violations"
+msgstr "Policy violations"
+
+#: src/domains/evidence/components/EvidenceDetail.tsx
+msgid "Possibly stale: later commits touched its files ({commits})."
+msgstr "Possibly stale: later commits touched its files ({commits})."
+
+#: src/domains/shell/hooks/useSettingsCommands.ts
+msgid "Preferences"
+msgstr "Preferences"
+
+#: src/routes/-InboxPage.tsx
+msgid "Preview"
+msgstr "Preview"
+
+#: src/domains/nodes/components/NodeSide.tsx
+#: src/domains/work/components/WorkDetail.tsx
+#: src/domains/work/components/WorkFilters.tsx
+msgid "Priority"
+msgstr "Priority"
+
+#: src/domains/specs/components/SpecOverview.tsx
+msgid "Progress by status"
+msgstr "Progress by status"
+
+#: src/domains/inbox/components/InboxDetail.tsx
+#: src/domains/my-work/components/MyWorkDetail.tsx
+#: src/domains/nodes/components/NodeSide.tsx
+#: src/domains/work/components/WorkDetail.tsx
+msgid "Properties"
+msgstr "Properties"
+
+#: src/routes/-GapsPage.tsx
+msgid "Raise one with New gap."
+msgstr "Raise one with New gap."
+
+#: src/domains/agents/components/AgentLeases.tsx
+#: src/domains/inbox/components/InboxDetail.tsx
+#: src/domains/my-work/components/MyWorkDetail.tsx
+msgid "Reason"
+msgstr "Reason"
+
+#: src/routes/-MyWorkPage.tsx
+msgid "Recent"
+msgstr "Recent"
+
+#: src/domains/agents/components/AgentCard.tsx
+msgid "Recent evidence"
+msgstr "Recent evidence"
+
+#: src/domains/agents/components/AgentCard.tsx
+msgid "Recent notes"
+msgstr "Recent notes"
+
+#: src/domains/nodes/components/NodeActions.tsx
+msgid "Release"
+msgstr "Release"
+
+#: src/domains/nodes/hooks/useNodeCommands.ts
+msgid "Release {title}"
+msgstr "Release {title}"
+
+#: src/domains/my-work/components/MyWorkDetail.tsx
+msgid "Release {title} from {holder}?"
+msgstr "Release {title} from {holder}?"
+
+#: src/domains/my-work/components/MyWorkDetail.tsx
+msgid "Release the lease"
+msgstr "Release the lease"
+
+#: src/domains/agents/components/AgentLeases.tsx
+msgid "Release the lease of {actor} on {ticket}?"
+msgstr "Release the lease of {actor} on {ticket}?"
+
+#: src/domains/views/components/ViewRow.tsx
+msgid "Rename"
+msgstr "Rename"
+
+#: src/domains/views/components/ViewRow.tsx
+msgid "Rename {name}"
+msgstr "Rename {name}"
+
+#: src/domains/views/components/ViewRow.tsx
+msgid "Rename view"
+msgstr "Rename view"
+
+#: src/domains/evidence/components/EvidenceDetail.tsx
+msgid "Rerun"
+msgstr "Rerun"
+
+#: src/domains/evidence/components/EvidenceFilters.tsx
+msgid "Result"
+msgstr "Result"
+
+#: src/domains/shell/components/CommandPalette.tsx
+msgid "Results"
+msgstr "Results"
+
+#: src/domains/shell/components/ConnectionGate.tsx
+#: src/shared/components/ErrorState/ErrorState.tsx
+msgid "Retry"
+msgstr "Retry"
+
+#: src/routes/-BoardPage.tsx
+#: src/routes/-InboxPage.tsx
+#: src/routes/-WorkPage.tsx
+msgid "Review"
+msgstr "Review"
+
+#: src/domains/nodes/components/PlanApproval.tsx
+msgid "Review revision {current}"
+msgstr "Review revision {current}"
+
+#: src/domains/inbox/components/InboxDetail.tsx
+msgid "Revision"
+msgstr "Revision"
+
+#: src/domains/nodes/components/RevisionCompare.tsx
+msgid "Revision {number}"
+msgstr "Revision {number}"
+
+#: src/domains/nodes/components/RevisionCompare.tsx
+msgid "Revisions"
+msgstr "Revisions"
+
+#: src/domains/evidence/components/EvidenceDetail.tsx
+msgid "Running commands is off. Start the server with tektite serve --allow-run to enable it."
+msgstr "Running commands is off. Start the server with tektite serve --allow-run to enable it."
+
+#: src/routes/-HealthPage.tsx
+msgid "Running the stale check…"
+msgstr "Running the stale check…"
+
+#: src/domains/views/components/SaveViewButton.tsx
+msgid "Save view"
+msgstr "Save view"
+
+#: src/domains/views/components/SavedViews.tsx
+#: src/routes/-ViewsPage.tsx
+msgid "Saved views"
+msgstr "Saved views"
+
+#: src/domains/shell/components/Sidebar.tsx
+msgid "Screens"
+msgstr "Screens"
+
+#: src/domains/shell/components/CommandPalette.tsx
+msgid "Search screens and nodes"
+msgstr "Search screens and nodes"
+
+#: src/domains/nodes/hooks/useNodeCommands.ts
+msgid "Set {title} to {status}"
+msgstr "Set {title} to {status}"
+
+#: src/domains/nodes/components/NodeActions.tsx
+#: src/domains/work/components/WorkDetail.tsx
+msgid "Set status"
+msgstr "Set status"
+
+#: src/domains/shell/components/SettingsDialog.tsx
+#: src/domains/shell/components/Sidebar.tsx
+msgid "Settings"
+msgstr "Settings"
+
+#: src/domains/board/components/BoardFilters.tsx
+#: src/domains/gaps/components/GapsFilters.tsx
+#: src/domains/work/components/WorkFilters.tsx
+msgid "Show"
+msgstr "Show"
+
+#: src/domains/evidence/components/EvidenceDetail.tsx
+msgid "Show all output"
+msgstr "Show all output"
+
+#: src/domains/work/components/WorkFilters.tsx
+#: src/routes/-SpecsPage.tsx
+msgid "Show archived"
+msgstr "Show archived"
+
+#: src/domains/gaps/components/GapsFilters.tsx
+msgid "Show closed gaps"
+msgstr "Show closed gaps"
+
+#: src/domains/board/components/BoardFilters.tsx
+msgid "Show dropped"
+msgstr "Show dropped"
+
+#: src/domains/work/components/WorkFilters.tsx
+msgid "Show superseded"
+msgstr "Show superseded"
+
+#: src/shared/components/AppFrame/AppFrame.tsx
+msgid "Skip to content"
+msgstr "Skip to content"
+
+#: src/shared/components/ErrorState/ErrorState.tsx
+msgid "Something went wrong"
+msgstr "Something went wrong"
+
+#: src/domains/evidence/components/EvidenceFilters.tsx
+msgid "Spec reference"
+msgstr "Spec reference"
+
+#: src/domains/shell/hooks/useScreens.ts
+#: src/routes/-SpecsPage.tsx
+msgid "Specs"
+msgstr "Specs"
+
+#: src/domains/evidence/components/EvidenceRow.tsx
+msgid "Stale"
+msgstr "Stale"
+
+#: src/domains/evidence/components/EvidenceDetail.tsx
+msgid "Staleness"
+msgstr "Staleness"
+
+#: src/domains/nodes/hooks/useNodeCommands.ts
+msgid "status"
+msgstr "status"
+
+#: src/domains/inbox/components/InboxDetail.tsx
+#: src/domains/my-work/components/MyWorkDetail.tsx
+#: src/domains/nodes/components/NodeSide.tsx
+#: src/domains/work/components/WorkDetail.tsx
+#: src/domains/work/components/WorkFilters.tsx
+msgid "Status"
+msgstr "Status"
+
+#: src/domains/shell/components/SettingsDialog.tsx
+msgid "System"
+msgstr "System"
+
+#: src/domains/nodes/components/LinkForm.tsx
+msgid "Target"
+msgstr "Target"
+
+#: src/routes/-HealthPage.tsx
+msgid "tektite check reports no findings."
+msgstr "tektite check reports no findings."
+
+#: src/domains/nodes/components/ApprovalState.tsx
+msgid "The approval at revision {revision} no longer applies."
+msgstr "The approval at revision {revision} no longer applies."
+
+#: src/domains/nodes/components/NodeSide.tsx
+msgid "The body is read only here; edit the file in your editor."
+msgstr "The body is read only here; edit the file in your editor."
+
+#: src/domains/nodes/components/PlanApproval.tsx
+msgid "The plan is now at revision {current}; you are looking at revision {viewed}."
+msgstr "The plan is now at revision {current}; you are looking at revision {viewed}."
+
+#: src/routes/-HealthPage.tsx
+msgid "The repository is healthy"
+msgstr "The repository is healthy"
+
+#: src/domains/shell/components/ConnectionGate.tsx
+msgid "The server is unreachable"
+msgstr "The server is unreachable"
+
+#: src/domains/shell/components/ConnectionGate.tsx
+msgid "The server reports {serverVersion}, the UI supports {supported}."
+msgstr "The server reports {serverVersion}, the UI supports {supported}."
+
+#: src/domains/shell/components/SettingsDialog.tsx
+msgid "Theme"
+msgstr "Theme"
+
+#: src/domains/shell/hooks/useSettingsCommands.ts
+msgid "Theme: dark"
+msgstr "Theme: dark"
+
+#: src/domains/shell/hooks/useSettingsCommands.ts
+msgid "Theme: light"
+msgstr "Theme: light"
+
+#: src/domains/shell/hooks/useSettingsCommands.ts
+msgid "Theme: system"
+msgstr "Theme: system"
+
+#: src/routes/-SpecsPage.tsx
+msgid "There are no specs yet"
+msgstr "There are no specs yet"
+
+#: src/routes/-BoardPage.tsx
+msgid "There are no tickets yet"
+msgstr "There are no tickets yet"
+
+#: src/routes/-EvidencePage.tsx
+msgid "There is no evidence yet"
+msgstr "There is no evidence yet"
+
+#: src/routes/-WorkPage.tsx
+msgid "There is no work yet"
+msgstr "There is no work yet"
+
+#: src/routes/-HealthPage.tsx
+msgid "These nodes skipped a gate that policy requires."
+msgstr "These nodes skipped a gate that policy requires."
+
+#: src/domains/evidence/components/EvidenceDetail.tsx
+msgid "This evidence lists no files, so staleness cannot be judged."
+msgstr "This evidence lists no files, so staleness cannot be judged."
+
+#: src/shared/utils/form.ts
+msgid "This field is required"
+msgstr "This field is required"
+
+#: src/domains/evidence/components/EvidenceDetail.tsx
+msgid "This is the current commit"
+msgstr "This is the current commit"
+
+#: src/domains/nodes/components/NodeMarkdown.tsx
+msgid "This link points to a node that does not exist"
+msgstr "This link points to a node that does not exist"
+
+#: src/domains/shell/components/ConnectionGate.tsx
+msgid "This server speaks an incompatible API version"
+msgstr "This server speaks an incompatible API version"
+
+#: src/domains/inbox/components/InboxFilters.tsx
+msgid "Ticket"
+msgstr "Ticket"
+
+#: src/domains/evidence/components/EvidenceFilters.tsx
+msgid "Ticket reference"
+msgstr "Ticket reference"
+
+#: src/domains/gaps/components/CreateGapDialog.tsx
+#: src/domains/nodes/components/CreateNodeDialog.tsx
+msgid "Title"
+msgstr "Title"
+
+#: src/domains/nodes/components/RevisionCompare.tsx
+msgid "To revision"
+msgstr "To revision"
+
+#: src/routes/-ActivityPage.tsx
+#: src/routes/-EvidencePage.tsx
+#: src/routes/-WorkPage.tsx
+msgid "Try removing a filter."
+msgstr "Try removing a filter."
+
+#: src/domains/gaps/components/CreateGapDialog.tsx
+msgid "Under (node reference)"
+msgstr "Under (node reference)"
+
+#: src/domains/activity/components/ActivityFilters.tsx
+#: src/domains/board/components/BoardFilters.tsx
+#: src/domains/gaps/components/GapsFilters.tsx
+#: src/domains/inbox/components/InboxFilters.tsx
+#: src/domains/work/components/WorkFilters.tsx
+msgid "Under (spec or plan reference)"
+msgstr "Under (spec or plan reference)"
+
+#: src/domains/evidence/components/EvidenceRow.tsx
+#: src/routes/-EvidencePage.tsx
+msgid "Unknown result"
+msgstr "Unknown result"
+
+#: src/domains/shell/components/ConnectionGate.tsx
+msgid "Update tektite or the UI."
+msgstr "Update tektite or the UI."
+
+#: src/domains/shell/components/StatusBar.tsx
+msgid "Updates paused"
+msgstr "Updates paused"
+
+#: src/domains/shell/hooks/useScreens.ts
+#: src/domains/views/components/SavedViews.tsx
+#: src/routes/-ViewsPage.tsx
+msgid "Views"
+msgstr "Views"
+
+#: src/domains/views/components/SaveViewButton.tsx
+#: src/routes/-ViewsPage.tsx
+msgid "Views cannot be saved because this browser blocks local storage."
+msgstr "Views cannot be saved because this browser blocks local storage."
+
+#: src/domains/inbox/components/InboxRow.tsx
+msgid "waiting {waited}"
+msgstr "waiting {waited}"
+
+#: src/routes/-InboxPage.tsx
+msgid "Waiting on a human"
+msgstr "Waiting on a human"
+
+#: src/domains/health/components/HealthCounts.tsx
+#: src/routes/-HealthPage.tsx
+msgid "Warnings"
+msgstr "Warnings"
+
+#: src/domains/shell/hooks/useScreens.ts
+#: src/routes/-WorkPage.tsx
+msgid "Work"
+msgstr "Work"
+
+#: src/routes/-MyWorkPage.tsx
+msgid "Work in progress"
+msgstr "Work in progress"

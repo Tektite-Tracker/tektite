@@ -1,0 +1,31 @@
+# tektite UI
+
+The local web UI for tektite: Vite, React 19, TypeScript and SCSS modules. It talks to `tektite serve` over HTTP and depends only on the committed `openapi.json`. It is not embedded in the Go binary.
+
+## Run it
+
+1. Build the binary from the repo root: `make build`.
+2. In the repo you want to look at, start the API with the UI origin allowed: `tektite serve --cors-origin http://localhost:5173`. Add `--allow-run` to enable rerunning evidence.
+3. In `ui/`: `pnpm install`, then `pnpm dev`, and open http://localhost:5173.
+
+The API URL defaults to `http://127.0.0.1:7878`; set `VITE_API_URL` to point elsewhere.
+
+## Checks
+
+Run these before pushing: `pnpm format`, `pnpm lint`, `pnpm lint:styles`, `pnpm typecheck`, `pnpm test`, `pnpm build` and `pnpm e2e`. `pnpm e2e` builds `bin/tektite`, creates a throwaway repo, starts the server and Vite, and runs Playwright in headless Chromium.
+
+## After an API change
+
+Run `make openapi` at the repo root, commit `openapi.json`, then `pnpm codegen` in `ui/`. Generated code in `src/shared/api/generated/` and `src/routeTree.gen.ts` is gitignored and never edited by hand.
+
+## Locales
+
+Write strings with the Lingui macros, run `pnpm i18n:extract`, fill in `src/shared/i18n/locales/es.po` and commit both catalogs. CI runs `pnpm i18n:check`.
+
+## Layout
+
+`src/routes` composes `src/domains/<name>`, which compose `src/shared`. Imports only go down, and `domains` hold `components/`, `hooks/` and `utils/`. `src/shared` also has `api/`, `i18n/` and `styles/`.
+
+## Rules
+
+The tooling enforces the layers, flat utils folders, no early returns, no kind discriminators, tokens-only styles and Lingui in JSX. The full rules are in [AGENTS.md](AGENTS.md).

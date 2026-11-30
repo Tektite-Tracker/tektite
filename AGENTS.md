@@ -9,9 +9,11 @@ Guide for anyone, human or agent, changing this repo. See README.md for what tek
 - `internal/view`: read models (`show`, `ls`, `next`) shared by the CLI and later by the MCP server and UI. `cmd/tektite` only parses flags and prints; put logic a second front end would need in `internal/`.
 - `internal/service`: the write side (`set-status`, `claim`, `approve`, `revise`, `attach-evidence`, `new`, `link`, `note`). Typed inputs and results, structured `parse.Diagnostic` warnings, `*service.Error` with a kind that the CLI maps to an exit code. Shared by the CLI and the MCP server.
 - `internal/mcp`: the MCP server (`tektite mcp`), a dependency-free JSON-RPC 2.0 server over stdio. Each tool calls `internal/service`, never the CLI. Running commands is off unless `--allow-run` is passed.
+- `internal/server`: the HTTP API (`tektite serve`), huma on stdlib `net/http`. The server holds one actor, set at startup, and no request can change it. Writes call `internal/service` under a mutex. Errors use the `{kind, message, hint}` body.
 - `cmd/tektite`: the CLI entry point.
 - `spec/`: Gherkin feature files, the source of truth for behaviour.
 - `testdata/`: golden fixtures.
+- `ui/`: the web UI, a self-contained pnpm package (Vite, React 19, TypeScript, SCSS modules). It depends only on the committed `openapi.json`, is never embedded in the Go binary and nothing in Go imports it.
 - `tools/commentlint`: the golangci-lint plugin that enforces the comment policy.
 
 ## Commands
@@ -20,6 +22,7 @@ Guide for anyone, human or agent, changing this repo. See README.md for what tek
 - `make test`: `go test ./...`.
 - `make build`: builds `bin/tektite`.
 - `scripts/spec-coverage.sh`: lists spec scenarios that no test names.
+- In `ui/`: `pnpm install`, `pnpm dev`, `pnpm lint`, `pnpm lint:styles`, `pnpm typecheck`, `pnpm test` and `pnpm build`. Run them before pushing UI changes. Layering and utils rules are in `ui/AGENTS.md`.
 
 Run lint, test and build before pushing.
 
@@ -42,4 +45,5 @@ Only three kinds are allowed: tool directives, comments starting with `why:` tha
 - The PR title is a single Conventional Commit line, lowercase type, imperative, under 72 characters. It becomes the squash-merge commit and the generated changelog entry, so write it for a user reading release notes.
 - PR descriptions are a one-line tl;dr and one or two short paragraphs, no attribution. Say what was verified (spec scenario names, or real data when used), call out any behaviour change, and name the base branch when the PR is stacked on another.
 - The commit type picks the release version on merge to `main` (`feat` minor, `fix` patch, `!` or `BREAKING CHANGE` major, held below 1.0). Use `feat` and `fix` only for user-visible changes; everything else is `refactor`, `perf`, `docs`, `test`, `ci` or `chore`, and none of those release.
+- Changes that only touch `ui/` use the `ui` scope: `feat(ui):`, `fix(ui):` or `chore(ui):`. `scripts/next-version.sh` ignores ui-scoped commits (even with `!`), so they never cut a release of the Go binary, and `.goreleaser.yaml` leaves them out of the release notes. `make release-check` tests that rule. A change that touches both Go and `ui/` uses the Go scope.
 - Run the checks before pushing so a lint failure never needs a fix-up commit. Wait for CI to pass. Do not merge your own PR.

@@ -1,0 +1,13 @@
+.tree {
+  display: grid;
+  gap: var(--tektite-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  ul {
+    margin: var(--tektite-space-1) 0 0 var(--tektite-space-4);
+    padding: 0;
+    list-style: none;
+  }
+}

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -29,18 +30,21 @@ const (
 )
 
 type env struct {
-	in          io.Reader
-	out         io.Writer
-	err         io.Writer
-	cwd         string
-	now         func() time.Time
-	rand        io.Reader
-	getenv      func(string) string
-	interactive bool
-	gitUser     func() string
-	gitHead     func() string
-	gitDirty    func() bool
-	gitLog      func(since string, paths []string) ([]string, error)
+	ctx          context.Context
+	in           io.Reader
+	out          io.Writer
+	err          io.Writer
+	cwd          string
+	now          func() time.Time
+	rand         io.Reader
+	getenv       func(string) string
+	interactive  bool
+	gitUser      func() string
+	gitHead      func() string
+	gitHeadIn    func(dir string) string
+	gitDirty     func() bool
+	gitLog       func(since string, paths []string) ([]string, error)
+	gitCommitsOf func(root string, paths []string) map[string]string
 }
 
 type app struct {
@@ -99,6 +103,9 @@ func run(args []string, e env) int {
 	}
 	if e.gitDirty == nil {
 		e.gitDirty = func() bool { return false }
+	}
+	if e.ctx == nil {
+		e.ctx = context.Background()
 	}
 	a := &app{env: e}
 	root := a.newRoot()
@@ -193,11 +200,19 @@ type gitFuncs struct {
 	head  func() string
 	dirty func() bool
 	log   func(since string, paths []string) ([]string, error)
+	of    func(root string, paths []string) map[string]string
 }
 
 func (g gitFuncs) User() string { return g.user() }
 func (g gitFuncs) Head() string { return g.head() }
 func (g gitFuncs) Dirty() bool  { return g.dirty() }
+
+func (g gitFuncs) CommitsOf(root string, paths []string) map[string]string {
+	if g.of == nil {
+		return map[string]string{}
+	}
+	return g.of(root, paths)
+}
 
 func (g gitFuncs) CommitsSince(since string, paths []string) ([]string, error) {
 	if g.log == nil {
@@ -216,7 +231,7 @@ func (a *app) svc() (*service.Service, error) {
 		Now:    a.now,
 		Rand:   a.rand,
 		Getenv: a.getenv,
-		Git:    gitFuncs{user: a.gitUser, head: a.gitHead, dirty: a.gitDirty, log: a.gitLog},
+		Git:    gitFuncs{user: a.gitUser, head: a.gitHead, dirty: a.gitDirty, log: a.gitLog, of: a.gitCommitsOf},
 	}, nil
 }
 
@@ -294,6 +309,7 @@ func (a *app) newRoot() *cobra.Command {
 		a.newCmd(),
 		a.showCmd(),
 		a.lsCmd(),
+		a.eventsCmd(),
 		a.checkCmd(),
 		a.fmtCmd(),
 		a.gcCmd(),
@@ -315,7 +331,9 @@ func (a *app) newRoot() *cobra.Command {
 		a.policyCmd(),
 		a.noteCmd(),
 		a.mcpCmd(),
-		a.closeGapCmd(),
+		a.serveCmd(),
+		a.closeItemCmd("close-item", "Close an open item with evidence", false),
+		a.closeItemCmd("close-gap", "Deprecated alias of close-item", true),
 		a.linkCmd("link", "Add a link to a node"),
 		a.linkCmd("unlink", "Remove a link from a node"),
 	)

@@ -1,0 +1,11 @@
+.output {
+  margin: 0;
+  padding: var(--tektite-space-3);
+  border: 1px solid var(--tektite-color-border);
+  border-radius: var(--tektite-radius-md);
+  background: var(--tektite-color-surface);
+  font-family: var(--tektite-font-mono);
+  font-size: var(--tektite-text-sm);
+  overflow-x: auto;
+  white-space: pre-wrap;
+}

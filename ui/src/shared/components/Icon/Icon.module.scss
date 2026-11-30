@@ -1,0 +1,15 @@
+.icon {
+  flex: none;
+  width: var(--tektite-icon-md);
+  height: var(--tektite-icon-md);
+
+  &.sm {
+    width: var(--tektite-icon-sm);
+    height: var(--tektite-icon-sm);
+  }
+
+  &.lg {
+    width: var(--tektite-icon-lg);
+    height: var(--tektite-icon-lg);
+  }
+}

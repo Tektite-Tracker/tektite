@@ -22,35 +22,42 @@
       {
         "text": "ship the parser",
         "checked": false,
-        "gap": false,
+        "open_item": false,
         "line": 9
       },
       {
         "text": "no handling for expired tokens",
         "checked": false,
-        "gap": true,
+        "open_item": true,
         "line": 13
       },
       {
         "text": "retry budget undefined",
         "checked": true,
-        "gap": true,
+        "open_item": true,
         "line": 14
       },
       {
         "text": "nested gap item",
         "checked": false,
-        "gap": true,
+        "open_item": true,
         "line": 15
       },
       {
         "text": "unrelated task",
         "checked": false,
-        "gap": false,
+        "open_item": false,
         "line": 19
       }
     ],
     "links": []
   },
-  "diagnostics": []
+  "diagnostics": [
+    {
+      "code": "TKT-N006",
+      "severity": "note",
+      "message": "the \"## Gaps\" section is now \"## Open items\", rename it",
+      "line": 11
+    }
+  ]
 }

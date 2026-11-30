@@ -1,0 +1,11 @@
+.changed {
+  display: grid;
+  gap: var(--tektite-space-2);
+  padding: var(--tektite-space-3);
+  border: 1px solid var(--tektite-color-warning);
+  border-radius: var(--tektite-radius-md);
+
+  p {
+    margin: 0;
+  }
+}

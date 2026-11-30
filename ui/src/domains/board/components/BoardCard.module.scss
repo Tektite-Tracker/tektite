@@ -1,0 +1,15 @@
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--tektite-space-2);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--tektite-space-1) var(--tektite-space-2);
+  color: var(--tektite-color-text-muted);
+  font-size: var(--tektite-text-sm);
+}

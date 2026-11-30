@@ -47,3 +47,20 @@ func needs(snap *store.Snapshot, env *policy.Env, p *policy.Policy, nf *store.No
 	}
 	return false
 }
+
+func waitingSince(st event.State, kind string) string {
+	switch kind {
+	case NeedsApproval:
+		if r, ok := st.RevisionNumbered(st.Revision); ok {
+			return parse.FormatTime(r.At)
+		}
+	case NeedsReview, NeedsOverride:
+		for i := len(st.History) - 1; i >= 0; i-- {
+			h := st.History[i]
+			if h.Applied && h.Event.Type == parse.EventSetStatus && h.Event.String("status") == event.StatusReview {
+				return parse.FormatTime(h.Event.At)
+			}
+		}
+	}
+	return ""
+}

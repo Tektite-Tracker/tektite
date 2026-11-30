@@ -9,8 +9,10 @@ tektite release <ref> [flags]
 ### Options
 
 ```
-      --actor string   actor recorded on the event
-  -h, --help           help for release
+      --actor string    actor recorded on the event
+      --force           release a lease held by someone else, humans only
+  -h, --help            help for release
+      --reason string   why the lease is forced, required with --force
 ```
 
 ### Options inherited from parent commands

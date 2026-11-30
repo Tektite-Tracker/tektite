@@ -1,0 +1,35 @@
+@use '@/shared/styles/mixins';
+
+.combobox {
+  display: grid;
+  gap: var(--tektite-space-1);
+}
+
+.label {
+  color: var(--tektite-color-text-muted);
+  font-size: var(--tektite-text-sm);
+}
+
+.input {
+  min-height: 2.5rem;
+  padding: var(--tektite-space-2) var(--tektite-space-3);
+  border: 1px solid var(--tektite-color-border-strong);
+  border-radius: var(--tektite-radius-md);
+  background: var(--tektite-color-surface-raised);
+  color: var(--tektite-color-text);
+  font: inherit;
+
+  &[data-focused] {
+    @include mixins.focus-ring;
+
+    outline-offset: 0;
+  }
+
+  &[data-disabled] {
+    opacity: 0.5;
+  }
+
+  @include mixins.from-desktop {
+    min-height: 2rem;
+  }
+}

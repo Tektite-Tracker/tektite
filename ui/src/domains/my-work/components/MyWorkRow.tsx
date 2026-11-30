@@ -1,0 +1,38 @@
+import { Trans } from '@lingui/react/macro';
+import { Icon } from '@/shared/components/Icon/Icon';
+import { selectKindIcon, selectStatusIcon } from '@/domains/nodes/utils/selectors';
+import { formatTimeLeft } from '@/shared/utils/time';
+import type { WorkRow } from '@/domains/my-work/utils/transforms';
+import { Row } from '@/shared/components/Row/Row';
+import { Text } from '@/shared/components/Text/Text';
+
+export function MyWorkRow({ row, now }: { row: WorkRow; now: number }) {
+  const left = row.holder ? formatTimeLeft(row.expiresAt, now) : '';
+  return (
+    <Row as="span">
+      <Icon name={selectKindIcon(row.kind)} label={row.kind} />
+      <Text weight="medium" grow>
+        {row.title}
+      </Text>
+      <Text tone="muted" size="sm">
+        <Icon name={selectStatusIcon(row.status)} />
+        {row.status}
+      </Text>
+      {row.group === 'agents' ? (
+        <Text tone="muted" size="sm">
+          {row.holder}
+        </Text>
+      ) : null}
+      {row.holder && left ? (
+        <Text tone="muted" size="sm">
+          <Trans>{left} left</Trans>
+        </Text>
+      ) : null}
+      {row.holder && !left ? (
+        <Text tone="warning" size="sm">
+          <Trans>Lease expired</Trans>
+        </Text>
+      ) : null}
+    </Row>
+  );
+}

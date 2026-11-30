@@ -1,0 +1,1 @@
+PR #93 merged into feat/web-ui (7c7ff84). CI green: check and ui. Local: pnpm lint, typecheck, test (12 passed), build, i18n:check; make lint, test, build. Vitest scenarios: Opening the palette, Finding a node, Going to a screen.

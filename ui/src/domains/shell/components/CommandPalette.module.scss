@@ -1,0 +1,46 @@
+@use '@/shared/styles/mixins';
+
+.field {
+  display: grid;
+}
+
+.input {
+  min-height: 2.5rem;
+  padding: var(--tektite-space-2) var(--tektite-space-3);
+  border: 1px solid var(--tektite-color-border-strong);
+  border-radius: var(--tektite-radius-md);
+  background: var(--tektite-color-surface-raised);
+  color: var(--tektite-color-text);
+  font: inherit;
+
+  &[data-focused] {
+    @include mixins.focus-ring;
+
+    outline-offset: 0;
+  }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--tektite-space-3);
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hint {
+  color: var(--tektite-color-text-muted);
+  font-size: var(--tektite-text-sm);
+}
+
+.empty {
+  margin: 0;
+  padding: var(--tektite-space-3);
+  color: var(--tektite-color-text-muted);
+}

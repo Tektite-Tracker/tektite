@@ -1,0 +1,6 @@
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--tektite-space-1) var(--tektite-space-3);
+}

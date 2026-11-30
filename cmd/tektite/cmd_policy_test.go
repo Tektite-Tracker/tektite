@@ -18,7 +18,7 @@ const (
 const (
 	gateApproval = "  - name: plans require human approval before work\n    rule: plan-approval\n"
 	gateEvidence = "  - name: tickets require passing evidence before done\n    rule: passing-evidence\n    kinds: [ticket]\n"
-	gateGaps     = "  - name: no open gaps before done\n    rule: no-open-gaps\n    kinds: [ticket]\n"
+	gateGaps     = "  - name: no open items before done\n    rule: no-open-items\n    kinds: [ticket]\n"
 )
 
 func (s *sandbox) policy(gates ...string) {
@@ -90,7 +90,7 @@ func TestCLI_Policy(t *testing.T) {
 	t.Run("Unknown rules and keys make the policy malformed", func(t *testing.T) {
 		for name, src := range map[string]string{
 			"rule":    "---\nversion: 1\ngates:\n  - name: g\n    rule: made-up\n---\n",
-			"key":     "---\nversion: 1\ngates:\n  - name: g\n    rule: no-open-gaps\n    label: [x]\n---\n",
+			"key":     "---\nversion: 1\ngates:\n  - name: g\n    rule: no-open-items\n    label: [x]\n---\n",
 			"top":     "---\nversion: 1\ngate: []\n---\n",
 			"version": "---\nversion: 2\ngates: []\n---\n",
 		} {
@@ -172,8 +172,19 @@ func TestCLI_Policy(t *testing.T) {
 		if got := s.as(agent, "claim", "auth-retry-3fa"); got.code != 0 {
 			t.Errorf("claim = %+v", got)
 		}
-		if got := s.as("human:jesus", "approve", "auth-plan-1ab", "--revision", "1"); got.code != exitUsage {
+	})
+
+	t.Run("The plan moved on", func(t *testing.T) {
+		s := policySandbox(t, "x", gateApproval)
+		s.actorEvent("auth-plan-1ab", e1, "revision", "human:jesus", "2026-11-27T10:00:00Z", "number: 1\n")
+		s.actorEvent("auth-plan-1ab", e2, "revision", "human:jesus", "2026-11-27T10:30:00Z", "number: 2\n")
+		before := countEvents(t, s, "auth-plan-1ab")
+		got := s.as("human:jesus", "approve", "auth-plan-1ab", "--revision", "1")
+		if got.code != exitConflict || !strings.Contains(got.stderr, "is at revision 2, so revision 1 cannot be approved") {
 			t.Errorf("stale revision = %+v", got)
+		}
+		if n := countEvents(t, s, "auth-plan-1ab"); n != before {
+			t.Errorf("events = %d, want %d", n, before)
 		}
 	})
 
@@ -231,7 +242,7 @@ func TestCLI_Policy(t *testing.T) {
 		}
 	})
 
-	t.Run("Open gaps block completion", func(t *testing.T) {
+	t.Run("Open items block completion", func(t *testing.T) {
 		s := policySandbox(t, "- [ ] retry banner missing <!-- g:01HZ3KB2 -->\n", gateGaps)
 		got := s.as(agent, "set-status", "auth-retry-3fa", "done")
 		if got.code != 5 || !strings.Contains(got.stderr, "01HZ3KB2: retry banner missing") {
@@ -240,6 +251,18 @@ func TestCLI_Policy(t *testing.T) {
 		s.actorEvent("auth-retry-3fa", e1, "close", "human:jesus", "2026-11-27T11:00:00Z", "block: 01HZ3KB2\n")
 		if got := s.as(agent, "set-status", "auth-retry-3fa", "done"); got.code != 0 {
 			t.Errorf("closed = %+v", got)
+		}
+	})
+
+	t.Run("The completion gate is renamed", func(t *testing.T) {
+		old := "  - name: no open items before done\n    rule: no-open-gaps\n    kinds: [ticket]\n"
+		s := policySandbox(t, "- [ ] retry banner missing <!-- g:01HZ3KB2 -->\n", old)
+		got := s.as(agent, "set-status", "auth-retry-3fa", "done")
+		if got.code != 5 || !strings.Contains(got.stderr, "01HZ3KB2: retry banner missing") {
+			t.Errorf("result = %+v", got)
+		}
+		if chk := s.tektite("check"); !strings.Contains(chk.stdout+chk.stderr, "no-open-items") {
+			t.Errorf("check = %+v", chk)
 		}
 	})
 
@@ -289,7 +312,7 @@ func TestCLI_Policy(t *testing.T) {
 		}
 		g := gates[0].(map[string]any)
 		items, _ := g["items"].([]any)
-		if g["name"] != "no open gaps before done" || g["rule"] != "no-open-gaps" || g["reason"] == "" || len(items) != 1 {
+		if g["name"] != "no open items before done" || g["rule"] != "no-open-items" || g["reason"] == "" || len(items) != 1 {
 			t.Errorf("gate = %v", g)
 		}
 	})
@@ -359,7 +382,7 @@ func TestCLI_Policy(t *testing.T) {
 		if got.code != 0 {
 			t.Fatalf("result = %+v", got)
 		}
-		for _, want := range []string{"plans require human approval before work  not met", "tickets require passing evidence before done  met", "no open gaps before done  not met", "01HZ3KB2: retry banner missing"} {
+		for _, want := range []string{"plans require human approval before work  not met", "tickets require passing evidence before done  met", "no open items before done  not met", "01HZ3KB2: retry banner missing"} {
 			if !strings.Contains(got.stdout, want) {
 				t.Errorf("missing %q in\n%s", want, got.stdout)
 			}
@@ -368,6 +391,40 @@ func TestCLI_Policy(t *testing.T) {
 		decode(t, s.tektite("policy", "explain", "auth-retry-3fa", "--json").stdout, &doc)
 		if gates, _ := doc["gates"].([]any); len(gates) != 3 {
 			t.Errorf("doc = %v", doc)
+		}
+	})
+
+	t.Run("Gate results for a node", func(t *testing.T) {
+		s := policySandbox(t, "- [ ] retry banner missing <!-- g:01HZ3KB2 -->\n", gateApproval, gateEvidence, gateGaps)
+		s.evidence("0")
+		var doc struct {
+			Gates []struct {
+				Rule   string   `json:"rule"`
+				Blocks string   `json:"blocks"`
+				Met    bool     `json:"met"`
+				Items  []string `json:"items"`
+			} `json:"gates"`
+		}
+		decode(t, s.tektite("policy", "explain", "auth-retry-3fa", "--json").stdout, &doc)
+		type row struct {
+			blocks string
+			met    bool
+		}
+		got := map[string]row{}
+		for _, g := range doc.Gates {
+			got[g.Rule] = row{g.Blocks, g.Met}
+		}
+		want := map[string]row{"plan-approval": {"claim", false}, "passing-evidence": {"done", true}, "no-open-items": {"done", false}}
+		if len(got) != len(want) {
+			t.Fatalf("gates = %+v", doc.Gates)
+		}
+		for rule, w := range want {
+			if got[rule] != w {
+				t.Errorf("%s = %+v, want %+v", rule, got[rule], w)
+			}
+		}
+		if txt := s.tektite("policy", "explain", "auth-retry-3fa").stdout; !strings.Contains(txt, "(blocks claim)") || !strings.Contains(txt, "(blocks done)") {
+			t.Errorf("text =\n%s", txt)
 		}
 	})
 

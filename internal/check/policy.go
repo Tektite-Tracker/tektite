@@ -28,6 +28,9 @@ func (c *run) policy() {
 	if err != nil || p == nil {
 		return
 	}
+	if p.Renamed {
+		c.add(parse.SeverityNote, parse.CodeDeprecatedName, p.Path, 0, policy.RenamedRuleNote)
+	}
 	env := &policy.Env{Snap: c.snap, Graph: c.graph}
 	for _, nf := range c.snap.Nodes {
 		paths := map[*parse.Event]string{}
@@ -40,12 +43,12 @@ func (c *run) policy() {
 			}
 			var results []policy.Result
 			switch h.Event.Type {
-			case "set-status":
+			case parse.EventSetStatus:
 				if h.Event.String("status") != event.StatusDone || (h.Override != "" && event.IsHuman(h.Actor)) {
 					continue
 				}
 				results = p.Done(env, nf)
-			case "claim":
+			case parse.EventClaim:
 				results = p.Claim(env, nf, h.Actor, h.Event.At)
 			default:
 				continue

@@ -1,0 +1,20 @@
+.error {
+  display: grid;
+  justify-items: start;
+  gap: var(--tektite-space-2);
+  max-width: 40rem;
+  padding: var(--tektite-space-4);
+  border: 1px solid var(--tektite-color-danger);
+  border-radius: var(--tektite-radius-md);
+}
+
+.title {
+  margin: 0;
+  color: var(--tektite-color-danger);
+  font-size: var(--tektite-text-lg);
+}
+
+.hint {
+  margin: 0;
+  color: var(--tektite-color-text-muted);
+}

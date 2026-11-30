@@ -24,7 +24,7 @@
         "marker": "g",
         "text": "missing retry on 429",
         "checked": false,
-        "gap": true,
+        "open_item": true,
         "line": 7
       },
       {
@@ -32,7 +32,7 @@
         "marker": "g",
         "text": "jitter added",
         "checked": true,
-        "gap": true,
+        "open_item": true,
         "line": 8
       }
     ],

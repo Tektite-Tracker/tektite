@@ -295,7 +295,7 @@ Feature: Command line
     Scenario: Formatting assigns ids to checklist blocks
       Given a node body with "- [ ] handle timeouts", a "## Gaps" section with "- [x] missing retry", and a block that already has an id
       When a user runs `tektite fmt`
-      Then each checklist item without an id gets "<!-- t:ID -->", or "<!-- g:ID -->" when it is a gap
+      Then each checklist item without an id gets "<!-- t:ID -->", or "<!-- g:ID -->" when it is an open item
       And an id is the last 8 characters of a generated ULID
       And the text of each item and the rest of the body are unchanged
       And a block that already has an id keeps it

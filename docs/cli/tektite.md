@@ -21,10 +21,12 @@ tektite [flags]
 * [tektite attach-evidence](tektite_attach-evidence.md)	 - Attach a file or stdin as evidence to a node
 * [tektite check](tektite_check.md)	 - Report problems in the repository
 * [tektite claim](tektite_claim.md)	 - Claim a node with an expiring lease
-* [tektite close-gap](tektite_close-gap.md)	 - Close a gap block with evidence
+* [tektite close-gap](tektite_close-gap.md)	 - Deprecated alias of close-item
+* [tektite close-item](tektite_close-item.md)	 - Close an open item with evidence
 * [tektite context](tektite_context.md)	 - Build a prompt-ready context bundle for a node
 * [tektite diff](tektite_diff.md)	 - Show a unified diff between two revisions of a plan
 * [tektite docs](tektite_docs.md)	 - List documentation topics or print one
+* [tektite events](tektite_events.md)	 - List events across nodes, newest first
 * [tektite fmt](tektite_fmt.md)	 - Assign missing ids and normalise frontmatter
 * [tektite gc](tektite_gc.md)	 - Remove data nothing refers to anymore
 * [tektite heartbeat](tektite_heartbeat.md)	 - Extend your lease on a node
@@ -43,6 +45,7 @@ tektite [flags]
 * [tektite revise](tektite_revise.md)	 - Record a new revision of a plan with a full body snapshot
 * [tektite revisions](tektite_revisions.md)	 - List the revisions of a plan
 * [tektite schema](tektite_schema.md)	 - Inspect kind schemas
+* [tektite serve](tektite_serve.md)	 - Serve tektite over a local HTTP API
 * [tektite set-status](tektite_set-status.md)	 - Set the status of a node
 * [tektite show](tektite_show.md)	 - Show a node with its state
 * [tektite unarchive](tektite_unarchive.md)	 - Move archived nodes back into the active set

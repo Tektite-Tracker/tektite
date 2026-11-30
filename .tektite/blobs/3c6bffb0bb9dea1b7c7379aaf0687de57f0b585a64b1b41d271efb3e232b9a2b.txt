@@ -1,0 +1,1 @@
+Scenarios 'Check problems name their node' and 'Stale evidence is a structured finding' covered by TestCLI_CheckFindingFields; make lint, make test and make build pass.

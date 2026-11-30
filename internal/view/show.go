@@ -15,6 +15,9 @@ type HistoryItem struct {
 	At       string `json:"at"`
 	Applied  bool   `json:"applied"`
 	Override string `json:"override,omitempty"`
+	Forced   bool   `json:"forced,omitempty"`
+	Reason   string `json:"reason,omitempty"`
+	Released string `json:"released,omitempty"`
 }
 
 type NoteItem struct {
@@ -53,11 +56,24 @@ type EvidenceItem struct {
 	Attachments []string `json:"attachments"`
 }
 
-type GapItem struct {
+type OpenItem struct {
 	Block    string `json:"block"`
 	Text     string `json:"text"`
 	Closed   bool   `json:"closed"`
 	Evidence string `json:"evidence,omitempty"`
+}
+
+type RevisionItem struct {
+	Number  int    `json:"number"`
+	Actor   string `json:"actor"`
+	At      string `json:"at"`
+	Current bool   `json:"current"`
+}
+
+type ApprovalItem struct {
+	Actor    string `json:"actor"`
+	At       string `json:"at"`
+	Revision int    `json:"revision"`
 }
 
 type ShowDoc struct {
@@ -78,8 +94,10 @@ type ShowDoc struct {
 	Children     []string           `json:"children"`
 	Links        []LinkItem         `json:"links"`
 	Backlinks    []BacklinkItem     `json:"backlinks"`
+	Revisions    []RevisionItem     `json:"revisions"`
+	Approvals    []ApprovalItem     `json:"approvals"`
 	Evidence     []EvidenceItem     `json:"evidence"`
-	Gaps         []GapItem          `json:"gaps,omitempty"`
+	OpenItems    []OpenItem         `json:"open_items,omitempty"`
 	Notes        []NoteItem         `json:"notes"`
 	History      []HistoryItem      `json:"history"`
 	Diagnostics  []parse.Diagnostic `json:"diagnostics"`
@@ -95,11 +113,17 @@ func BuildShow(snap *store.Snapshot, nf *store.NodeFile, now time.Time) ShowDoc 
 	doc := ShowDoc{
 		Ref: nf.Ref, ID: nf.Node.ID, Kind: nf.Node.Kind, Title: nf.Node.Title, Parent: nf.ParentOrRaw(),
 		Status: st.Status, Claim: ClaimOf(st, now), Path: nf.Path, Archived: nf.Archived, Fields: nf.Node.Fields, Body: nf.Node.Body, Revision: st.Revision, BuiltAgainst: st.BuiltAgainst,
-		Ancestors: ancestors, Children: children, Links: []LinkItem{}, Backlinks: []BacklinkItem{}, Evidence: []EvidenceItem{}, Notes: []NoteItem{}, History: []HistoryItem{},
+		Ancestors: ancestors, Children: children, Links: []LinkItem{}, Revisions: []RevisionItem{}, Approvals: []ApprovalItem{}, Backlinks: []BacklinkItem{}, Evidence: []EvidenceItem{}, Notes: []NoteItem{}, History: []HistoryItem{},
 		Diagnostics: append(append([]parse.Diagnostic{}, nf.Diags...), st.Diagnostics...),
 	}
 	if st.Revision > 0 {
 		doc.Body = st.Body
+	}
+	for _, r := range st.Revisions {
+		doc.Revisions = append(doc.Revisions, RevisionItem{Number: r.Number, Actor: r.Actor, At: parse.FormatTime(r.At), Current: r.Number == st.Revision})
+	}
+	for _, a := range st.Approvals {
+		doc.Approvals = append(doc.Approvals, ApprovalItem{Actor: a.Actor, At: parse.FormatTime(a.At), Revision: a.Revision})
 	}
 	graph := snap.BuildGraph()
 	for _, l := range graph.Out[nf.Ref] {
@@ -128,18 +152,18 @@ func BuildShow(snap *store.Snapshot, nf *store.NodeFile, now time.Time) ShowDoc 
 	}
 	closed := snap.ClosedBlocks(nf.Ref)
 	for _, b := range nf.Node.Blocks {
-		if !b.Gap || b.ID == "" {
+		if !b.Open || b.ID == "" {
 			continue
 		}
 		by, isClosed := closed[strings.ToLower(b.ID)]
-		doc.Gaps = append(doc.Gaps, GapItem{Block: b.ID, Text: b.Text, Closed: b.Checked || isClosed, Evidence: by})
+		doc.OpenItems = append(doc.OpenItems, OpenItem{Block: b.ID, Text: b.Text, Closed: b.Checked || isClosed, Evidence: by})
 	}
 	for _, h := range st.History {
 		if h.Event.Type == parse.EventNote && h.Event.Valid {
 			doc.Notes = append(doc.Notes, NoteItem{ID: h.Event.ID, Actor: h.Actor, At: parse.FormatTime(h.Event.At), Body: h.Event.Body})
 		}
 		doc.History = append(doc.History, HistoryItem{
-			ID: h.Event.ID, Type: h.Event.Type, Actor: h.Actor, At: parse.FormatTime(h.Event.At), Applied: h.Applied, Override: h.Override,
+			ID: h.Event.ID, Type: h.Event.Type, Actor: h.Actor, At: parse.FormatTime(h.Event.At), Applied: h.Applied, Override: h.Override, Forced: h.Forced, Reason: h.Reason, Released: h.Released,
 		})
 	}
 	return doc

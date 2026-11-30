@@ -133,11 +133,11 @@ func TestNode_ChecklistBlocks(t *testing.T) {
 		}
 	})
 
-	t.Run("A hand-written GAPS.md list is treated like gap blocks", func(t *testing.T) {
+	t.Run("A hand-written GAPS.md list is treated like open items", func(t *testing.T) {
 		n, _ := goldenNode(t, "gaps-section")
 		gaps := 0
 		for _, b := range n.Blocks {
-			if b.Gap {
+			if b.Open {
 				gaps++
 			}
 		}
@@ -146,7 +146,7 @@ func TestNode_ChecklistBlocks(t *testing.T) {
 		}
 		g, _ := goldenNode(t, "gaps-md")
 		for _, b := range g.Blocks {
-			if !b.Gap {
+			if !b.Open {
 				t.Errorf("block %q should be a gap", b.Text)
 			}
 		}

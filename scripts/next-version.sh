@@ -8,13 +8,20 @@ if [ -z "$last" ]; then
 fi
 
 range="$last..HEAD"
-subjects=$(git log --format=%s "$range")
-if [ -z "$subjects" ]; then
+tab=$'\t'
+commits=$(git log --format="%H${tab}%s" "$range" | grep -vE "${tab}[a-z]+\(ui\)!?:" || true)
+if [ -z "$commits" ]; then
   exit 0
 fi
+subjects=$(cut -f2- <<<"$commits")
 
-breaking=$(git log --format=%B "$range" | grep -cE '^BREAKING[ -]CHANGE' || true)
-if [ "$breaking" -gt 0 ] || grep -qE '^[a-z]+(\([^)]*\))?!:' <<<"$subjects"; then
+breaking=0
+while IFS=$'\t' read -r hash _; do
+  if git log -1 --format=%B "$hash" | grep -qE '^BREAKING[ -]CHANGE'; then
+    breaking=1
+  fi
+done <<<"$commits"
+if [ "$breaking" -eq 1 ] || grep -qE '^[a-z]+(\([^)]*\))?!:' <<<"$subjects"; then
   bump=major
 elif grep -qE '^feat(\([^)]*\))?:' <<<"$subjects"; then
   bump=minor

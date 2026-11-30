@@ -1,0 +1,9 @@
+.gate {
+  display: grid;
+  gap: var(--tektite-space-1);
+}
+
+.missing {
+  color: var(--tektite-color-text-muted);
+  font-size: var(--tektite-text-sm);
+}

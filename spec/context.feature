@@ -1,6 +1,6 @@
 Feature: Context bundles
   `tektite context <node>` produces one prompt-ready bundle for an agent that starts with no
-  memory. The bundle is built from the node, its ancestors, gaps, evidence, and links, and it
+  memory. The bundle is built from the node, its ancestors, open items, evidence, and links, and it
   is trimmed to a token budget by priority tiers.
 
   Background:
@@ -20,7 +20,7 @@ Feature: Context bundles
         | section                   |
         | node                      |
         | ancestor specs and plans  |
-        | open gaps                 |
+        | open items                |
         | recent evidence           |
         | linked nodes              |
         | recent history            |
@@ -61,13 +61,13 @@ Feature: Context bundles
       When an agent runs `tektite context auth-retry-3fa` without a flag
       Then the budget is 8000
 
-  Rule: Evidence and gaps are shown with what matters
+  Rule: Evidence and open items are shown with what matters
 
-    Scenario: Only open gaps are listed
-      Given a node with two open gaps and one closed gap
+    Scenario: Only open items are listed
+      Given a node with two open items and one closed item
       When an agent runs `tektite context`
-      Then the two open gaps are listed with their block ids
-      And the closed gap is not listed
+      Then the two open items are listed with their block ids
+      And the closed item is not listed
 
     Scenario: Evidence shows claim and provenance but not binary content
       Given an evidence node with a screenshot attachment

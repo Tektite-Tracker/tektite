@@ -78,10 +78,14 @@ var hints = map[string]string{
 type Problem struct {
 	Severity parse.Severity `json:"severity"`
 	Code     string         `json:"code"`
+	Ref      string         `json:"ref,omitempty"`
 	Path     string         `json:"path"`
 	Line     int            `json:"line"`
 	Message  string         `json:"message"`
 	Hint     string         `json:"hint,omitempty"`
+	Evidence string         `json:"evidence,omitempty"`
+	Files    []string       `json:"files,omitempty"`
+	Commits  []string       `json:"commits,omitempty"`
 }
 
 type Report struct {
@@ -107,6 +111,7 @@ type run struct {
 	snap    *store.Snapshot
 	schemas *store.Schemas
 	out     []Problem
+	refs    map[string]string
 	graph   *store.Graph
 	repo    *store.Repo
 	opts    Options
@@ -136,7 +141,10 @@ func Analyze(snap *store.Snapshot, schemas *store.Schemas) Report {
 }
 
 func analyze(snap *store.Snapshot, schemas *store.Schemas, repo *store.Repo, opts Options) Report {
-	c := &run{snap: snap, schemas: schemas, out: []Problem{}, graph: snap.BuildGraph(), repo: repo, opts: opts}
+	c := &run{snap: snap, schemas: schemas, out: []Problem{}, refs: map[string]string{}, graph: snap.BuildGraph(), repo: repo, opts: opts}
+	for _, n := range snap.Nodes {
+		c.refs[n.Path] = n.Ref
+	}
 	c.schemaProblems()
 	c.duplicateIDs()
 	c.cycles()
@@ -152,7 +160,7 @@ func analyze(snap *store.Snapshot, schemas *store.Schemas, repo *store.Repo, opt
 }
 
 func (c *run) add(sev parse.Severity, code, path string, line int, msg string) {
-	c.out = append(c.out, Problem{Severity: sev, Code: code, Path: path, Line: line, Message: msg, Hint: hints[code]})
+	c.out = append(c.out, Problem{Severity: sev, Code: code, Ref: c.refs[path], Path: path, Line: line, Message: msg, Hint: hints[code]})
 }
 
 func (c *run) addDiag(path string, d parse.Diagnostic) {

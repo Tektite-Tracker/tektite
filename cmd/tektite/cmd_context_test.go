@@ -20,7 +20,7 @@ type ctxDoc struct {
 	Tokens    int        `json:"tokens"`
 	Node      []ctxEntry `json:"node"`
 	Ancestors []ctxEntry `json:"ancestors"`
-	Gaps      []ctxEntry `json:"gaps"`
+	OpenItems []ctxEntry `json:"open_items"`
 	Evidence  []ctxEntry `json:"evidence"`
 	Links     []ctxEntry `json:"links"`
 	History   []ctxEntry `json:"history"`
@@ -71,7 +71,7 @@ func TestCLI_Context(t *testing.T) {
 			t.Fatalf("result = %+v", res)
 		}
 		last := -1
-		for _, h := range []string{"## Node", "## Ancestor specs and plans", "## Open gaps", "## Recent evidence", "## Linked nodes", "## Recent history"} {
+		for _, h := range []string{"## Node", "## Ancestor specs and plans", "## Open items", "## Recent evidence", "## Linked nodes", "## Recent history"} {
 			i := strings.Index(res.stdout, h)
 			if i <= last {
 				t.Fatalf("section %q out of order in\n%s", h, res.stdout)
@@ -166,12 +166,12 @@ func TestCLI_Context(t *testing.T) {
 		}
 	})
 
-	t.Run("Only open gaps are listed", func(t *testing.T) {
+	t.Run("Only open items are listed", func(t *testing.T) {
 		body := "Body.\n\n## Gaps\n\n- [ ] first open <!-- g:01HZ3KB1 -->\n- [ ] second open <!-- g:01HZ3KB2 -->\n- [x] closed one <!-- g:01HZ3KB3 -->\n"
 		s := contextSandbox(t, body)
 		doc, _ := s.context("auth-retry-3fa")
-		if len(doc.Gaps) != 2 || doc.Gaps[0].Block != "01HZ3KB1" || doc.Gaps[1].Block != "01HZ3KB2" {
-			t.Errorf("gaps = %+v", doc.Gaps)
+		if len(doc.OpenItems) != 2 || doc.OpenItems[0].Block != "01HZ3KB1" || doc.OpenItems[1].Block != "01HZ3KB2" {
+			t.Errorf("open items = %+v", doc.OpenItems)
 		}
 	})
 

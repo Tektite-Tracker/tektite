@@ -232,9 +232,9 @@ func (s *Server) writeTools() []tool {
 		) (any, error) {
 			return svc.Revise(service.ReviseInput{Ref: in.Ref, Body: in.Body, Actor: in.Actor})
 		})},
-		{"tektite_close_gap", "Close a gap block of a node with passing evidence.", []param{
+		{"tektite_close_item", "Close an open item of a node with passing evidence.", []param{
 			{"ref", "string", "node reference followed by # and the block id, such as auth-retry-3fa#01HZ3KB2", true},
-			{"evidence", "string", "evidence node that proves the gap is closed", true},
+			{"evidence", "string", "evidence node that proves the open item is closed", true},
 			actorParam,
 		}, bind(func(svc *service.Service, in struct {
 			Ref      string `json:"ref"`
@@ -242,7 +242,7 @@ func (s *Server) writeTools() []tool {
 			Actor    string `json:"actor"`
 		},
 		) (any, error) {
-			return svc.CloseGap(service.CloseGapInput{Ref: in.Ref, Evidence: in.Evidence, Actor: in.Actor})
+			return svc.CloseItem(service.CloseItemInput{Ref: in.Ref, Evidence: in.Evidence, Actor: in.Actor})
 		})},
 	}
 }
@@ -276,6 +276,14 @@ func (s *Server) leaseTools() []tool {
 			return svc.Claim(service.ClaimInput{Ref: in.Ref, Actor: in.Actor, TTL: ttl, Revision: in.Revision})
 		})},
 		lease(parse.EventHeartbeat, "Extend your lease on a node."),
-		lease(parse.EventRelease, "Release your lease on a node."),
+		{"tektite_release", "Release your lease on a node, or force-release another actor's lease as a human.", []param{refParam, actorParam, {"force", "boolean", "release a lease held by someone else, humans only", false}, {"reason", "string", "why the lease is forced, required with force", false}}, bind(func(svc *service.Service, in struct {
+			Ref    string `json:"ref"`
+			Actor  string `json:"actor"`
+			Force  bool   `json:"force"`
+			Reason string `json:"reason"`
+		},
+		) (any, error) {
+			return svc.Lease(service.LeaseInput{Verb: parse.EventRelease, Ref: in.Ref, Actor: in.Actor, Force: in.Force, Reason: in.Reason})
+		})},
 	}
 }

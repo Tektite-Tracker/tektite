@@ -1,0 +1,10 @@
+.popover {
+  z-index: var(--tektite-z-dropdown);
+  min-width: var(--trigger-width);
+  max-height: 20rem;
+  overflow: auto;
+  border: 1px solid var(--tektite-color-border);
+  border-radius: var(--tektite-radius-md);
+  background: var(--tektite-color-surface-raised);
+  box-shadow: var(--tektite-shadow-md);
+}

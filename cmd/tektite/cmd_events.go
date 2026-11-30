@@ -105,21 +105,25 @@ func (a *app) linkCmd(typ, short string) *cobra.Command {
 	return cmd
 }
 
-func (a *app) closeGapCmd() *cobra.Command {
+func (a *app) closeItemCmd(use, short string, deprecated bool) *cobra.Command {
 	var actor, evidence string
 	cmd := &cobra.Command{
-		Use:   "close-gap <ref>#<block-id>",
-		Short: "Close a gap block with evidence",
+		Use:   use + " <ref>#<block-id>",
+		Short: short,
 		Args:  exactArgs(1),
 		RunE: func(_ *cobra.Command, args []string) error {
 			svc, err := a.svc()
 			if err != nil {
 				return err
 			}
-			return a.reportEvent(svc.CloseGap(service.CloseGapInput{Ref: args[0], Evidence: evidence, Actor: actor}))
+			in := service.CloseItemInput{Ref: args[0], Evidence: evidence, Actor: actor}
+			if deprecated {
+				return a.reportEvent(svc.CloseGap(in))
+			}
+			return a.reportEvent(svc.CloseItem(in))
 		},
 	}
 	addActorFlag(cmd, &actor)
-	cmd.Flags().StringVar(&evidence, "evidence", "", "evidence node that proves the gap is closed")
+	cmd.Flags().StringVar(&evidence, "evidence", "", "evidence node that proves the open item is closed")
 	return cmd
 }

@@ -11,18 +11,8 @@ import (
 	"github.com/tektite-tracker/tektite/internal/event"
 	"github.com/tektite-tracker/tektite/internal/service"
 	"github.com/tektite-tracker/tektite/internal/store"
-	"github.com/tektite-tracker/tektite/parse"
+	"github.com/tektite-tracker/tektite/internal/view"
 )
-
-type revisionItem struct {
-	Number   int    `json:"number"`
-	Event    string `json:"event"`
-	Actor    string `json:"actor"`
-	At       string `json:"at"`
-	Bytes    int    `json:"bytes"`
-	Current  bool   `json:"current"`
-	Diverged bool   `json:"diverged"`
-}
 
 type revisedResult struct {
 	*appended
@@ -97,13 +87,7 @@ func (a *app) revisionsCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			items := []revisionItem{}
-			for _, r := range st.Revisions {
-				items = append(items, revisionItem{
-					Number: r.Number, Event: r.Event, Actor: r.Actor, At: parse.FormatTime(r.At),
-					Bytes: len(r.Body), Current: r.Event == currentRevisionEvent(st), Diverged: st.Diverged(r.Number),
-				})
-			}
+			items := view.Revisions(st)
 			if a.json {
 				return a.writeJSON(items)
 			}
@@ -126,47 +110,32 @@ func (a *app) revisionsCmd() *cobra.Command {
 	}
 }
 
-func currentRevisionEvent(st event.State) string {
-	if r, ok := st.RevisionNumbered(st.Revision); ok {
-		return r.Event
-	}
-	return ""
-}
-
-type diffResult struct {
-	Diff string `json:"diff"`
-	From int    `json:"from"`
-	Ref  string `json:"ref"`
-	To   int    `json:"to"`
-}
-
 func (a *app) diffCmd() *cobra.Command {
 	return &cobra.Command{
 		Use:   "diff <ref> <rev-a> <rev-b>",
 		Short: "Show a unified diff between two revisions of a plan",
 		Args:  exactArgs(3),
 		RunE: func(_ *cobra.Command, args []string) error {
-			st, nf, err := a.loadState("diff", args[0])
-			if err != nil {
-				return err
-			}
-			var revs [2]event.Revision
+			var nums [2]int
 			for i, raw := range args[1:] {
 				n, convErr := strconv.Atoi(strings.TrimSpace(raw))
 				if convErr != nil || n < 1 {
 					return usage("revision %q is not a positive number", raw)
 				}
-				r, ok := st.RevisionNumbered(n)
-				if !ok {
-					return fail(exitNotFound, fmt.Sprintf("run `tektite revisions %s` to list them", nf.Ref), "%s has no revision %d", nf.Ref, n)
-				}
-				revs[i] = r
+				nums[i] = n
 			}
-			text := event.UnifiedDiff(fmt.Sprintf("%s revision %d", nf.Ref, revs[0].Number), fmt.Sprintf("%s revision %d", nf.Ref, revs[1].Number), revs[0].Body, revs[1].Body)
+			svc, err := a.svc()
+			if err != nil {
+				return err
+			}
+			res, err := svc.Diff(args[0], nums[0], nums[1])
+			if err != nil {
+				return err
+			}
 			if a.json {
-				return a.writeJSON(diffResult{Diff: text, From: revs[0].Number, Ref: nf.Ref, To: revs[1].Number})
+				return a.writeJSON(res)
 			}
-			a.printf(a.out, "%s", text)
+			a.printf(a.out, "%s", res.Diff)
 			return nil
 		},
 	}

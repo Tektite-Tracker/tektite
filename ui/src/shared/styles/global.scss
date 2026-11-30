@@ -1,0 +1,16 @@
+@use 'tokens';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--tektite-color-bg);
+  color: var(--tektite-color-text);
+  font-family: var(--tektite-font-sans);
+  font-size: var(--tektite-text-md);
+  line-height: var(--tektite-leading-normal);
+}

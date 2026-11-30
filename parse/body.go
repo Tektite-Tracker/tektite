@@ -18,7 +18,7 @@ type Block struct {
 	Marker  string `json:"marker,omitempty"`
 	Text    string `json:"text"`
 	Checked bool   `json:"checked"`
-	Gap     bool   `json:"gap"`
+	Open    bool   `json:"open_item"`
 	Line    int    `json:"line"`
 }
 
@@ -39,9 +39,10 @@ var (
 var md = goldmark.New(goldmark.WithExtensions(extension.TaskList))
 
 type bodyResult struct {
-	blocks  []Block
-	links   []Link
-	heading string
+	blocks     []Block
+	links      []Link
+	heading    string
+	legacyGaps int
 }
 
 func parseBody(body []byte, firstLine int) bodyResult {
@@ -62,7 +63,7 @@ func parseBody(body []byte, firstLine int) bodyResult {
 		}
 	}
 
-	gapLevel := 0
+	openLevel := 0
 	_ = ast.Walk(doc, func(n ast.Node, entering bool) (ast.WalkStatus, error) {
 		if !entering {
 			return ast.WalkContinue, nil
@@ -72,11 +73,19 @@ func parseBody(body []byte, firstLine int) bodyResult {
 			if res.heading == "" {
 				res.heading = strings.TrimSpace(blockText(t, body))
 			}
-			if gapLevel > 0 && t.Level <= gapLevel {
-				gapLevel = 0
+			if openLevel > 0 && t.Level <= openLevel {
+				openLevel = 0
 			}
-			if gapLevel == 0 && strings.EqualFold(strings.TrimSpace(blockText(t, body)), "gaps") {
-				gapLevel = t.Level
+			if openLevel == 0 {
+				switch strings.ToLower(strings.TrimSpace(blockText(t, body))) {
+				case "open items":
+					openLevel = t.Level
+				case "gaps":
+					openLevel = t.Level
+					if res.legacyGaps == 0 {
+						res.legacyGaps = lineAt(t.Lines().At(0).Start)
+					}
+				}
 			}
 		case *ast.CodeSpan:
 			for c := t.FirstChild(); c != nil; c = c.NextSibling() {
@@ -92,7 +101,7 @@ func parseBody(body []byte, firstLine int) bodyResult {
 			}
 		case *ast.ListItem:
 			if b, ok := taskBlock(t, body, lineAt); ok {
-				b.Gap = gapLevel > 0 || b.Marker == "g"
+				b.Open = openLevel > 0 || b.Marker == "g"
 				res.blocks = append(res.blocks, b)
 			}
 		}

@@ -1,0 +1,12 @@
+.path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--tektite-space-2);
+}
+
+.code {
+  font-family: var(--tektite-font-mono);
+  font-size: var(--tektite-text-sm);
+  overflow-wrap: anywhere;
+}

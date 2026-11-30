@@ -12,31 +12,37 @@
       {
         "text": "merge driver for events not specified",
         "checked": false,
-        "gap": true,
+        "open_item": true,
         "line": 7
       },
       {
         "text": "blob size cap has no default",
         "checked": false,
-        "gap": true,
+        "open_item": true,
         "line": 8
       },
       {
         "text": "actor format undefined",
         "checked": true,
-        "gap": true,
+        "open_item": true,
         "line": 9
       },
       {
         "text": "ULID source decided",
         "checked": true,
-        "gap": true,
+        "open_item": true,
         "line": 13
       }
     ],
     "links": []
   },
   "diagnostics": [
+    {
+      "code": "TKT-N006",
+      "severity": "note",
+      "message": "the \"## Gaps\" section is now \"## Open items\", rename it",
+      "line": 1
+    },
     {
       "code": "TKT-W002",
       "severity": "note",
