@@ -1,6 +1,6 @@
 @use '@/shared/styles/mixins';
 
-$sidebar-width: var(--tektite-sidebar-width, 16rem);
+$sidebar-width: var(--tektite-sidebar-width, 13rem);
 $detail-width: 24rem;
 
 .frame {
@@ -16,7 +16,7 @@ $detail-width: 24rem;
 
   @include mixins.from-desktop {
     &.sidebarCollapsed {
-      --tektite-sidebar-width: 4.5rem;
+      --tektite-sidebar-width: 3.5rem;
     }
   }
 
@@ -83,7 +83,7 @@ $detail-width: 24rem;
   position: fixed;
   inset: 0 auto 0 0;
   z-index: var(--tektite-z-modal);
-  width: min(16rem, 85vw);
+  width: min(13rem, 85vw);
   overflow: auto;
   border-right: 1px solid var(--tektite-color-border);
   background: var(--tektite-color-surface);
@@ -114,7 +114,8 @@ $detail-width: 24rem;
   align-items: center;
   gap: var(--tektite-space-3);
   min-width: 0;
-  padding: var(--tektite-space-2) var(--tektite-space-4);
+  min-height: 2.75rem;
+  padding: 0 var(--tektite-space-4);
   border-bottom: 1px solid var(--tektite-color-border);
 }
 
@@ -126,6 +127,9 @@ $detail-width: 24rem;
 
 .main {
   grid-area: main;
+  display: flex;
+  flex-direction: column;
+  gap: var(--tektite-space-3);
   overflow: auto;
   overscroll-behavior: contain;
   padding: var(--tektite-space-4);

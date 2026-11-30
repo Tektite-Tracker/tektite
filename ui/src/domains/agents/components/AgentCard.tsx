@@ -7,6 +7,7 @@ import type { ActorRow } from '@/domains/agents/utils/transforms';
 import { Stack } from '@/shared/components/Stack/Stack';
 import { Text } from '@/shared/components/Text/Text';
 import { Row } from '@/shared/components/Row/Row';
+import { Icon } from '@/shared/components/Icon/Icon';
 import { Badge } from '@/shared/components/Badge/Badge';
 import { Card } from '@/shared/components/Card/Card';
 import styles from './AgentCard.module.scss';
@@ -19,7 +20,7 @@ export function AgentCard({ row, now }: { row: ActorRow; now: number }) {
   return (
     <Card as="li" gap={3} aria-label={row.actor}>
       <Row align="baseline">
-        <Text as="h2" weight="medium">
+        <Text as="h2" size="lg" weight="medium">
           {row.actor}
         </Text>
         <Badge>{row.human ? t`Human` : t`Automated`}</Badge>
@@ -31,8 +32,8 @@ export function AgentCard({ row, now }: { row: ActorRow; now: number }) {
       </Row>
       {idle ? null : (
         <Stack as="section" gap={2} aria-label={t`Leases`}>
-          <Text as="h3">
-            <Trans>Leases</Trans>
+          <Text as="h3" tone="muted" size="sm">
+            <Trans>Working on</Trans>
           </Text>
           <Stack as="ul" gap={2}>
             {row.leases.map((lease) => (
@@ -54,7 +55,7 @@ export function AgentCard({ row, now }: { row: ActorRow; now: number }) {
       })}
       {row.notes.length > 0 ? (
         <Stack as="section" gap={2} aria-label={t`Recent notes`}>
-          <Text as="h3">
+          <Text as="h3" tone="muted" size="sm">
             <Trans>Recent notes</Trans>
           </Text>
           <Stack as="ul" gap={2}>
@@ -71,14 +72,19 @@ export function AgentCard({ row, now }: { row: ActorRow; now: number }) {
       ) : null}
       {row.evidence.length > 0 ? (
         <Stack as="section" gap={2} aria-label={t`Recent evidence`}>
-          <Text as="h3">
+          <Text as="h3" tone="muted" size="sm">
             <Trans>Recent evidence</Trans>
           </Text>
           <Stack as="ul" gap={2}>
             {row.evidence.map((entry) => {
               const code = entry.exitCode;
               return (
-                <Row as="li" key={entry.ref}>
+                <Row as="li" key={entry.ref} gap={2}>
+                  <Icon
+                    name={code === 0 ? 'check' : 'close'}
+                    label={code === null ? t`No result` : code === 0 ? t`Passing` : t`Failing`}
+                    size="sm"
+                  />
                   <Link
                     to="/evidence"
                     search={{}}
@@ -86,9 +92,6 @@ export function AgentCard({ row, now }: { row: ActorRow; now: number }) {
                   >
                     {entry.claim}
                   </Link>
-                  <Text tone="muted" size="sm">
-                    {code === null ? t`No result` : code === 0 ? t`Passing` : t`Failing`}
-                  </Text>
                 </Row>
               );
             })}

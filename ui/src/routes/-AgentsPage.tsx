@@ -8,6 +8,7 @@ import { AgentCard } from '@/domains/agents/components/AgentCard';
 import { useAgents } from '@/domains/agents/hooks/useAgents';
 import { selectHasAutomated } from '@/domains/agents/utils/selectors';
 import { Stack } from '@/shared/components/Stack/Stack';
+import { Text } from '@/shared/components/Text/Text';
 
 const secondMs = 1000;
 const setupDocs = 'https://github.com/tektite-tracker/tektite/blob/main/docs/agent-setup.md';
@@ -24,6 +25,12 @@ export function AgentsPage() {
           <Trans>Agents</Trans>
         </h1>
       </VisuallyHidden>
+      <Text as="p" tone="muted">
+        <Trans>
+          People and agents that have acted in this repository. A claimed ticket is a lease; when it expires, anyone can
+          claim the ticket again.
+        </Trans>
+      </Text>
       {agents.error ? <ErrorState error={agents.error} onRetry={agents.refetch} /> : null}
       {!agents.error && agents.isPending ? <SkeletonRows /> : null}
       {!agents.error && !agents.isPending && !selectHasAutomated(agents.rows) ? (
@@ -37,7 +44,7 @@ export function AgentsPage() {
         </EmptyState>
       ) : null}
       {!agents.error && agents.rows.length > 0 ? (
-        <Stack as="ul" gap={1} aria-label={t`Actors`}>
+        <Stack as="ul" gap={3} aria-label={t`Actors`}>
           {agents.rows.map((row) => (
             <AgentCard key={row.actor} row={row} now={now} />
           ))}

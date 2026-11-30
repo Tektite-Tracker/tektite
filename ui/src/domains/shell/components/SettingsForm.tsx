@@ -1,20 +1,19 @@
 import { Trans, useLingui } from '@lingui/react/macro';
-import { Dialog, DialogTitle } from '@/shared/components/Dialog/Dialog';
 import { Radio, RadioGroup } from '@/shared/components/RadioGroup/RadioGroup';
+import { Stack } from '@/shared/components/Stack/Stack';
+import { Text } from '@/shared/components/Text/Text';
 import type { Settings } from '@/domains/shell/utils/parsers';
 import { useSettings } from '@/domains/shell/hooks/useSettings';
 
-type Props = { open: boolean; onOpenChange: (open: boolean) => void };
-
-export function SettingsDialog({ open, onOpenChange }: Props) {
+export function SettingsForm() {
   const { t } = useLingui();
   const { settings, update } = useSettings();
 
   return (
-    <Dialog isOpen={open} onOpenChange={onOpenChange} aria-label={t`Settings`}>
-      <DialogTitle>
-        <Trans>Settings</Trans>
-      </DialogTitle>
+    <Stack gap={4}>
+      <Text as="p" tone="muted">
+        <Trans>These preferences are saved on this device only.</Trans>
+      </Text>
       <RadioGroup
         label={t`Theme`}
         value={settings.theme}
@@ -50,6 +49,6 @@ export function SettingsDialog({ open, onOpenChange }: Props) {
         <Radio value="en">English</Radio>
         <Radio value="es">Español</Radio>
       </RadioGroup>
-    </Dialog>
+    </Stack>
   );
 }

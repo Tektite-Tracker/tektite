@@ -16,6 +16,7 @@ const screens = [
   { to: '/activity', icon: 'activity', label: msg`Activity` },
   { to: '/policy', icon: 'policy', label: msg`Policy` },
   { to: '/views', icon: 'views', label: msg`Views` },
+  { to: '/settings', icon: 'settings', label: msg`Settings` },
 ] as const satisfies ReadonlyArray<{ to: string; icon: IconName; label: unknown }>;
 
 export type ScreenPath = (typeof screens)[number]['to'];

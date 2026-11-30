@@ -11,9 +11,11 @@ test('Listing specs', async ({ page }) => {
 
 test('Plans show their approval state', async ({ page }) => {
   await page.goto(`/specs/${refs().spec}`);
+  await page.getByRole('tab', { name: 'Work' }).click();
   const tree = page.getByRole('list', { name: 'Plans and tickets' });
   await expect(tree).toContainText('Retry failed uploads');
   await expect(tree).toContainText('Awaiting approval');
   await expect(tree).toContainText('Approved at revision');
+  await page.getByRole('tab', { name: 'Gaps' }).click();
   await expect(page.getByRole('region', { name: 'Open gaps' })).toContainText('No upload timeout');
 });

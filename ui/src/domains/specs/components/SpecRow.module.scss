@@ -1,0 +1,22 @@
+.bar {
+  width: 100%;
+  height: 0.25rem;
+  border: 0;
+  border-radius: var(--tektite-radius-full);
+  background: var(--tektite-color-surface-hover);
+  accent-color: var(--tektite-color-success);
+  appearance: none;
+  overflow: hidden;
+
+  &::-webkit-progress-bar {
+    background: var(--tektite-color-surface-hover);
+  }
+
+  &::-webkit-progress-value {
+    background: var(--tektite-color-success);
+  }
+
+  &::-moz-progress-bar {
+    background: var(--tektite-color-success);
+  }
+}

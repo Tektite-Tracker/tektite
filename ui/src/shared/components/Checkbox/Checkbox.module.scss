@@ -6,7 +6,8 @@
 }
 
 .label {
-  font-weight: var(--tektite-weight-medium);
+  color: var(--tektite-color-text-muted);
+  font-size: var(--tektite-text-sm);
 }
 
 .options {
@@ -16,7 +17,11 @@
 }
 
 .checkbox {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
   padding: var(--tektite-space-1) var(--tektite-space-3);
+  font-size: var(--tektite-text-sm);
   border: 1px solid var(--tektite-color-border-strong);
   border-radius: var(--tektite-radius-md);
   background: var(--tektite-color-surface-raised);

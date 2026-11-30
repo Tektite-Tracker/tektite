@@ -1,7 +1,9 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useNavigate, useSearch } from '@tanstack/react-router';
+import { useState } from 'react';
 import { VisuallyHidden } from 'react-aria-components';
 import { Button } from '@/shared/components/Button/Button';
+import { Icon } from '@/shared/components/Icon/Icon';
 import { EmptyState } from '@/shared/components/EmptyState/EmptyState';
 import { ErrorState } from '@/shared/components/ErrorState/ErrorState';
 import { SkeletonRows } from '@/shared/components/Skeleton/Skeleton';
@@ -22,6 +24,7 @@ export function ActivityPage() {
   const activity = useActivity(filters);
   const now = useNow(minuteMs);
   const sentinel = useOnVisible(activity.loadMore);
+  const [open, setOpen] = useState(hasActivityFilters(filters));
   const change = (next: Filters) => void navigate({ to: '/activity', search: next, replace: true });
 
   return (
@@ -31,7 +34,13 @@ export function ActivityPage() {
           <Trans>Activity</Trans>
         </h1>
       </VisuallyHidden>
-      <ActivityFilters filters={filters} onChange={change} />
+      <div className={styles.toolbar}>
+        <Button aria-expanded={open} onPress={() => setOpen((current) => !current)}>
+          <Icon name="filter" />
+          <Trans>Filters</Trans>
+        </Button>
+      </div>
+      {open ? <ActivityFilters filters={filters} onChange={change} /> : null}
       {activity.error ? <ErrorState error={activity.error} onRetry={() => void activity.refetch()} /> : null}
       {!activity.error && activity.isPending ? <SkeletonRows /> : null}
       {!activity.error && !activity.isPending && activity.entries.length === 0 ? (

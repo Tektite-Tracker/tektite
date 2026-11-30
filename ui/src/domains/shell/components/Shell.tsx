@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { useCallback, useState } from 'react';
-import { Outlet, useMatches, useRouterState } from '@tanstack/react-router';
+import { Outlet, useMatches, useNavigate, useRouterState } from '@tanstack/react-router';
 import { useInboxCount } from '@/domains/inbox/hooks/useInboxCount';
 import { CreateNodeDialog } from '@/domains/nodes/components/CreateNodeDialog';
 import { useCreateNodeCommands } from '@/domains/nodes/hooks/useCreateNodeCommands';
@@ -10,7 +10,6 @@ import { AppFrame } from '@/shared/components/AppFrame/AppFrame';
 import { CommandPalette } from '@/domains/shell/components/CommandPalette';
 import { useCommandHotkey } from '@/domains/shell/hooks/useCommandHotkey';
 import { StatusBar } from '@/domains/shell/components/StatusBar';
-import { SettingsDialog } from '@/domains/shell/components/SettingsDialog';
 import { useSettingsCommands } from '@/domains/shell/hooks/useSettingsCommands';
 import { Sidebar } from '@/domains/shell/components/Sidebar';
 import { useCollapsed } from '@/domains/shell/hooks/useCollapsed';
@@ -29,8 +28,8 @@ export function Shell() {
     setPaletteOpen(open);
     if (!open) setQuery('');
   }, []);
-  const [settingsOpen, setSettingsOpen] = useState(false);
-  const openSettings = useCallback(() => setSettingsOpen(true), []);
+  const navigate = useNavigate();
+  const openSettings = useCallback(() => void navigate({ to: '/settings' }), [navigate]);
   const [createKind, setCreateKind] = useState<'plan' | 'ticket' | null>(null);
   useCreateNodeCommands(setCreateKind);
   useSettingsCommands(openSettings);
@@ -47,10 +46,9 @@ export function Shell() {
       sidebar={
         <Sidebar
           title={status.data?.repository ?? ''}
-          badges={{ '/inbox': inbox }}
+          badges={{ dashboard: inbox }}
           collapsed={collapsed}
           onToggleCollapsed={toggleCollapsed}
-          onOpenSettings={openSettings}
         />
       }
       footer={<StatusBar />}
@@ -62,7 +60,6 @@ export function Shell() {
         open={createKind !== null}
         onOpenChange={(open) => setCreateKind(open ? createKind : null)}
       />
-      <SettingsDialog open={settingsOpen} onOpenChange={setSettingsOpen} />
       <CommandPalette
         open={paletteOpen}
         onOpenChange={changePaletteOpen}

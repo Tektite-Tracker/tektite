@@ -64,6 +64,7 @@ msgid "Active"
 msgstr "Activo"
 
 #: src/domains/shell/hooks/useScreens.ts
+#: src/domains/shell/hooks/useSections.ts
 #: src/routes/-ActivityPage.tsx
 msgid "Activity"
 msgstr "Actividad"
@@ -105,6 +106,7 @@ msgid "Agent setup documentation"
 msgstr "Documentación de configuración de agentes"
 
 #: src/domains/shell/hooks/useScreens.ts
+#: src/domains/shell/hooks/useSections.ts
 #: src/routes/-AgentsPage.tsx
 #: src/routes/-MyWorkPage.tsx
 msgid "Agents"
@@ -113,6 +115,10 @@ msgstr "Agentes"
 #: src/shared/components/FilterBar/FilterBar.tsx
 msgid "All"
 msgstr "Todos"
+
+#: src/domains/shell/hooks/useSections.ts
+msgid "All work"
+msgstr "Todo el trabajo"
 
 #: src/routes/-AgentsPage.tsx
 msgid "An agent gets work by running tektite next and claiming a ticket. Set it up from the documentation."
@@ -215,11 +221,12 @@ msgid "Blocks {blocks}"
 msgstr "Bloquea {blocks}"
 
 #: src/domains/gaps/components/GapDetail.tsx
-#: src/domains/specs/components/SpecOverview.tsx
+#: src/domains/specs/components/SpecWork.tsx
 msgid "Blocks nothing"
 msgstr "No bloquea nada"
 
 #: src/domains/shell/hooks/useScreens.ts
+#: src/domains/shell/hooks/useSections.ts
 #: src/routes/-BoardPage.tsx
 msgid "Board"
 msgstr "Tablero"
@@ -266,6 +273,10 @@ msgstr "Cerrado"
 msgid "Closed with evidence {evidence}"
 msgstr "Cerrado con la evidencia {evidence}"
 
+#: src/domains/shell/components/Sidebar.tsx
+msgid "Collapse"
+msgstr "Contraer"
+
 #: src/domains/evidence/components/EvidenceDetail.tsx
 msgid "Collapse output"
 msgstr "Contraer la salida"
@@ -274,7 +285,7 @@ msgstr "Contraer la salida"
 msgid "Collapse the sidebar"
 msgstr "Contraer la barra lateral"
 
-#: src/domains/shell/components/SettingsDialog.tsx
+#: src/domains/shell/components/SettingsForm.tsx
 msgid "Comfortable"
 msgstr "Cómoda"
 
@@ -290,7 +301,7 @@ msgstr "Paleta de comandos"
 msgid "Commit"
 msgstr "Commit"
 
-#: src/domains/shell/components/SettingsDialog.tsx
+#: src/domains/shell/components/SettingsForm.tsx
 msgid "Compact"
 msgstr "Compacta"
 
@@ -347,9 +358,13 @@ msgstr "Crear ticket"
 msgid "Created under {parent}"
 msgstr "Creado dentro de {parent}"
 
-#: src/domains/shell/components/SettingsDialog.tsx
+#: src/domains/shell/components/SettingsForm.tsx
 msgid "Dark"
 msgstr "Oscuro"
+
+#: src/domains/shell/hooks/useSections.ts
+msgid "Dashboard"
+msgstr "Panel"
 
 #: src/domains/views/components/ViewRow.tsx
 msgid "Delete"
@@ -359,7 +374,7 @@ msgstr "Eliminar"
 msgid "Delete {name}"
 msgstr "Eliminar {name}"
 
-#: src/domains/shell/components/SettingsDialog.tsx
+#: src/domains/shell/components/SettingsForm.tsx
 msgid "Density"
 msgstr "Densidad"
 
@@ -367,6 +382,10 @@ msgstr "Densidad"
 #: src/routes/-WorkPage.tsx
 msgid "Details"
 msgstr "Detalles"
+
+#: src/routes/-SpecPage.tsx
+msgid "Details and actions"
+msgstr "Detalles y acciones"
 
 #: src/domains/nodes/components/NodeSide.tsx
 msgid "Diagnostics"
@@ -385,6 +404,10 @@ msgstr "Hecho"
 #: src/routes/-WorkPage.tsx
 msgid "Dropped"
 msgstr "Descartado"
+
+#: src/routes/-PolicyPage.tsx
+msgid "Enter a node reference to see which gates pass or fail for it."
+msgstr "Introduce la referencia de un nodo para ver qué reglas cumple o incumple."
 
 #: src/domains/health/components/HealthCounts.tsx
 #: src/routes/-HealthPage.tsx
@@ -405,7 +428,9 @@ msgstr "Eventos, los más recientes primero"
 
 #: src/domains/nodes/components/NodeTabs.tsx
 #: src/domains/shell/hooks/useScreens.ts
+#: src/domains/shell/hooks/useSections.ts
 #: src/routes/-EvidencePage.tsx
+#: src/routes/-SpecPage.tsx
 msgid "Evidence"
 msgstr "Evidencia"
 
@@ -425,10 +450,6 @@ msgstr "Código de salida {code} · {actor} · {when}"
 #: src/domains/shell/components/Sidebar.tsx
 msgid "Expand the sidebar"
 msgstr "Expandir la barra lateral"
-
-#: src/domains/agents/components/AgentLeases.tsx
-msgid "Expired, anyone can claim it"
-msgstr "Caducado, cualquiera puede reclamarlo"
 
 #: src/domains/agents/components/AgentCard.tsx
 #: src/domains/evidence/components/EvidenceFilters.tsx
@@ -450,10 +471,15 @@ msgstr "Falla"
 msgid "Fails: {names}"
 msgstr "Falla: {names}"
 
+#: src/domains/shell/hooks/useSections.ts
+msgid "Feed"
+msgstr "Actividad"
+
 #: src/domains/nodes/components/NodeSide.tsx
 msgid "File"
 msgstr "Archivo"
 
+#: src/routes/-ActivityPage.tsx
 #: src/shared/components/FilterBar/FilterBar.tsx
 msgid "Filters"
 msgstr "Filtros"
@@ -482,7 +508,9 @@ msgstr "Detalle del hueco"
 
 #: src/domains/nodes/components/NodeTabs.tsx
 #: src/domains/shell/hooks/useScreens.ts
+#: src/domains/shell/hooks/useSections.ts
 #: src/routes/-GapsPage.tsx
+#: src/routes/-SpecPage.tsx
 msgid "Gaps"
 msgstr "Huecos"
 
@@ -495,6 +523,10 @@ msgstr "Huecos y elementos abiertos"
 #: src/routes/-PolicyPage.tsx
 msgid "Gates"
 msgstr "Puertas"
+
+#: src/routes/-PolicyPage.tsx
+msgid "Gates are the rules a node must pass before it can change status, for example a ticket needing passing evidence before it is done. Policy is read only here; edit the file in your repository."
+msgstr "Las reglas son lo que un nodo debe cumplir antes de cambiar de estado, por ejemplo que un ticket tenga evidencia válida antes de cerrarse. La política es de solo lectura aquí; edita el archivo en tu repositorio."
 
 #: src/domains/shell/hooks/useScreenCommands.ts
 msgid "Go to {label}"
@@ -513,6 +545,7 @@ msgid "Go to Work"
 msgstr "Ir a Trabajo"
 
 #: src/domains/shell/hooks/useScreens.ts
+#: src/domains/shell/hooks/useSections.ts
 #: src/routes/-HealthPage.tsx
 msgid "Health"
 msgstr "Salud"
@@ -530,6 +563,7 @@ msgid "Held by someone else"
 msgstr "Reclamado por otra persona"
 
 #: src/domains/nodes/components/NodeTabs.tsx
+#: src/routes/-SpecPage.tsx
 msgid "History"
 msgstr "Historial"
 
@@ -577,7 +611,7 @@ msgstr "Etiquetas (separadas por comas)"
 msgid "Labels {labels}"
 msgstr "Etiquetas {labels}"
 
-#: src/domains/shell/components/SettingsDialog.tsx
+#: src/domains/shell/components/SettingsForm.tsx
 msgid "Language"
 msgstr "Idioma"
 
@@ -597,6 +631,7 @@ msgstr "Última evidencia"
 msgid "lease"
 msgstr "reserva"
 
+#: src/domains/agents/components/AgentLeases.tsx
 #: src/domains/my-work/components/MyWorkRow.tsx
 msgid "Lease expired"
 msgstr "Concesión expirada"
@@ -614,7 +649,7 @@ msgstr "Lease de {title} liberado por una persona ({by})"
 msgid "Leases"
 msgstr "Leases"
 
-#: src/domains/shell/components/SettingsDialog.tsx
+#: src/domains/shell/components/SettingsForm.tsx
 msgid "Light"
 msgstr "Claro"
 
@@ -672,6 +707,7 @@ msgid "Move {title}"
 msgstr "Mover {title}"
 
 #: src/domains/shell/hooks/useScreens.ts
+#: src/domains/shell/hooks/useSections.ts
 #: src/routes/-MyWorkPage.tsx
 msgid "My work"
 msgstr "Mi trabajo"
@@ -681,19 +717,23 @@ msgstr "Mi trabajo"
 msgid "Name"
 msgstr "Nombre"
 
+#: src/domains/shell/hooks/useSections.ts
+msgid "Needs you"
+msgstr "Te necesita"
+
 #: src/domains/gaps/components/CreateGapDialog.tsx
 msgid "New gap"
 msgstr "Nuevo hueco"
 
 #: src/domains/nodes/components/CreateNodeDialog.tsx
 #: src/domains/nodes/hooks/useCreateNodeCommands.ts
-#: src/domains/specs/components/SpecOverview.tsx
+#: src/domains/specs/components/SpecWork.tsx
 msgid "New plan"
 msgstr "Nuevo plan"
 
 #: src/domains/nodes/components/CreateNodeDialog.tsx
 #: src/domains/nodes/hooks/useCreateNodeCommands.ts
-#: src/domains/specs/components/SpecOverview.tsx
+#: src/domains/specs/components/SpecWork.tsx
 msgid "New ticket"
 msgstr "Nuevo ticket"
 
@@ -748,7 +788,7 @@ msgstr "Sin enlaces"
 msgid "No nodes match these filters"
 msgstr "Ningún nodo coincide con estos filtros"
 
-#: src/domains/specs/components/SpecOverview.tsx
+#: src/domains/specs/components/SpecWork.tsx
 #: src/routes/-GapsPage.tsx
 msgid "No open gaps"
 msgstr "Sin huecos abiertos"
@@ -765,7 +805,6 @@ msgstr "Sin resultado"
 msgid "No saved views"
 msgstr "No hay vistas guardadas"
 
-#: src/domains/specs/components/SpecOverview.tsx
 #: src/domains/specs/components/SpecProgress.tsx
 msgid "No tickets yet"
 msgstr "Aún no hay tickets"
@@ -823,7 +862,7 @@ msgstr "Nada coincide con esta dirección."
 msgid "Nothing needs your attention"
 msgstr "Nada requiere tu atención"
 
-#: src/domains/specs/components/SpecOverview.tsx
+#: src/domains/specs/components/SpecWork.tsx
 msgid "Nothing under this spec yet"
 msgstr "Aún no hay nada bajo esta spec"
 
@@ -847,7 +886,7 @@ msgstr "Solo una sesión humana puede liberar una concesión a la fuerza"
 msgid "Open"
 msgstr "Abierto"
 
-#: src/domains/specs/components/SpecOverview.tsx
+#: src/domains/specs/components/SpecWork.tsx
 msgid "Open gaps"
 msgstr "Huecos abiertos"
 
@@ -888,6 +927,10 @@ msgstr "Anular y marcar como hecho"
 msgid "Override the gate"
 msgstr "Anular la puerta"
 
+#: src/routes/-SpecPage.tsx
+msgid "Overview"
+msgstr "Resumen"
+
 #: src/routes/-NotFound.tsx
 msgid "Page not found"
 msgstr "Página no encontrada"
@@ -922,6 +965,10 @@ msgstr "Evidencia que pasa"
 msgid "Passing evidence for that node is required"
 msgstr "Se necesita evidencia que pase para ese nodo"
 
+#: src/routes/-AgentsPage.tsx
+msgid "People and agents that have acted in this repository. A claimed ticket is a lease; when it expires, anyone can claim the ticket again."
+msgstr "Personas y agentes que han actuado en este repositorio. Un ticket reclamado es una reserva; cuando caduca, cualquiera puede reclamarlo de nuevo."
+
 #: src/domains/nodes/components/RevisionCompare.tsx
 msgid "Pick an older and a newer revision"
 msgstr "Elige una revisión anterior y otra posterior"
@@ -934,18 +981,15 @@ msgstr "Plan"
 msgid "Plan approval"
 msgstr "Aprobación del plan"
 
-#: src/domains/specs/components/SpecOverview.tsx
+#: src/domains/specs/components/SpecWork.tsx
 msgid "Plans and tickets"
 msgstr "Planes y tickets"
 
 #: src/domains/shell/hooks/useScreens.ts
+#: src/domains/shell/hooks/useSections.ts
 #: src/routes/-PolicyPage.tsx
 msgid "Policy"
 msgstr "Política"
-
-#: src/routes/-PolicyPage.tsx
-msgid "Policy is read only here; edit the file in your repository."
-msgstr "La política es de solo lectura aquí; edita el archivo en tu repositorio."
 
 #: src/routes/-PolicyPage.tsx
 msgid "Policy problems"
@@ -959,6 +1003,7 @@ msgstr "Violaciones de la política"
 msgid "Possibly stale: later commits touched its files ({commits})."
 msgstr "Posiblemente obsoleta: commits posteriores tocaron sus archivos ({commits})."
 
+#: src/domains/shell/hooks/useSections.ts
 #: src/domains/shell/hooks/useSettingsCommands.ts
 msgid "Preferences"
 msgstr "Preferencias"
@@ -972,10 +1017,6 @@ msgstr "Vista previa"
 #: src/domains/work/components/WorkFilters.tsx
 msgid "Priority"
 msgstr "Prioridad"
-
-#: src/domains/specs/components/SpecOverview.tsx
-msgid "Progress by status"
-msgstr "Progreso por estado"
 
 #: src/domains/inbox/components/InboxDetail.tsx
 #: src/domains/my-work/components/MyWorkDetail.tsx
@@ -1111,8 +1152,8 @@ msgstr "Poner {title} en {status}"
 msgid "Set status"
 msgstr "Cambiar estado"
 
-#: src/domains/shell/components/SettingsDialog.tsx
-#: src/domains/shell/components/Sidebar.tsx
+#: src/domains/shell/hooks/useScreens.ts
+#: src/domains/shell/hooks/useSections.ts
 msgid "Settings"
 msgstr "Ajustes"
 
@@ -1155,7 +1196,12 @@ msgstr "Algo salió mal"
 msgid "Spec reference"
 msgstr "Referencia de la spec"
 
+#: src/routes/-SpecPage.tsx
+msgid "Spec sections"
+msgstr "Secciones de la especificación"
+
 #: src/domains/shell/hooks/useScreens.ts
+#: src/domains/shell/hooks/useSections.ts
 #: src/routes/-SpecsPage.tsx
 msgid "Specs"
 msgstr "Especificaciones"
@@ -1180,7 +1226,7 @@ msgstr "estado"
 msgid "Status"
 msgstr "Estado"
 
-#: src/domains/shell/components/SettingsDialog.tsx
+#: src/domains/shell/components/SettingsForm.tsx
 msgid "System"
 msgstr "Sistema"
 
@@ -1200,6 +1246,10 @@ msgstr "La aprobación de la revisión {revision} ya no se aplica."
 msgid "The body is read only here; edit the file in your editor."
 msgstr "El cuerpo es de solo lectura aquí; edita el archivo en tu editor."
 
+#: src/domains/agents/components/AgentLeases.tsx
+msgid "The lease ran out, so anyone can claim this ticket"
+msgstr "La reserva caducó, así que cualquiera puede reclamar este ticket"
+
 #: src/domains/nodes/components/PlanApproval.tsx
 msgid "The plan is now at revision {current}; you are looking at revision {viewed}."
 msgstr "El plan está ahora en la revisión {current}; estás viendo la revisión {viewed}."
@@ -1216,7 +1266,7 @@ msgstr "No se puede acceder al servidor"
 msgid "The server reports {serverVersion}, the UI supports {supported}."
 msgstr "El servidor indica {serverVersion}; la interfaz admite {supported}."
 
-#: src/domains/shell/components/SettingsDialog.tsx
+#: src/domains/shell/components/SettingsForm.tsx
 msgid "Theme"
 msgstr "Tema"
 
@@ -1251,6 +1301,10 @@ msgstr "Todavía no hay trabajo"
 #: src/routes/-HealthPage.tsx
 msgid "These nodes skipped a gate that policy requires."
 msgstr "Estos nodos se saltaron una puerta que exige la política."
+
+#: src/domains/shell/components/SettingsForm.tsx
+msgid "These preferences are saved on this device only."
+msgstr "Estas preferencias se guardan solo en este dispositivo."
 
 #: src/domains/evidence/components/EvidenceDetail.tsx
 msgid "This evidence lists no files, so staleness cannot be judged."
@@ -1321,6 +1375,7 @@ msgid "Updates paused"
 msgstr "Actualizaciones en pausa"
 
 #: src/domains/shell/hooks/useScreens.ts
+#: src/domains/shell/hooks/useSections.ts
 #: src/domains/views/components/SavedViews.tsx
 #: src/routes/-ViewsPage.tsx
 msgid "Views"
@@ -1345,6 +1400,7 @@ msgid "Warnings"
 msgstr "Avisos"
 
 #: src/domains/shell/hooks/useScreens.ts
+#: src/routes/-SpecPage.tsx
 #: src/routes/-WorkPage.tsx
 msgid "Work"
 msgstr "Trabajo"
@@ -1352,3 +1408,7 @@ msgstr "Trabajo"
 #: src/routes/-MyWorkPage.tsx
 msgid "Work in progress"
 msgstr "Trabajo en curso"
+
+#: src/domains/agents/components/AgentCard.tsx
+msgid "Working on"
+msgstr "Trabajando en"

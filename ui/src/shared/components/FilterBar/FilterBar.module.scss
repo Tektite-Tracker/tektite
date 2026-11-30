@@ -1,6 +1,7 @@
 .filters {
   display: grid;
   gap: var(--tektite-space-3);
+  align-items: start;
   margin-bottom: var(--tektite-space-4);
 
   @media (width >= 48rem) {

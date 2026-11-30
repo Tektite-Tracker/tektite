@@ -1,10 +1,14 @@
 .feed {
-  display: grid;
-  gap: var(--tektite-space-2);
   margin: 0;
   padding: 0;
   list-style: none;
   overflow-anchor: auto;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--tektite-space-3);
 }
 
 .more {

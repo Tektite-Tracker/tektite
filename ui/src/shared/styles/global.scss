@@ -14,3 +14,36 @@ body {
   font-size: var(--tektite-text-md);
   line-height: var(--tektite-leading-normal);
 }
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-size: var(--tektite-text-md);
+  font-weight: var(--tektite-weight-bold);
+  line-height: var(--tektite-leading-tight);
+}
+
+h1 {
+  font-size: var(--tektite-text-xl);
+}
+
+h2 {
+  font-size: var(--tektite-text-lg);
+}
+
+a {
+  color: var(--tektite-color-accent);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}

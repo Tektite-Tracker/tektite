@@ -19,7 +19,7 @@ function Empty({ children }: { children: ReactNode }) {
   );
 }
 
-function EvidenceTab({ doc }: { doc: ShowDoc }) {
+export function EvidenceTab({ doc }: { doc: ShowDoc }) {
   const evidence = doc.evidence ?? [];
   return evidence.length === 0 ? (
     <Empty>
@@ -50,7 +50,7 @@ function EvidenceTab({ doc }: { doc: ShowDoc }) {
   );
 }
 
-function GapsTab({ doc }: { doc: ShowDoc }) {
+export function GapsTab({ doc }: { doc: ShowDoc }) {
   const { t } = useLingui();
   const gaps = useQuery(listNodesOptions({ query: { under: doc.ref, kind: 'gap', superseded: true } }));
   const rows = selectGapRows(doc.open_items, gaps.data);
@@ -78,7 +78,7 @@ function GapsTab({ doc }: { doc: ShowDoc }) {
   );
 }
 
-function HistoryTab({ doc }: { doc: ShowDoc }) {
+export function HistoryTab({ doc }: { doc: ShowDoc }) {
   const events = useQuery(listEventsOptions({ query: { ancestor: doc.ref, limit: 200 } }));
   const own = selectOwnEvents(events.data?.events, doc.ref);
   return own.length === 0 ? (

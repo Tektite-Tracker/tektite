@@ -28,3 +28,10 @@ export const selectMatchScore = (query: string, label: string, keywords: readonl
       ? 0
       : scores.reduce((total, score) => total + score, 0);
 };
+
+type Section = { id: string; tabs: ReadonlyArray<{ to: string }> };
+
+const isUnder = (pathname: string, to: string) => pathname === to || pathname.startsWith(`${to}/`);
+
+export const selectActiveSection = <S extends Section>(pathname: string, sections: readonly S[]): S | undefined =>
+  sections.find((section) => section.tabs.some((tab) => isUnder(pathname, tab.to)));
