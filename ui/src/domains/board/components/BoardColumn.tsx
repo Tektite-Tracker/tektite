@@ -5,7 +5,7 @@ import { BoardCard } from '@/domains/board/components/BoardCard';
 import { cardType, encodeCard, parseDraggedCard } from '@/domains/board/utils/parsers';
 import { selectIsMovable } from '@/domains/board/utils/selectors';
 import { Text } from '@/shared/components/Text/Text';
-import styles from './Board.module.scss';
+import styles from './BoardColumn.module.scss';
 
 type Props = {
   id: string;

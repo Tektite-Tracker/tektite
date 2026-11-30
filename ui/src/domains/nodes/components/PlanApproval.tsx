@@ -16,7 +16,7 @@ import { useSession } from '@/shared/hooks/useSession';
 import { Text } from '@/shared/components/Text/Text';
 import { Card } from '@/shared/components/Card/Card';
 import { Stack } from '@/shared/components/Stack/Stack';
-import styles from './Plan.module.scss';
+import styles from './PlanApproval.module.scss';
 
 type Props = { doc: ShowDoc; revisions: RevisionsDoc };
 

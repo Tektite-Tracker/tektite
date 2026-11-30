@@ -1,24 +1,9 @@
 import { useSyncExternalStore } from 'react';
 import { defaultSettings, parseSettings, type Settings } from '@/domains/shell/utils/parsers';
 import { activateLocale } from '@/shared/i18n/i18n';
+import { readStorage, writeStorage } from '@/shared/utils/storage';
 
 const storageKey = 'tektite.settings';
-
-const read = () => {
-  try {
-    return window.localStorage.getItem(storageKey);
-  } catch {
-    return null;
-  }
-};
-
-const write = (settings: Settings) => {
-  try {
-    window.localStorage.setItem(storageKey, JSON.stringify(settings));
-  } catch {
-    return;
-  }
-};
 
 let current: Settings = defaultSettings;
 const listeners = new Set<() => void>();
@@ -39,7 +24,7 @@ const subscribeSettings = (listener: () => void) => {
 };
 
 export async function loadSettings() {
-  current = parseSettings(read());
+  current = parseSettings(readStorage(storageKey));
   applyToDocument(current);
   await activateLocale(current.locale);
 }
@@ -47,7 +32,7 @@ export async function loadSettings() {
 export function updateSettings(patch: Partial<Settings>) {
   const previous = current;
   current = { ...current, ...patch };
-  write(current);
+  writeStorage(storageKey, JSON.stringify(current));
   applyToDocument(current);
   if (current.locale !== previous.locale) void activateLocale(current.locale);
   listeners.forEach((listener) => listener());

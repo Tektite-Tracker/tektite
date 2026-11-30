@@ -12,7 +12,7 @@ Rules for changing `ui/`. The architecture brief is the Web UI spec (`web-ui-m87
 
 ## Utils
 
-A domain's `utils/` folder is flat and holds only these kinds, each file with an optional `.test.ts` beside it: `predicates.ts`, `filters.ts`, `selectors.ts`, `transforms.ts`, `comparators.ts`, `groupers.ts`, `formatters.ts`, `parsers.ts`. `src/shared/utils/` is generic machinery and is grouped by topic instead, also flat: `api.ts`, `diff.ts`, `dom.ts`, `fp.ts` (predicate combinators `and`, `or`, `not`, plus `partition`, `chunks`, `pipe`), `form.ts` (`requiredText` and `fieldErrors` for form schemas) and `time.ts`. Any other file name in either place is a lint error. Adding a kind or a topic is a deliberate decision, discussed first.
+A domain's `utils/` folder is flat and holds only these kinds, each file with an optional `.test.ts` beside it: `predicates.ts`, `filters.ts`, `selectors.ts`, `transforms.ts`, `comparators.ts`, `groupers.ts`, `formatters.ts`, `parsers.ts`. `src/shared/utils/` is generic machinery and is grouped by topic instead, also flat: `api.ts`, `diff.ts`, `dom.ts`, `fp.ts` (predicate combinators `and`, `or`, `not`, plus `partition`, `chunks`, `pipe`), `form.ts` (`requiredText` and `fieldErrors` for form schemas), `storage.ts` (`readStorage`, `writeStorage` and `removeStorage`, tolerant of private-mode failures; the only code that touches `localStorage`) and `time.ts`. Any other file name in either place is a lint error. Adding a kind or a topic is a deliberate decision, discussed first.
 
 ## End-to-end tests
 
@@ -42,7 +42,7 @@ Lingui with source locale `en` and locales `en` and `es`. `src/shared/i18n/` own
 
 ## Design tokens
 
-Every custom property carries the `--tektite-` prefix (`--tektite-space-3`), so tokens never collide with a library's. `src/shared/styles/tokens.scss` defines colors, spacing, type scale, radii, shadows and z-index as CSS custom properties on `:root`. Light is the default, dark follows `prefers-color-scheme`, and `data-theme="light"` or `data-theme="dark"` on `<html>` overrides it. Component styles use `var(--tektite-...)` only, never raw colors or sizes. `_mixins.scss` has `focus-ring`, `visually-hidden` and the mobile-first breakpoints `from-tablet` and `from-desktop`; import it with `@use '@/shared/styles/mixins'`.
+Every custom property carries the `--tektite-` prefix (`--tektite-space-3`), so tokens never collide with a library's. `src/shared/styles/tokens.scss` defines colors, spacing, type scale, radii, shadows and z-index as CSS custom properties on `:root`. Light is the default, dark follows `prefers-color-scheme`, and `data-theme="light"` or `data-theme="dark"` on `<html>` overrides it. The root `data-theme` and `data-density` attributes are the one allowed exception to "no data attributes for state" because they drive global theming; component state is a prop mapped to a module class (the sidebar's active link is `activeProps` with a class), never a `data-*` selector on our own markup. Component styles use `var(--tektite-...)` only, never raw colors or sizes. `_mixins.scss` has `focus-ring`, `visually-hidden` and the mobile-first breakpoints `from-tablet` and `from-desktop`; import it with `@use '@/shared/styles/mixins'`.
 
 ## Releases and CI
 
@@ -63,6 +63,10 @@ Untrusted input is parsed with zod (v4), never by hand: URL search params and fi
 ## Markdown and diffs
 
 `shared/components/Markdown` renders a body with react-markdown and GFM. Raw HTML is shown as text, never run, and unsafe URLs are dropped. It knows nothing about nodes: `domains/nodes/components/NodeMarkdown` wraps it with `remarkWikilinks` so `[[target]]`, `[[target|label]]` and `[[target#anchor]]` in prose (not in code) become node links when given the resolved links, and plain labels otherwise. Use `NodeMarkdown` for any node body. `shared/components/DiffView` shows the unified diff string the API returns line by line (each line carries its gutter mark and `added`, `removed` and `header` flags), parsed by `parseUnifiedDiff` in `shared/utils/diff.ts`.
+
+## Style modules
+
+One component, one style module: `Foo.tsx` imports only `./Foo.module.scss` and no other file imports it. Never share a module between components, even in the same folder; if two components need the same rule, extract a shared component or a mixin. `tektite/css-module-pairing` in `eslint-rules/css-module-pairing.js` enforces it.
 
 ## Styles lint
 

@@ -6,6 +6,7 @@ import { selectStatusIcon } from '@/domains/nodes/utils/selectors';
 import { selectPriorityIcon } from '@/domains/work/utils/selectors';
 import type { Lookup } from '@/domains/work/hooks/useWork';
 import { selectPriorityName } from '@/domains/work/utils/selectors';
+import { Meta } from '@/shared/components/Meta/Meta';
 import { Row } from '@/shared/components/Row/Row';
 import { Text } from '@/shared/components/Text/Text';
 import { Badge } from '@/shared/components/Badge/Badge';
@@ -29,28 +30,16 @@ export function WorkRow({ item, lookup, now }: Props) {
       {(item.labels ?? []).map((label) => (
         <Badge key={label}>{label}</Badge>
       ))}
-      {parent ? (
-        <Text tone="muted" size="sm">
-          {parent}
-        </Text>
-      ) : null}
-      {blockers ? (
-        <Text tone="danger">
-          <Trans>Blocked by {blockers}</Trans>
-        </Text>
-      ) : null}
-      {holder && left ? (
-        <Text tone="muted" size="sm">
+      <Meta>{parent}</Meta>
+      <Meta tone="danger">{blockers ? <Trans>Blocked by {blockers}</Trans> : null}</Meta>
+      <Meta>
+        {holder && left ? (
           <Trans>
             {holder}, {left} left
           </Trans>
-        </Text>
-      ) : null}
-      {holder && !left ? (
-        <Text tone="warning" size="sm">
-          <Trans>{holder}, lease expired</Trans>
-        </Text>
-      ) : null}
+        ) : null}
+      </Meta>
+      <Meta tone="warning">{holder && !left ? <Trans>{holder}, lease expired</Trans> : null}</Meta>
     </Row>
   );
 }

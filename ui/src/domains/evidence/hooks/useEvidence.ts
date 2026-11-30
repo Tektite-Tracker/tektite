@@ -18,7 +18,7 @@ export function useEvidence(filters: EvidenceFilters) {
     rows: filterEvidence(rows, filters),
     isPending: pending,
     error,
-    refetch: () => void nodes.refetch(),
+    refetch: () => [nodes, check, ...docs].forEach((query) => void query.refetch()),
     staleKnown: check.isSuccess,
   };
 }

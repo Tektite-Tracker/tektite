@@ -2,6 +2,8 @@ import { useQuery } from '@tanstack/react-query';
 import { useCallback, useState } from 'react';
 import { Outlet, useMatches, useRouterState } from '@tanstack/react-router';
 import { useInboxCount } from '@/domains/inbox/hooks/useInboxCount';
+import { CreateNodeDialog } from '@/domains/nodes/components/CreateNodeDialog';
+import { useCreateNodeCommands } from '@/domains/nodes/hooks/useCreateNodeCommands';
 import { useNodeSearch } from '@/domains/nodes/hooks/useNodeSearch';
 import { statusOptions } from '@/shared/api/generated/@tanstack/react-query.gen';
 import { AppFrame } from '@/shared/components/AppFrame/AppFrame';
@@ -29,6 +31,8 @@ export function Shell() {
   }, []);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const openSettings = useCallback(() => setSettingsOpen(true), []);
+  const [createKind, setCreateKind] = useState<'plan' | 'ticket' | null>(null);
+  useCreateNodeCommands(setCreateKind);
   useSettingsCommands(openSettings);
   useCommandHotkey(toggleCommandPalette);
   useScreenCommands();
@@ -53,6 +57,11 @@ export function Shell() {
       header={Header && headerMatch ? <Header params={headerMatch.params as Record<string, string>} /> : null}
     >
       <Outlet />
+      <CreateNodeDialog
+        kind={createKind ?? 'ticket'}
+        open={createKind !== null}
+        onOpenChange={(open) => setCreateKind(open ? createKind : null)}
+      />
       <SettingsDialog open={settingsOpen} onOpenChange={setSettingsOpen} />
       <CommandPalette
         open={paletteOpen}

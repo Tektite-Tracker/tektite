@@ -1,5 +1,6 @@
-.diagnostic {
-  color: var(--tektite-color-warning);
+.closed {
+  color: var(--tektite-color-text-muted);
+  text-decoration: line-through;
 }
 
 .entry {
@@ -7,9 +8,4 @@
   gap: var(--tektite-space-1);
   padding-bottom: var(--tektite-space-3);
   border-bottom: 1px solid var(--tektite-color-border);
-}
-
-.closed {
-  color: var(--tektite-color-text-muted);
-  text-decoration: line-through;
 }

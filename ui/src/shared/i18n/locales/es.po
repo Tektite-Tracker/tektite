@@ -76,6 +76,10 @@ msgstr "Actor"
 msgid "Actors"
 msgstr "Actores"
 
+#: src/domains/nodes/hooks/useCreateNodeCommands.ts
+msgid "add"
+msgstr "añadir"
+
 #: src/domains/nodes/components/LinkForm.tsx
 msgid "Add a link"
 msgstr "Añadir un enlace"
@@ -106,10 +110,7 @@ msgstr "Documentación de configuración de agentes"
 msgid "Agents"
 msgstr "Agentes"
 
-#: src/domains/activity/components/ActivityFilters.tsx
-#: src/domains/evidence/components/EvidenceFilters.tsx
-#: src/domains/inbox/components/InboxFilters.tsx
-#: src/domains/work/components/WorkFilters.tsx
+#: src/shared/components/FilterBar/FilterBar.tsx
 msgid "All"
 msgstr "Todos"
 
@@ -237,18 +238,18 @@ msgstr "Comprueba que tektite serve esté en marcha y vuelve a intentarlo."
 msgid "Claim"
 msgstr "Reclamar"
 
+#: src/domains/nodes/hooks/useNodeCommands.ts
+msgid "Claim {title}"
+msgstr "Reclamar {title}"
+
 #: src/domains/agents/components/AgentLeases.tsx
 msgid "claimed {since} ago"
 msgstr "reclamado hace {since}"
 
-#: src/domains/activity/components/ActivityFilters.tsx
-#: src/domains/board/components/BoardFilters.tsx
-#: src/domains/evidence/components/EvidenceFilters.tsx
-#: src/domains/gaps/components/GapsFilters.tsx
-#: src/domains/work/components/WorkFilters.tsx
 #: src/routes/-ActivityPage.tsx
 #: src/routes/-EvidencePage.tsx
 #: src/routes/-WorkPage.tsx
+#: src/shared/components/FilterBar/FilterBar.tsx
 msgid "Clear filters"
 msgstr "Quitar filtros"
 
@@ -316,6 +317,10 @@ msgstr "Copiar ruta"
 #: src/domains/health/components/HealthCounts.tsx
 msgid "Counts"
 msgstr "Recuentos"
+
+#: src/domains/nodes/hooks/useCreateNodeCommands.ts
+msgid "create"
+msgstr "crear"
 
 #: src/routes/-BoardPage.tsx
 #: src/routes/-WorkPage.tsx
@@ -449,12 +454,7 @@ msgstr "Falla: {names}"
 msgid "File"
 msgstr "Archivo"
 
-#: src/domains/activity/components/ActivityFilters.tsx
-#: src/domains/board/components/BoardFilters.tsx
-#: src/domains/evidence/components/EvidenceFilters.tsx
-#: src/domains/gaps/components/GapsFilters.tsx
-#: src/domains/inbox/components/InboxFilters.tsx
-#: src/domains/work/components/WorkFilters.tsx
+#: src/shared/components/FilterBar/FilterBar.tsx
 msgid "Filters"
 msgstr "Filtros"
 
@@ -593,6 +593,10 @@ msgstr "Idioma: español"
 msgid "Latest evidence"
 msgstr "Última evidencia"
 
+#: src/domains/nodes/hooks/useNodeCommands.ts
+msgid "lease"
+msgstr "reserva"
+
 #: src/domains/my-work/components/MyWorkRow.tsx
 msgid "Lease expired"
 msgstr "Concesión expirada"
@@ -682,11 +686,13 @@ msgid "New gap"
 msgstr "Nuevo hueco"
 
 #: src/domains/nodes/components/CreateNodeDialog.tsx
+#: src/domains/nodes/hooks/useCreateNodeCommands.ts
 #: src/domains/specs/components/SpecOverview.tsx
 msgid "New plan"
 msgstr "Nuevo plan"
 
 #: src/domains/nodes/components/CreateNodeDialog.tsx
+#: src/domains/nodes/hooks/useCreateNodeCommands.ts
 #: src/domains/specs/components/SpecOverview.tsx
 msgid "New ticket"
 msgstr "Nuevo ticket"
@@ -1004,6 +1010,10 @@ msgstr "Notas recientes"
 msgid "Release"
 msgstr "Liberar"
 
+#: src/domains/nodes/hooks/useNodeCommands.ts
+msgid "Release {title}"
+msgstr "Liberar {title}"
+
 #: src/domains/my-work/components/MyWorkDetail.tsx
 msgid "Release {title} from {holder}?"
 msgstr "¿Liberar {title} de {holder}?"
@@ -1092,6 +1102,10 @@ msgstr "Pantallas"
 msgid "Search screens and nodes"
 msgstr "Buscar pantallas y nodos"
 
+#: src/domains/nodes/hooks/useNodeCommands.ts
+msgid "Set {title} to {status}"
+msgstr "Poner {title} en {status}"
+
 #: src/domains/nodes/components/NodeActions.tsx
 #: src/domains/work/components/WorkDetail.tsx
 msgid "Set status"
@@ -1102,6 +1116,8 @@ msgstr "Cambiar estado"
 msgid "Settings"
 msgstr "Ajustes"
 
+#: src/domains/board/components/BoardFilters.tsx
+#: src/domains/gaps/components/GapsFilters.tsx
 #: src/domains/work/components/WorkFilters.tsx
 msgid "Show"
 msgstr "Mostrar"
@@ -1151,6 +1167,10 @@ msgstr "Obsoleta"
 #: src/domains/evidence/components/EvidenceDetail.tsx
 msgid "Staleness"
 msgstr "Obsolescencia"
+
+#: src/domains/nodes/hooks/useNodeCommands.ts
+msgid "status"
+msgstr "estado"
 
 #: src/domains/inbox/components/InboxDetail.tsx
 #: src/domains/my-work/components/MyWorkDetail.tsx

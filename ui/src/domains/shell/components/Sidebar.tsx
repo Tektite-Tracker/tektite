@@ -32,6 +32,7 @@ export function Sidebar({ title, badges = {}, collapsed, onToggleCollapsed, onOp
               <Link
                 to={screen.to}
                 className={styles.link}
+                activeProps={{ className: styles.active }}
                 title={label}
                 aria-label={badge ? `${label} (${badge})` : label}
               >
@@ -43,7 +44,7 @@ export function Sidebar({ title, badges = {}, collapsed, onToggleCollapsed, onOp
           );
         })}
       </ul>
-      {collapsed ? null : <SavedViews linkClassName={styles.link} />}
+      {collapsed ? null : <SavedViews linkClassName={styles.link} activeClassName={styles.active} />}
       <Button onPress={onOpenSettings}>
         <Icon name="settings" />
         <span className={styles.label}>

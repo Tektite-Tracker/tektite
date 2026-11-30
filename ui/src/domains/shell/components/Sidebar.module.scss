@@ -42,7 +42,7 @@
     @include mixins.focus-ring;
   }
 
-  &[data-status='active'] {
+  &.active {
     background: var(--tektite-color-surface-selected);
     color: var(--tektite-color-text);
     font-weight: var(--tektite-weight-medium);

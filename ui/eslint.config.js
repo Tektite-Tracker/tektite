@@ -5,6 +5,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
+import { cssModulePairing } from './eslint-rules/css-module-pairing.js';
 import { earlyReturn } from './eslint-rules/early-return.js';
 import { transInJsx } from './eslint-rules/trans-in-jsx.js';
 import { layout } from './eslint-rules/layout.js';
@@ -57,8 +58,22 @@ export default tseslint.config(
   },
   {
     files: ['**/*.{ts,tsx}'],
-    plugins: { tektite: { rules: { layout, 'early-return': earlyReturn, 'trans-in-jsx': transInJsx } } },
-    rules: { 'tektite/layout': 'error', 'tektite/early-return': 'error', 'tektite/trans-in-jsx': 'error' },
+    plugins: {
+      tektite: {
+        rules: {
+          layout,
+          'early-return': earlyReturn,
+          'trans-in-jsx': transInJsx,
+          'css-module-pairing': cssModulePairing,
+        },
+      },
+    },
+    rules: {
+      'tektite/css-module-pairing': 'error',
+      'tektite/layout': 'error',
+      'tektite/early-return': 'error',
+      'tektite/trans-in-jsx': 'error',
+    },
   },
   {
     files: ['src/shared/**/*.{ts,tsx}'],

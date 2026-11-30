@@ -17,7 +17,7 @@ export function useGaps(filters: GapsFilters) {
   return {
     rows: filterClosed(rows, filters.closed === true),
     isPending: gaps.isPending || scope.isPending || docs.some((doc) => doc.isPending),
-    error: gaps.error ?? scope.error ?? null,
-    refetch: () => void gaps.refetch(),
+    error: gaps.error ?? scope.error ?? everything.error ?? docs.find((doc) => doc.error)?.error ?? null,
+    refetch: () => [gaps, scope, everything, ...docs].forEach((query) => void query.refetch()),
   };
 }

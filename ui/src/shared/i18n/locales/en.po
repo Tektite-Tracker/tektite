@@ -76,6 +76,10 @@ msgstr "Actor"
 msgid "Actors"
 msgstr "Actors"
 
+#: src/domains/nodes/hooks/useCreateNodeCommands.ts
+msgid "add"
+msgstr "add"
+
 #: src/domains/nodes/components/LinkForm.tsx
 msgid "Add a link"
 msgstr "Add a link"
@@ -106,10 +110,7 @@ msgstr "Agent setup documentation"
 msgid "Agents"
 msgstr "Agents"
 
-#: src/domains/activity/components/ActivityFilters.tsx
-#: src/domains/evidence/components/EvidenceFilters.tsx
-#: src/domains/inbox/components/InboxFilters.tsx
-#: src/domains/work/components/WorkFilters.tsx
+#: src/shared/components/FilterBar/FilterBar.tsx
 msgid "All"
 msgstr "All"
 
@@ -237,18 +238,18 @@ msgstr "Check that tektite serve is running, then retry."
 msgid "Claim"
 msgstr "Claim"
 
+#: src/domains/nodes/hooks/useNodeCommands.ts
+msgid "Claim {title}"
+msgstr "Claim {title}"
+
 #: src/domains/agents/components/AgentLeases.tsx
 msgid "claimed {since} ago"
 msgstr "claimed {since} ago"
 
-#: src/domains/activity/components/ActivityFilters.tsx
-#: src/domains/board/components/BoardFilters.tsx
-#: src/domains/evidence/components/EvidenceFilters.tsx
-#: src/domains/gaps/components/GapsFilters.tsx
-#: src/domains/work/components/WorkFilters.tsx
 #: src/routes/-ActivityPage.tsx
 #: src/routes/-EvidencePage.tsx
 #: src/routes/-WorkPage.tsx
+#: src/shared/components/FilterBar/FilterBar.tsx
 msgid "Clear filters"
 msgstr "Clear filters"
 
@@ -316,6 +317,10 @@ msgstr "Copy path"
 #: src/domains/health/components/HealthCounts.tsx
 msgid "Counts"
 msgstr "Counts"
+
+#: src/domains/nodes/hooks/useCreateNodeCommands.ts
+msgid "create"
+msgstr "create"
 
 #: src/routes/-BoardPage.tsx
 #: src/routes/-WorkPage.tsx
@@ -449,12 +454,7 @@ msgstr "Fails: {names}"
 msgid "File"
 msgstr "File"
 
-#: src/domains/activity/components/ActivityFilters.tsx
-#: src/domains/board/components/BoardFilters.tsx
-#: src/domains/evidence/components/EvidenceFilters.tsx
-#: src/domains/gaps/components/GapsFilters.tsx
-#: src/domains/inbox/components/InboxFilters.tsx
-#: src/domains/work/components/WorkFilters.tsx
+#: src/shared/components/FilterBar/FilterBar.tsx
 msgid "Filters"
 msgstr "Filters"
 
@@ -593,6 +593,10 @@ msgstr "Language: Spanish"
 msgid "Latest evidence"
 msgstr "Latest evidence"
 
+#: src/domains/nodes/hooks/useNodeCommands.ts
+msgid "lease"
+msgstr "lease"
+
 #: src/domains/my-work/components/MyWorkRow.tsx
 msgid "Lease expired"
 msgstr "Lease expired"
@@ -682,11 +686,13 @@ msgid "New gap"
 msgstr "New gap"
 
 #: src/domains/nodes/components/CreateNodeDialog.tsx
+#: src/domains/nodes/hooks/useCreateNodeCommands.ts
 #: src/domains/specs/components/SpecOverview.tsx
 msgid "New plan"
 msgstr "New plan"
 
 #: src/domains/nodes/components/CreateNodeDialog.tsx
+#: src/domains/nodes/hooks/useCreateNodeCommands.ts
 #: src/domains/specs/components/SpecOverview.tsx
 msgid "New ticket"
 msgstr "New ticket"
@@ -1004,6 +1010,10 @@ msgstr "Recent notes"
 msgid "Release"
 msgstr "Release"
 
+#: src/domains/nodes/hooks/useNodeCommands.ts
+msgid "Release {title}"
+msgstr "Release {title}"
+
 #: src/domains/my-work/components/MyWorkDetail.tsx
 msgid "Release {title} from {holder}?"
 msgstr "Release {title} from {holder}?"
@@ -1092,6 +1102,10 @@ msgstr "Screens"
 msgid "Search screens and nodes"
 msgstr "Search screens and nodes"
 
+#: src/domains/nodes/hooks/useNodeCommands.ts
+msgid "Set {title} to {status}"
+msgstr "Set {title} to {status}"
+
 #: src/domains/nodes/components/NodeActions.tsx
 #: src/domains/work/components/WorkDetail.tsx
 msgid "Set status"
@@ -1102,6 +1116,8 @@ msgstr "Set status"
 msgid "Settings"
 msgstr "Settings"
 
+#: src/domains/board/components/BoardFilters.tsx
+#: src/domains/gaps/components/GapsFilters.tsx
 #: src/domains/work/components/WorkFilters.tsx
 msgid "Show"
 msgstr "Show"
@@ -1151,6 +1167,10 @@ msgstr "Stale"
 #: src/domains/evidence/components/EvidenceDetail.tsx
 msgid "Staleness"
 msgstr "Staleness"
+
+#: src/domains/nodes/hooks/useNodeCommands.ts
+msgid "status"
+msgstr "status"
 
 #: src/domains/inbox/components/InboxDetail.tsx
 #: src/domains/my-work/components/MyWorkDetail.tsx

@@ -4,7 +4,7 @@ import { useViews } from '@/domains/views/hooks/useViews';
 import { Text } from '@/shared/components/Text/Text';
 import { Stack } from '@/shared/components/Stack/Stack';
 
-export function SavedViews({ linkClassName }: { linkClassName?: string }) {
+export function SavedViews({ linkClassName, activeClassName }: { linkClassName?: string; activeClassName?: string }) {
   const { t } = useLingui();
   const { views } = useViews();
   return views.length === 0 ? null : (
@@ -15,7 +15,7 @@ export function SavedViews({ linkClassName }: { linkClassName?: string }) {
       <Stack as="ul" gap={1}>
         {views.map((view) => (
           <li key={view.id}>
-            <ViewLink view={view} className={linkClassName}>
+            <ViewLink view={view} className={linkClassName} activeClassName={activeClassName}>
               {view.name}
             </ViewLink>
           </li>

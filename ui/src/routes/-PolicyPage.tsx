@@ -10,7 +10,7 @@ import { GateCard } from '@/domains/policy/components/GateCard';
 import { usePolicy } from '@/domains/policy/hooks/usePolicy';
 import { Text } from '@/shared/components/Text/Text';
 import { Stack } from '@/shared/components/Stack/Stack';
-import styles from '@/domains/policy/components/Policy.module.scss';
+import styles from './-PolicyPage.module.scss';
 
 export function PolicyPage() {
   const { t } = useLingui();

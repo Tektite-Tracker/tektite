@@ -6,10 +6,9 @@ export function useHealth(includeStale: boolean) {
   const base = useQuery(checkOptions({ query: {} }));
   const stale = useQuery({ ...checkOptions({ query: { stale: true } }), enabled: includeStale });
   return {
+    ...base,
     problems: includeStale ? mergeStale(base.data?.problems, stale.data?.problems) : (base.data?.problems ?? []),
-    isPending: base.isPending,
     staleRunning: includeStale && stale.isPending,
     error: base.error ?? stale.error ?? null,
-    refetch: () => void base.refetch(),
   };
 }

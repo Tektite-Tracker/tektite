@@ -6,7 +6,7 @@ import { selectKindIcon, selectStatusIcon, type ApprovalState } from '@/domains/
 import type { TreeNode } from '@/domains/specs/utils/transforms';
 import { Row } from '@/shared/components/Row/Row';
 import { Text } from '@/shared/components/Text/Text';
-import styles from './Specs.module.scss';
+import styles from './SpecTree.module.scss';
 
 type Approvals = ReadonlyMap<string, ApprovalState>;
 

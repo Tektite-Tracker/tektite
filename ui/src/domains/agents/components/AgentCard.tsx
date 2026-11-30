@@ -9,7 +9,7 @@ import { Text } from '@/shared/components/Text/Text';
 import { Row } from '@/shared/components/Row/Row';
 import { Badge } from '@/shared/components/Badge/Badge';
 import { Card } from '@/shared/components/Card/Card';
-import styles from './Agents.module.scss';
+import styles from './AgentCard.module.scss';
 
 export function AgentCard({ row, now }: { row: ActorRow; now: number }) {
   const { t } = useLingui();

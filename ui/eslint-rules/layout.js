@@ -10,7 +10,7 @@ export const utilKinds = [
   'formatters',
   'parsers',
 ];
-export const utilTopics = ['api', 'diff', 'dom', 'fp', 'form', 'time'];
+export const utilTopics = ['api', 'diff', 'dom', 'fp', 'form', 'storage', 'time'];
 export const domainFolders = ['components', 'hooks', 'utils'];
 export const sharedFolders = ['api', 'components', 'hooks', 'i18n', 'styles', 'utils'];
 

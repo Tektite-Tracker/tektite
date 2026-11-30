@@ -15,14 +15,14 @@ import { BoardFilters } from '@/domains/board/components/BoardFilters';
 import { useBoard } from '@/domains/board/hooks/useBoard';
 import { toBoardSearch, type BoardFilters as Filters } from '@/domains/board/utils/parsers';
 import { toColumns } from '@/domains/board/utils/transforms';
-import styles from '@/domains/board/components/Board.module.scss';
+import styles from './-BoardPage.module.scss';
 
 export function BoardPage() {
   const { t } = useLingui();
   const navigate = useNavigate();
   const filters: Filters = useSearch({ from: '/board' });
   const board = useBoard(filters);
-  const setStatus = useMutation({ ...setStatusMutation(), onError: () => board.refetch() });
+  const setStatus = useMutation({ ...setStatusMutation(), onError: () => void board.refetch() });
   const [frozen, setFrozen] = useState<readonly ListItem[] | null>(null);
 
   const labels: Record<string, string> = {
@@ -35,7 +35,8 @@ export function BoardPage() {
     other: t`Other`,
   };
   const columns = toColumns(frozen ?? board.cards, filters.dropped === true);
-  const move = (ref: string, status: string) => setStatus.mutate({ path: { ref }, body: { status } });
+  const move = (ref: string, status: string) =>
+    setStatus.isPending ? undefined : setStatus.mutate({ path: { ref }, body: { status } });
   const change = (next: Filters) => void navigate({ to: '/board', search: toBoardSearch(next), replace: true });
 
   return (
@@ -48,7 +49,7 @@ export function BoardPage() {
       <BoardFilters filters={filters} onChange={change} />
       <SaveViewButton screen="board" search={toBoardSearch(filters)} />
       {setStatus.error ? <ActionError error={setStatus.error} /> : null}
-      {board.error ? <ErrorState error={board.error} onRetry={board.refetch} /> : null}
+      {board.error ? <ErrorState error={board.error} onRetry={() => void board.refetch()} /> : null}
       {!board.error && board.isPending ? <SkeletonRows /> : null}
       {!board.error && !board.isPending && board.cards.length === 0 ? (
         <EmptyState title={t`There are no tickets yet`} hint={t`Create a ticket with tektite new ticket.`} />

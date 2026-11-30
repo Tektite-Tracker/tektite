@@ -11,7 +11,7 @@ import { ActivityEntry } from '@/domains/activity/components/ActivityEntry';
 import { ActivityFilters } from '@/domains/activity/components/ActivityFilters';
 import { useActivity } from '@/domains/activity/hooks/useActivity';
 import { hasActivityFilters, type ActivityFilters as Filters } from '@/domains/activity/utils/parsers';
-import styles from '@/domains/activity/components/Activity.module.scss';
+import styles from './-ActivityPage.module.scss';
 
 const minuteMs = 30_000;
 
@@ -32,7 +32,7 @@ export function ActivityPage() {
         </h1>
       </VisuallyHidden>
       <ActivityFilters filters={filters} onChange={change} />
-      {activity.error ? <ErrorState error={activity.error} onRetry={activity.refetch} /> : null}
+      {activity.error ? <ErrorState error={activity.error} onRetry={() => void activity.refetch()} /> : null}
       {!activity.error && activity.isPending ? <SkeletonRows /> : null}
       {!activity.error && !activity.isPending && activity.entries.length === 0 ? (
         hasActivityFilters(filters) ? (
@@ -52,9 +52,9 @@ export function ActivityPage() {
               <ActivityEntry key={event.id} event={event} now={now} />
             ))}
           </ol>
-          {activity.hasMore ? (
+          {activity.hasNextPage ? (
             <div className={styles.more} ref={sentinel}>
-              <Button isDisabled={activity.loadingMore} onPress={activity.loadMore}>
+              <Button isDisabled={activity.isFetchingNextPage} onPress={activity.loadMore}>
                 <Trans>Load older events</Trans>
               </Button>
             </div>

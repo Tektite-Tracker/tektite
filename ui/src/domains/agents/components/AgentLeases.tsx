@@ -9,7 +9,7 @@ import { PromptDialog } from '@/domains/nodes/components/PromptDialog';
 import { selectIsExpired } from '@/domains/agents/utils/selectors';
 import type { Lease } from '@/domains/agents/utils/transforms';
 import { Text } from '@/shared/components/Text/Text';
-import styles from './Agents.module.scss';
+import styles from './AgentLeases.module.scss';
 
 type Props = { actor: string; lease: Lease; now: number };
 

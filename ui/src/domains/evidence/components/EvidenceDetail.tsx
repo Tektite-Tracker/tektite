@@ -14,7 +14,7 @@ import { outputPreviewLines, selectIsCurrentCommit, selectOutputPreview } from '
 import type { EvidenceRow } from '@/domains/evidence/utils/transforms';
 import { Stack } from '@/shared/components/Stack/Stack';
 import { Text } from '@/shared/components/Text/Text';
-import styles from './Evidence.module.scss';
+import styles from './EvidenceDetail.module.scss';
 
 function Output({ text }: { text: string }) {
   const { t } = useLingui();
