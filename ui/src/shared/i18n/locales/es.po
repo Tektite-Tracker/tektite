@@ -106,10 +106,7 @@ msgstr "Documentación de configuración de agentes"
 msgid "Agents"
 msgstr "Agentes"
 
-#: src/domains/activity/components/ActivityFilters.tsx
-#: src/domains/evidence/components/EvidenceFilters.tsx
-#: src/domains/inbox/components/InboxFilters.tsx
-#: src/domains/work/components/WorkFilters.tsx
+#: src/shared/components/FilterBar/FilterBar.tsx
 msgid "All"
 msgstr "Todos"
 
@@ -241,14 +238,10 @@ msgstr "Reclamar"
 msgid "claimed {since} ago"
 msgstr "reclamado hace {since}"
 
-#: src/domains/activity/components/ActivityFilters.tsx
-#: src/domains/board/components/BoardFilters.tsx
-#: src/domains/evidence/components/EvidenceFilters.tsx
-#: src/domains/gaps/components/GapsFilters.tsx
-#: src/domains/work/components/WorkFilters.tsx
 #: src/routes/-ActivityPage.tsx
 #: src/routes/-EvidencePage.tsx
 #: src/routes/-WorkPage.tsx
+#: src/shared/components/FilterBar/FilterBar.tsx
 msgid "Clear filters"
 msgstr "Quitar filtros"
 
@@ -449,12 +442,7 @@ msgstr "Falla: {names}"
 msgid "File"
 msgstr "Archivo"
 
-#: src/domains/activity/components/ActivityFilters.tsx
-#: src/domains/board/components/BoardFilters.tsx
-#: src/domains/evidence/components/EvidenceFilters.tsx
-#: src/domains/gaps/components/GapsFilters.tsx
-#: src/domains/inbox/components/InboxFilters.tsx
-#: src/domains/work/components/WorkFilters.tsx
+#: src/shared/components/FilterBar/FilterBar.tsx
 msgid "Filters"
 msgstr "Filtros"
 
@@ -1102,6 +1090,8 @@ msgstr "Cambiar estado"
 msgid "Settings"
 msgstr "Ajustes"
 
+#: src/domains/board/components/BoardFilters.tsx
+#: src/domains/gaps/components/GapsFilters.tsx
 #: src/domains/work/components/WorkFilters.tsx
 msgid "Show"
 msgstr "Mostrar"

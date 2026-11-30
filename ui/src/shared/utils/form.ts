@@ -24,3 +24,23 @@ export const selectFieldMessage = (errors: readonly unknown[]): string | undefin
     .map((error) => issueSchema.safeParse(error))
     .flatMap((parsed) => (parsed.success ? [parsed.data.message] : []))
     .join(', ') || undefined;
+
+export const blankToUndefined = (value: string): string | undefined => {
+  const trimmed = value.trim();
+  return trimmed === '' ? undefined : trimmed;
+};
+
+export const splitList = (value: string): string[] | undefined => {
+  const items = value
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean);
+  return items.length > 0 ? items : undefined;
+};
+
+export const joinList = (items: unknown): string => (Array.isArray(items) ? items.join(',') : '');
+
+export const nonEmpty = <T>(items: readonly T[]): T[] | undefined => (items.length > 0 ? [...items] : undefined);
+
+export const plainOptions = (values: readonly string[]): Array<{ value: string; label: string }> =>
+  values.map((value) => ({ value, label: value }));

@@ -1,22 +1,118 @@
-import type { ReactNode } from 'react';
+import { Trans, useLingui } from '@lingui/react/macro';
+import { Button } from '@/shared/components/Button/Button';
+import { Checkbox, CheckboxGroup } from '@/shared/components/Checkbox/Checkbox';
+import { Radio, RadioGroup } from '@/shared/components/RadioGroup/RadioGroup';
+import { TextField } from '@/shared/components/TextField/TextField';
+import { blankToUndefined, joinList, nonEmpty, splitList } from '@/shared/utils/form';
 import { cx } from '@/shared/utils/dom';
 import styles from './FilterBar.module.scss';
 
-type Props = { label: string; className?: string; children: ReactNode };
+export type FilterOption = { value: string; label: string };
+export type FilterFlag = { key: string; label: string };
 
-export function FilterBar({ label, className, children }: Props) {
+export type FilterField = {
+  key?: string;
+  label: string;
+  options?: readonly FilterOption[];
+  multiple?: boolean;
+  list?: boolean;
+  flags?: readonly FilterFlag[];
+};
+
+type Values = Record<string, unknown>;
+
+type Props<F extends Values> = {
+  fields: readonly FilterField[];
+  filters: F;
+  active: boolean;
+  onChange: (filters: F) => void;
+  className?: string;
+};
+
+const all = 'all';
+
+const asText = (value: unknown): string => (typeof value === 'string' ? value : '');
+const asList = (value: unknown): string[] => (Array.isArray(value) ? value.map(String) : []);
+
+function FieldControl<F extends Values>({
+  field,
+  filters,
+  onChange,
+}: {
+  field: FilterField;
+  filters: F;
+  onChange: (filters: F) => void;
+}) {
+  const key = field.key ?? '';
+  const set = (value: unknown) => onChange({ ...filters, [key]: value });
+
+  return field.flags ? (
+    <CheckboxGroup
+      label={field.label}
+      value={field.flags.filter((flag) => filters[flag.key] === true).map((flag) => flag.key)}
+      onChange={(next) => {
+        const flags = field.flags ?? [];
+        onChange({
+          ...filters,
+          ...Object.fromEntries(flags.map((flag) => [flag.key, next.includes(flag.key) || undefined])),
+        });
+      }}
+    >
+      {field.flags.map((flag) => (
+        <Checkbox key={flag.key} value={flag.key}>
+          {flag.label}
+        </Checkbox>
+      ))}
+    </CheckboxGroup>
+  ) : field.options && field.multiple ? (
+    <CheckboxGroup label={field.label} value={asList(filters[key])} onChange={(next) => set(nonEmpty(next))}>
+      {field.options.map((option) => (
+        <Checkbox key={option.value} value={option.value}>
+          {option.label}
+        </Checkbox>
+      ))}
+    </CheckboxGroup>
+  ) : field.options ? (
+    <RadioGroup
+      label={field.label}
+      value={asText(filters[key]) || all}
+      onChange={(next) => set(next === all ? undefined : next)}
+    >
+      <Radio value={all}>
+        <Trans>All</Trans>
+      </Radio>
+      {field.options.map((option) => (
+        <Radio key={option.value} value={option.value}>
+          {option.label}
+        </Radio>
+      ))}
+    </RadioGroup>
+  ) : field.list ? (
+    <TextField label={field.label} value={joinList(filters[key])} onChange={(next) => set(splitList(next))} />
+  ) : (
+    <TextField label={field.label} value={asText(filters[key])} onChange={(next) => set(blankToUndefined(next))} />
+  );
+}
+
+export function FilterBar<F extends Values>({ fields, filters, active, onChange, className }: Props<F>) {
+  const { t } = useLingui();
   return (
     <form
       className={cx(styles.filters, className)}
       role="search"
-      aria-label={label}
+      aria-label={t`Filters`}
       onSubmit={(event) => event.preventDefault()}
     >
-      {children}
+      {fields.map((field) => (
+        <FieldControl key={field.key ?? field.label} field={field} filters={filters} onChange={onChange} />
+      ))}
+      {active ? (
+        <div className={styles.wide}>
+          <Button onPress={() => onChange({} as F)}>
+            <Trans>Clear filters</Trans>
+          </Button>
+        </div>
+      ) : null}
     </form>
   );
-}
-
-export function FilterBarWide({ children }: { children: ReactNode }) {
-  return <div className={styles.wide}>{children}</div>;
 }
