@@ -60,9 +60,13 @@ msgid "Active"
 msgstr "Active"
 
 #: src/domains/shell/hooks/useScreens.ts
-#: src/routes/activity.tsx
+#: src/routes/-ActivityPage.tsx
 msgid "Activity"
 msgstr "Activity"
+
+#: src/domains/activity/components/ActivityFilters.tsx
+msgid "Actor"
+msgstr "Actor"
 
 #: src/routes/-AgentsPage.tsx
 msgid "Actors"
@@ -94,6 +98,7 @@ msgstr "Agent setup documentation"
 msgid "Agents"
 msgstr "Agents"
 
+#: src/domains/activity/components/ActivityFilters.tsx
 #: src/domains/evidence/components/EvidenceFilters.tsx
 #: src/domains/inbox/components/InboxFilters.tsx
 #: src/domains/work/components/WorkFilters.tsx
@@ -149,6 +154,7 @@ msgstr "Attach some with tektite attach-evidence."
 msgid "Attached to this node"
 msgstr "Attached to this node"
 
+#: src/domains/activity/components/ActivityEntry.tsx
 #: src/domains/agents/components/AgentCard.tsx
 msgid "Automated"
 msgstr "Automated"
@@ -207,10 +213,12 @@ msgstr "Claim"
 msgid "claimed {since} ago"
 msgstr "claimed {since} ago"
 
+#: src/domains/activity/components/ActivityFilters.tsx
 #: src/domains/board/components/BoardFilters.tsx
 #: src/domains/evidence/components/EvidenceFilters.tsx
 #: src/domains/gaps/components/GapsFilters.tsx
 #: src/domains/work/components/WorkFilters.tsx
+#: src/routes/-ActivityPage.tsx
 #: src/routes/-EvidencePage.tsx
 #: src/routes/-WorkPage.tsx
 msgid "Clear filters"
@@ -334,6 +342,18 @@ msgstr "Dropped"
 msgid "Errors"
 msgstr "Errors"
 
+#: src/domains/activity/components/ActivityFilters.tsx
+msgid "Event type"
+msgstr "Event type"
+
+#: src/routes/-ActivityPage.tsx
+msgid "Events appear here as people and agents act."
+msgstr "Events appear here as people and agents act."
+
+#: src/routes/-ActivityPage.tsx
+msgid "Events, newest first"
+msgstr "Events, newest first"
+
 #: src/domains/nodes/components/NodeTabs.tsx
 #: src/domains/shell/hooks/useScreens.ts
 #: src/routes/-EvidencePage.tsx
@@ -384,6 +404,7 @@ msgstr "Fails: {names}"
 msgid "File"
 msgstr "File"
 
+#: src/domains/activity/components/ActivityFilters.tsx
 #: src/domains/board/components/BoardFilters.tsx
 #: src/domains/evidence/components/EvidenceFilters.tsx
 #: src/domains/gaps/components/GapsFilters.tsx
@@ -466,6 +487,7 @@ msgstr "Held by someone else"
 msgid "History"
 msgstr "History"
 
+#: src/domains/activity/components/ActivityEntry.tsx
 #: src/domains/agents/components/AgentCard.tsx
 msgid "Human"
 msgstr "Human"
@@ -558,6 +580,10 @@ msgstr "Links"
 msgid "Live updates"
 msgstr "Live updates"
 
+#: src/routes/-ActivityPage.tsx
+msgid "Load older events"
+msgstr "Load older events"
+
 #: src/shared/components/Skeleton/Skeleton.tsx
 msgid "Loading"
 msgstr "Loading"
@@ -626,6 +652,10 @@ msgstr "No commit recorded"
 msgid "No differences"
 msgstr "No differences"
 
+#: src/routes/-ActivityPage.tsx
+msgid "No events match these filters"
+msgstr "No events match these filters"
+
 #: src/routes/-EvidencePage.tsx
 msgid "No evidence matches these filters"
 msgstr "No evidence matches these filters"
@@ -682,6 +712,10 @@ msgstr "No work is in progress"
 msgid "Nobody"
 msgstr "Nobody"
 
+#: src/domains/activity/components/ActivityFilters.tsx
+msgid "Node kind"
+msgstr "Node kind"
+
 #: src/domains/shell/components/StatusBar.tsx
 msgid "Not connected"
 msgstr "Not connected"
@@ -698,6 +732,10 @@ msgstr "Note"
 #: src/routes/-HealthPage.tsx
 msgid "Notes"
 msgstr "Notes"
+
+#: src/routes/-ActivityPage.tsx
+msgid "Nothing has happened yet"
+msgstr "Nothing has happened yet"
 
 #: src/routes/-MyWorkPage.tsx
 msgid "Nothing is leased and nothing was touched recently."
@@ -1137,6 +1175,7 @@ msgstr "Title"
 msgid "To revision"
 msgstr "To revision"
 
+#: src/routes/-ActivityPage.tsx
 #: src/routes/-EvidencePage.tsx
 #: src/routes/-WorkPage.tsx
 msgid "Try removing a filter."
@@ -1146,6 +1185,7 @@ msgstr "Try removing a filter."
 msgid "Under (node reference)"
 msgstr "Under (node reference)"
 
+#: src/domains/activity/components/ActivityFilters.tsx
 #: src/domains/board/components/BoardFilters.tsx
 #: src/domains/gaps/components/GapsFilters.tsx
 #: src/domains/inbox/components/InboxFilters.tsx
