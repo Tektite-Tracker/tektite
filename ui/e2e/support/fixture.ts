@@ -80,5 +80,25 @@ export const createFixtureRepo = (bin: string) => {
     input: 'chunked 10 files\n',
   });
 
+  const longOutput = Array.from({ length: 20 }, (_, index) => `line ${index + 1}`).join('\n');
+  execFileSync(
+    bin,
+    [
+      '--root',
+      root,
+      'attach-evidence',
+      shipped,
+      '--file',
+      '-',
+      '--claim',
+      'full suite fails',
+      '--command',
+      'go test ./...',
+      '--exit-code',
+      '1',
+    ],
+    { env: { ...process.env, TKT_ACTOR: agent }, input: `${longOutput}\n` },
+  );
+
   return { root, refs: { spec, plan, approveMe, revised, approvable, releaseMe, retry, policy, shipped } };
 };
