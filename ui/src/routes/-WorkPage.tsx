@@ -10,7 +10,7 @@ import { List } from '@/shared/components/List/List';
 import { MasterDetail } from '@/shared/components/MasterDetail/MasterDetail';
 import { SkeletonRows } from '@/shared/components/Skeleton/Skeleton';
 import { useNow } from '@/shared/hooks/useNow';
-import { CreateTicketDialog } from '@/domains/work/components/CreateTicketDialog';
+import { CreateNodeDialog } from '@/domains/nodes/components/CreateNodeDialog';
 import { WorkDetail } from '@/domains/work/components/WorkDetail';
 import { WorkFilters } from '@/domains/work/components/WorkFilters';
 import { WorkRow } from '@/domains/work/components/WorkRow';
@@ -63,7 +63,7 @@ export function WorkPage() {
           <Trans>Work</Trans>
         </h1>
       </VisuallyHidden>
-      <CreateTicketDialog open={createOpen} onOpenChange={setCreateOpen} parent={filters.under} />
+      <CreateNodeDialog kind="ticket" open={createOpen} onOpenChange={setCreateOpen} parent={filters.under} />
       <WorkFilters filters={filters} onChange={change} />
       {work.error ? <ErrorState error={work.error} onRetry={work.refetch} /> : null}
       {!work.error && work.isPending ? <SkeletonRows /> : null}

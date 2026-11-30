@@ -2,19 +2,20 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { useMutation } from '@tanstack/react-query';
 import { newNodeMutation } from '@/shared/api/generated/@tanstack/react-query.gen';
 import { PromptDialog } from '@/domains/nodes/components/PromptDialog';
-import styles from './Work.module.scss';
+import styles from './Node.module.scss';
 
-type Props = { open: boolean; onOpenChange: (open: boolean) => void; parent?: string };
+type Props = { kind: 'plan' | 'ticket'; open: boolean; onOpenChange: (open: boolean) => void; parent?: string };
 
-export function CreateTicketDialog({ open, onOpenChange, parent }: Props) {
+export function CreateNodeDialog({ kind, open, onOpenChange, parent }: Props) {
   const { t } = useLingui();
   const create = useMutation(newNodeMutation());
+  const isPlan = kind === 'plan';
 
   return (
     <PromptDialog
       isOpen={open}
       onOpenChange={onOpenChange}
-      title={t`New ticket`}
+      title={isPlan ? t`New plan` : t`New ticket`}
       intro={
         parent ? (
           <p className={styles.muted}>
@@ -23,11 +24,11 @@ export function CreateTicketDialog({ open, onOpenChange, parent }: Props) {
         ) : null
       }
       fieldLabel={t`Title`}
-      submitLabel={t`Create ticket`}
+      submitLabel={isPlan ? t`Create plan` : t`Create ticket`}
       pending={create.isPending}
       error={create.error}
       onSubmit={(title, close) =>
-        create.mutate({ body: { kind: 'ticket', title, ...(parent ? { parent } : {}) } }, { onSuccess: close })
+        create.mutate({ body: { kind, title, ...(parent ? { parent } : {}) } }, { onSuccess: close })
       }
     />
   );
