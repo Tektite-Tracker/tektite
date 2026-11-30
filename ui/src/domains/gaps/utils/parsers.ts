@@ -31,11 +31,4 @@ export const closeItemSchema = z.object({
     .min(1, { error: () => i18n._(t`Passing evidence for that node is required`) }),
 });
 
-export const parseCloseItem = (values: unknown): string | null => {
-  const parsed = closeItemSchema.safeParse(values);
-  return parsed.success ? parsed.data.evidence : null;
-};
-
 export const createGapSchema = z.object({ parent: requiredText, title: requiredText });
-
-export const parseCreateGap = (values: unknown) => createGapSchema.safeParse(values);
