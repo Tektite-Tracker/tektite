@@ -19,3 +19,17 @@ test('Filters survive a reload', async ({ page }) => {
   await expect(page.getByRole('option', { name: /Chunk large uploads/ })).toBeVisible();
   await expect(page.getByRole('radio', { name: 'review' })).toBeChecked();
 });
+
+test('Creating from the list', async ({ page }) => {
+  await page.goto('/work');
+  await page.getByRole('option', { name: /Retry policy/ }).click();
+  await page.keyboard.press('c');
+  const dialog = page.getByRole('dialog', { name: 'New ticket' });
+  await dialog.getByLabel('Title').fill('Created from the list');
+  await page.keyboard.press('Enter');
+  const created = page.getByRole('option', { name: /Created from the list/ });
+  await expect(created).toBeVisible();
+  await created.click();
+  await page.keyboard.press('l');
+  await expect(created).toContainText('human:e2e');
+});

@@ -19,13 +19,14 @@ type Props<T extends { key: string }> = {
   selected: string | null;
   onSelect: (key: string | null) => void;
   onOpen?: (key: string) => void;
+  shortcuts?: Readonly<Record<string, (selected: string | null) => void>>;
   collapsed: ReadonlySet<string>;
   onToggleGroup: (id: string) => void;
 };
 
-export function List<T extends { key: string }>({ label, groups, renderRow, textValue, selected, onSelect, onOpen, collapsed, onToggleGroup }: Props<T>) {
+export function List<T extends { key: string }>({ label, groups, renderRow, textValue, selected, onSelect, onOpen, shortcuts, collapsed, onToggleGroup }: Props<T>) {
   const visibleKeys = useMemo(() => groups.filter((group) => !collapsed.has(group.id)).flatMap((group) => group.items.map((item) => item.key)), [groups, collapsed]);
-  useListShortcuts({ keys: visibleKeys, selected, onSelect, onOpen });
+  useListShortcuts({ keys: visibleKeys, selected, onSelect, onOpen, actions: shortcuts });
 
   return (
     <div className={styles.list} role="group" aria-label={label}>

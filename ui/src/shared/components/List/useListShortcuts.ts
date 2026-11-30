@@ -7,9 +7,10 @@ type Options = {
   selected: string | null;
   onSelect: (key: string) => void;
   onOpen?: (key: string) => void;
+  actions?: Readonly<Record<string, (selected: string | null) => void>>;
 };
 
-export function useListShortcuts({ keys, selected, onSelect, onOpen }: Options) {
+export function useListShortcuts({ keys, selected, onSelect, onOpen, actions }: Options) {
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey || event.defaultPrevented) return;
@@ -20,11 +21,17 @@ export function useListShortcuts({ keys, selected, onSelect, onOpen }: Options) 
         if (next !== null) onSelect(next);
         return;
       }
+      const action = actions?.[event.key];
+      if (action && !isTypingTarget(target)) {
+        event.preventDefault();
+        action(selected);
+        return;
+      }
       if (event.key === 'Enter' && selected !== null && onOpen && !isInteractiveTarget(target)) {
         onOpen(selected);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [keys, selected, onSelect, onOpen]);
+  }, [keys, selected, onSelect, onOpen, actions]);
 }

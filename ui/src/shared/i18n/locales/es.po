@@ -24,6 +24,10 @@ msgstr "quedan {left}"
 msgid "A reason is required"
 msgstr "Se requiere un motivo"
 
+#: src/domains/work/components/CreateTicketDialog.tsx
+msgid "A title is required"
+msgstr "Se requiere un título"
+
 #: src/shared/connection/StatusBar.tsx
 msgid "Acting as {actor}"
 msgstr "Actuando como {actor}"
@@ -87,6 +91,7 @@ msgid "Check that tektite serve is running, then retry."
 msgstr "Comprueba que tektite serve esté en marcha y vuelve a intentarlo."
 
 #: src/domains/my-work/components/MyWorkDetail.tsx
+#: src/domains/work/components/WorkDetail.tsx
 msgid "Claim"
 msgstr "Reclamar"
 
@@ -122,6 +127,14 @@ msgstr "Conectando con el servidor"
 #: src/routes/-WorkPage.tsx
 msgid "Create a ticket with tektite new ticket."
 msgstr "Crea un ticket con tektite new ticket."
+
+#: src/domains/work/components/CreateTicketDialog.tsx
+msgid "Create ticket"
+msgstr "Crear ticket"
+
+#: src/domains/work/components/CreateTicketDialog.tsx
+msgid "Created under {parent}"
+msgstr "Creado dentro de {parent}"
 
 #: src/shared/settings/SettingsDialog.tsx
 msgid "Dark"
@@ -287,6 +300,10 @@ msgstr "Falta: {list}"
 msgid "My work"
 msgstr "Mi trabajo"
 
+#: src/domains/work/components/CreateTicketDialog.tsx
+msgid "New ticket"
+msgstr "Nuevo ticket"
+
 #: src/routes/-MyWorkPage.tsx
 msgid "Next up"
 msgstr "A continuación"
@@ -451,6 +468,10 @@ msgstr "Pantallas"
 msgid "Search screens and nodes"
 msgstr "Buscar pantallas y nodos"
 
+#: src/domains/work/components/WorkDetail.tsx
+msgid "Set status"
+msgstr "Cambiar estado"
+
 #: src/shared/navigation/Sidebar.tsx
 #: src/shared/settings/SettingsDialog.tsx
 msgid "Settings"
@@ -527,6 +548,10 @@ msgstr "Este servidor usa una versión de API incompatible"
 #: src/domains/inbox/components/InboxFilters.tsx
 msgid "Ticket"
 msgstr "Ticket"
+
+#: src/domains/work/components/CreateTicketDialog.tsx
+msgid "Title"
+msgstr "Título"
 
 #: src/routes/-WorkPage.tsx
 msgid "Try removing a filter."
