@@ -1,10 +1,8 @@
-import { Trans } from '@lingui/react/macro';
 import { createFileRoute } from '@tanstack/react-router';
+import { parseGapsSearch } from '@/domains/gaps/utils/parsers';
+import { GapsPage } from './-GapsPage';
 
 export const Route = createFileRoute('/gaps')({
-  component: () => (
-    <h1>
-      <Trans>Gaps</Trans>
-    </h1>
-  ),
+  validateSearch: parseGapsSearch,
+  component: GapsPage,
 });

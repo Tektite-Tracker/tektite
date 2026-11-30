@@ -4,7 +4,7 @@ test('Passing and failing', async ({ page }) => {
   await page.goto('/evidence');
   await expect(page.getByRole('button', { name: /^Failing/ })).toBeVisible();
   await expect(page.getByRole('option', { name: /full suite fails/ })).toContainText('Exit code 1');
-  await page.getByText('Passing', { exact: true }).click();
+  await page.getByRole('radiogroup', { name: 'Result' }).getByText('Passing').click();
   await expect(page.getByRole('option', { name: /full suite fails/ })).toHaveCount(0);
 });
 

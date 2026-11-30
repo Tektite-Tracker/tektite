@@ -35,3 +35,8 @@
     @include mixins.focus-ring;
   }
 }
+
+.error {
+  color: var(--tektite-color-danger);
+  font-size: var(--tektite-text-sm);
+}
