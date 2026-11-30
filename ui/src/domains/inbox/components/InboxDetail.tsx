@@ -66,7 +66,7 @@ function InboxDetailBody({ nodeRef, need, doc }: Props & { doc: ShowDoc }) {
         ) : (
           <ul className={styles.gateList}>
             {gates.map((gate) => (
-              <li key={`${gate.name}:${gate.rule}`} data-met={gate.met}>
+              <li key={`${gate.name}:${gate.rule}`} className={gate.met ? undefined : styles.unmet}>
                 <strong>{gate.name}</strong> {gate.met ? t`met` : gate.reason}
               </li>
             ))}

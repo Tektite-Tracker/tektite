@@ -3,12 +3,12 @@
   width: var(--tektite-icon-md);
   height: var(--tektite-icon-md);
 
-  &[data-size='sm'] {
+  &.sm {
     width: var(--tektite-icon-sm);
     height: var(--tektite-icon-sm);
   }
 
-  &[data-size='lg'] {
+  &.lg {
     width: var(--tektite-icon-lg);
     height: var(--tektite-icon-lg);
   }

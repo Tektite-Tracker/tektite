@@ -64,7 +64,7 @@
 }
 
 @include mixins.from-desktop {
-  .nav[data-collapsed] {
+  .nav.collapsed {
     .title,
     .label {
       @include mixins.visually-hidden;

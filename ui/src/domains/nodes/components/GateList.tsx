@@ -1,4 +1,5 @@
 import { Trans, useLingui } from '@lingui/react/macro';
+import { cx } from '@/shared/utils/dom';
 import { Icon } from '@/shared/components/Icon/Icon';
 import type { Gate } from '@/domains/nodes/utils/parsers';
 import styles from './GateList.module.scss';
@@ -18,7 +19,7 @@ export function GateList({ gates, label }: { gates: readonly Gate[]; label: stri
   return (
     <ul className={styles.gates} aria-label={label}>
       {gates.map((gate) => (
-        <li key={`${gate.name}:${gate.rule}`} className={styles.gate} data-met={gate.met}>
+        <li key={`${gate.name}:${gate.rule}`} className={cx(styles.gate, gate.met ? styles.met : styles.unmet)}>
           <Icon name={gate.met ? 'check' : 'close'} label={gate.met ? t`Passes` : t`Fails`} />
           <span>
             <strong>{gate.name}</strong>

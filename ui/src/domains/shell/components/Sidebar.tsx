@@ -3,6 +3,7 @@ import { Link } from '@tanstack/react-router';
 import { Icon } from '@/shared/components/Icon/Icon';
 import { Button } from '@/shared/components/Button/Button';
 import { useScreens, type ScreenPath } from '@/domains/shell/hooks/useScreens';
+import { cx } from '@/shared/utils/dom';
 import styles from './Sidebar.module.scss';
 
 type Props = {
@@ -19,7 +20,7 @@ export function Sidebar({ title, badges = {}, collapsed, onToggleCollapsed, onOp
   const toggleLabel = collapsed ? t`Expand the sidebar` : t`Collapse the sidebar`;
 
   return (
-    <nav className={styles.nav} aria-label={t`Screens`} data-collapsed={collapsed || undefined}>
+    <nav className={cx(styles.nav, collapsed && styles.collapsed)} aria-label={t`Screens`}>
       <p className={styles.title}>{title}</p>
       <ul className={styles.list}>
         {screens.map((screen) => {

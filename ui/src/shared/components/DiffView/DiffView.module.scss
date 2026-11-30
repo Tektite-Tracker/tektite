@@ -14,15 +14,15 @@
   padding: 0 var(--tektite-space-3);
   white-space: pre-wrap;
 
-  &[data-added] {
+  &.added {
     background: color-mix(in srgb, var(--tektite-color-success) 15%, transparent);
   }
 
-  &[data-removed] {
+  &.removed {
     background: color-mix(in srgb, var(--tektite-color-danger) 15%, transparent);
   }
 
-  &[data-header] {
+  &.header {
     color: var(--tektite-color-text-muted);
   }
 }
