@@ -54,7 +54,7 @@ Untrusted input is parsed with zod (v4), never by hand: URL search params and fi
 
 ## Settings
 
-`domains/shell/hooks/useSettings` holds the per-device settings (theme system, light or dark; density comfortable or compact; language en or es) in `localStorage` under `tektite.settings`, validated by `parseSettings`. `loadSettings` runs before the first render in `main.tsx`; `updateSettings` persists, sets `data-theme`, `data-density` and `lang` on `<html>` and switches the Lingui locale, which falls back to the English source text for any message without a translation. `useSettings` reads them, `components/SettingsDialog` edits them (opened from the sidebar button or the palette) and `hooks/useSettingsCommands` adds the theme, language and open-settings palette commands. Node content is never translated. Keep `es.po` filled in when adding messages.
+`domains/shell/hooks/useSettings` holds the per-device settings (theme system, light or dark; density comfortable or compact; language en or es) in `localStorage` under `tektite.settings`, validated by `parseSettings`. `loadSettings` runs before the first render in `main.tsx`; `updateSettings` persists, sets `data-theme`, `data-density` and `lang` on `<html>` and switches the Lingui locale, which falls back to the English source text for any message without a translation. `useSettings` reads them, `components/SettingsForm` edits them on the Settings page (Preferences tab) and `hooks/useSettingsCommands` adds the theme, language and open-settings palette commands. Node content is never translated. Keep `es.po` filled in when adding messages.
 
 ## Footer
 
