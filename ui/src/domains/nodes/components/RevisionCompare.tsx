@@ -1,0 +1,92 @@
+import { Trans, useLingui } from '@lingui/react/macro';
+import { useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
+import { diffRevisionsOptions } from '@/shared/api/generated/@tanstack/react-query.gen';
+import type { RevisionDetail } from '@/shared/api/generated/types.gen';
+import { DiffView } from '@/shared/components/DiffView/DiffView';
+import { ErrorState } from '@/shared/components/ErrorState/ErrorState';
+import { Radio, RadioGroup } from '@/shared/components/RadioGroup/RadioGroup';
+import { SkeletonBlock } from '@/shared/components/Skeleton/Skeleton';
+import { formatTimestamp } from '@/domains/nodes/utils/formatters';
+import type { Comparison } from '@/domains/nodes/utils/selectors';
+import styles from './Plan.module.scss';
+
+type Props = { nodeRef: string; revisions: readonly RevisionDetail[]; initial: Comparison | null };
+
+export function RevisionList({ revisions }: { revisions: readonly RevisionDetail[] }) {
+  const { t } = useLingui();
+  return (
+    <ol className={styles.list} aria-label={t`Revisions`}>
+      {revisions.map((revision) => {
+        const number = revision.number;
+        return (
+          <li key={number}>
+            <strong>
+              <Trans>Revision {number}</Trans>
+            </strong>
+            <span className={styles.meta}>
+              {revision.actor} · {formatTimestamp(revision.at)}
+            </span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+function Diff({ nodeRef, from, to }: { nodeRef: string; from: number; to: number }) {
+  const diff = useQuery({
+    ...diffRevisionsOptions({ path: { ref: nodeRef }, query: { from, to } }),
+    enabled: from < to,
+  });
+  return from >= to ? (
+    <p className={styles.muted}>
+      <Trans>Pick an older and a newer revision</Trans>
+    </p>
+  ) : diff.isError ? (
+    <ErrorState error={diff.error} onRetry={() => void diff.refetch()} />
+  ) : diff.data ? (
+    <DiffView diff={diff.data.diff} />
+  ) : (
+    <SkeletonBlock lines={4} />
+  );
+}
+
+export function RevisionDiff({ nodeRef, from, to }: { nodeRef: string; from: number; to: number }) {
+  return <Diff nodeRef={nodeRef} from={from} to={to} />;
+}
+
+export function RevisionCompare({ nodeRef, revisions, initial }: Props) {
+  const { t } = useLingui();
+  const [picked, setPicked] = useState<Comparison | null>(null);
+  const range = picked ?? initial;
+  return range === null ? null : (
+    <div className={styles.compare}>
+      <RadioGroup
+        label={t`From revision`}
+        orientation="horizontal"
+        value={String(range.from)}
+        onChange={(from) => setPicked({ ...range, from: Number(from) })}
+      >
+        {revisions.map((revision) => (
+          <Radio key={revision.number} value={String(revision.number)}>
+            {revision.number}
+          </Radio>
+        ))}
+      </RadioGroup>
+      <RadioGroup
+        label={t`To revision`}
+        orientation="horizontal"
+        value={String(range.to)}
+        onChange={(to) => setPicked({ ...range, to: Number(to) })}
+      >
+        {revisions.map((revision) => (
+          <Radio key={revision.number} value={String(revision.number)}>
+            {revision.number}
+          </Radio>
+        ))}
+      </RadioGroup>
+      <Diff nodeRef={nodeRef} from={range.from} to={range.to} />
+    </div>
+  );
+}

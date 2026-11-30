@@ -2,6 +2,7 @@ import { useParams } from '@tanstack/react-router';
 import { ErrorState } from '@/shared/components/ErrorState/ErrorState';
 import { MasterDetail } from '@/shared/components/MasterDetail/MasterDetail';
 import { SkeletonBlock } from '@/shared/components/Skeleton/Skeleton';
+import { PlanApproval } from '@/domains/nodes/components/PlanApproval';
 import { NodeBody } from '@/domains/nodes/components/NodeBody';
 import { NodeSide } from '@/domains/nodes/components/NodeSide';
 import { NodeTabs } from '@/domains/nodes/components/NodeTabs';
@@ -18,6 +19,7 @@ export function NodePage() {
       master={
         <>
           <NodeBody doc={node.data} />
+          {node.data.kind === 'plan' ? <PlanApproval key={ref} doc={node.data} /> : null}
           <NodeTabs doc={node.data} />
         </>
       }

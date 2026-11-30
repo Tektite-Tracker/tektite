@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { selectGapRows, selectKindIcon, selectLeaseIcon, selectOwnEvents, selectStatusIcon } from './selectors';
+import {
+  selectApprovalState,
+  selectDefaultComparison,
+  selectGapRows,
+  selectKindIcon,
+  selectLeaseIcon,
+  selectOwnEvents,
+  selectStatusIcon,
+} from './selectors';
 
 describe('selectGapRows', () => {
   it('Gaps tab', () => {
@@ -51,5 +59,32 @@ describe('icon selectors', () => {
   it('falls back for values the server adds later', () => {
     expect(selectStatusIcon('paused')).toBe('status-open');
     expect(selectKindIcon('epic')).toBe('kind-ticket');
+  });
+});
+
+describe('plan approval selectors', () => {
+  const approvals = [{ actor: 'human:a', at: '2026-01-01T00:00:00Z', revision: 2 }];
+
+  it('Approved', () => {
+    expect(selectApprovalState(approvals, 2)).toEqual({ approved: true, voided: false, approval: approvals[0] });
+  });
+
+  it('A new revision voids the approval', () => {
+    expect(selectApprovalState(approvals, 3)).toEqual({ approved: false, voided: true, approval: approvals[0] });
+  });
+
+  it('Approving a plan that was never revised', () => {
+    expect(selectApprovalState([{ actor: 'human:a', at: '2026-01-01T00:00:00Z', revision: 1 }], 0).approved).toBe(true);
+  });
+
+  it('Not yet approved', () => {
+    expect(selectApprovalState([], 1)).toEqual({ approved: false, voided: false, approval: null });
+    expect(selectApprovalState(null, 1).approved).toBe(false);
+  });
+
+  it('Comparing with the approved revision', () => {
+    expect(selectDefaultComparison([1, 2, 3, 4], approvals, 4)).toEqual({ from: 2, to: 4 });
+    expect(selectDefaultComparison([1, 2, 3, 4], [], 4)).toEqual({ from: 3, to: 4 });
+    expect(selectDefaultComparison([1], [], 1)).toBeNull();
   });
 });
