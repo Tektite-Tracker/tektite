@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { client } from '@/shared/api/generated/client.gen';
-import { isAffectedByChange } from '@/domains/shell/utils/predicates';
+import { isAffectedByChange } from '@/shared/utils/api';
 import { parseChange } from '@/domains/shell/utils/parsers';
 import type { UpdatesState } from './useUpdates';
 
