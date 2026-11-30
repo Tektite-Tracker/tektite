@@ -9,6 +9,7 @@ import { EmptyState } from '@/shared/components/EmptyState/EmptyState';
 import { ErrorState } from '@/shared/components/ErrorState/ErrorState';
 import { SkeletonRows } from '@/shared/components/Skeleton/Skeleton';
 import { ActionError } from '@/domains/nodes/components/ActionError';
+import { SaveViewButton } from '@/domains/views/components/SaveViewButton';
 import { BoardColumn } from '@/domains/board/components/BoardColumn';
 import { BoardFilters } from '@/domains/board/components/BoardFilters';
 import { useBoard } from '@/domains/board/hooks/useBoard';
@@ -45,6 +46,7 @@ export function BoardPage() {
         </h1>
       </VisuallyHidden>
       <BoardFilters filters={filters} onChange={change} />
+      <SaveViewButton screen="board" search={toBoardSearch(filters)} />
       {setStatus.error ? <ActionError error={setStatus.error} /> : null}
       {board.error ? <ErrorState error={board.error} onRetry={board.refetch} /> : null}
       {!board.error && board.isPending ? <SkeletonRows /> : null}

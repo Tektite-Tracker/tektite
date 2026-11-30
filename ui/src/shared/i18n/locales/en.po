@@ -137,6 +137,10 @@ msgstr "Applies to {kinds}"
 msgid "Applies to every kind"
 msgstr "Applies to every kind"
 
+#: src/routes/-ViewsPage.tsx
+msgid "Apply filters on Work, Board or Inbox and choose Save view. Views stay on this device."
+msgstr "Apply filters on Work, Board or Inbox and choose Save view. Views stay on this device."
+
 #: src/routes/-InboxPage.tsx
 msgid "Approval"
 msgstr "Approval"
@@ -297,6 +301,14 @@ msgstr "Connected"
 msgid "Connecting to the server"
 msgstr "Connecting to the server"
 
+#: src/domains/views/components/ViewRow.tsx
+msgid "Copy address"
+msgstr "Copy address"
+
+#: src/domains/views/components/ViewRow.tsx
+msgid "Copy address of {name}"
+msgstr "Copy address of {name}"
+
 #: src/shared/components/CopyPath/CopyPath.tsx
 msgid "Copy path"
 msgstr "Copy path"
@@ -333,6 +345,14 @@ msgstr "Created under {parent}"
 #: src/domains/shell/components/SettingsDialog.tsx
 msgid "Dark"
 msgstr "Dark"
+
+#: src/domains/views/components/ViewRow.tsx
+msgid "Delete"
+msgstr "Delete"
+
+#: src/domains/views/components/ViewRow.tsx
+msgid "Delete {name}"
+msgstr "Delete {name}"
 
 #: src/domains/shell/components/SettingsDialog.tsx
 msgid "Density"
@@ -652,6 +672,11 @@ msgstr "Move {title}"
 msgid "My work"
 msgstr "My work"
 
+#: src/domains/views/components/SaveViewButton.tsx
+#: src/domains/views/components/ViewRow.tsx
+msgid "Name"
+msgstr "Name"
+
 #: src/domains/gaps/components/CreateGapDialog.tsx
 msgid "New gap"
 msgstr "New gap"
@@ -729,6 +754,10 @@ msgstr "No open items or gaps"
 #: src/domains/agents/components/AgentCard.tsx
 msgid "No result"
 msgstr "No result"
+
+#: src/routes/-ViewsPage.tsx
+msgid "No saved views"
+msgstr "No saved views"
 
 #: src/domains/specs/components/SpecOverview.tsx
 #: src/domains/specs/components/SpecProgress.tsx
@@ -987,6 +1016,18 @@ msgstr "Release the lease"
 msgid "Release the lease of {actor} on {ticket}?"
 msgstr "Release the lease of {actor} on {ticket}?"
 
+#: src/domains/views/components/ViewRow.tsx
+msgid "Rename"
+msgstr "Rename"
+
+#: src/domains/views/components/ViewRow.tsx
+msgid "Rename {name}"
+msgstr "Rename {name}"
+
+#: src/domains/views/components/ViewRow.tsx
+msgid "Rename view"
+msgstr "Rename view"
+
 #: src/domains/evidence/components/EvidenceDetail.tsx
 msgid "Rerun"
 msgstr "Rerun"
@@ -1033,6 +1074,15 @@ msgstr "Running commands is off. Start the server with tektite serve --allow-run
 #: src/routes/-HealthPage.tsx
 msgid "Running the stale check…"
 msgstr "Running the stale check…"
+
+#: src/domains/views/components/SaveViewButton.tsx
+msgid "Save view"
+msgstr "Save view"
+
+#: src/domains/views/components/SavedViews.tsx
+#: src/routes/-ViewsPage.tsx
+msgid "Saved views"
+msgstr "Saved views"
 
 #: src/domains/shell/components/Sidebar.tsx
 msgid "Screens"
@@ -1251,9 +1301,15 @@ msgid "Updates paused"
 msgstr "Updates paused"
 
 #: src/domains/shell/hooks/useScreens.ts
-#: src/routes/views.tsx
+#: src/domains/views/components/SavedViews.tsx
+#: src/routes/-ViewsPage.tsx
 msgid "Views"
 msgstr "Views"
+
+#: src/domains/views/components/SaveViewButton.tsx
+#: src/routes/-ViewsPage.tsx
+msgid "Views cannot be saved because this browser blocks local storage."
+msgstr "Views cannot be saved because this browser blocks local storage."
 
 #: src/domains/inbox/components/InboxRow.tsx
 msgid "waiting {waited}"

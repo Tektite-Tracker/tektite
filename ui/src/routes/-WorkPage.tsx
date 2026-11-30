@@ -10,6 +10,7 @@ import { List } from '@/shared/components/List/List';
 import { MasterDetail } from '@/shared/components/MasterDetail/MasterDetail';
 import { SkeletonRows } from '@/shared/components/Skeleton/Skeleton';
 import { useNow } from '@/shared/hooks/useNow';
+import { SaveViewButton } from '@/domains/views/components/SaveViewButton';
 import { CreateNodeDialog } from '@/domains/nodes/components/CreateNodeDialog';
 import { WorkDetail } from '@/domains/work/components/WorkDetail';
 import { WorkFilters } from '@/domains/work/components/WorkFilters';
@@ -65,6 +66,7 @@ export function WorkPage() {
       </VisuallyHidden>
       <CreateNodeDialog kind="ticket" open={createOpen} onOpenChange={setCreateOpen} parent={filters.under} />
       <WorkFilters filters={filters} onChange={change} />
+      <SaveViewButton screen="work" search={toWorkSearch(filters)} />
       {work.error ? <ErrorState error={work.error} onRetry={work.refetch} /> : null}
       {!work.error && work.isPending ? <SkeletonRows /> : null}
       {!work.error && !work.isPending && groups.length === 0 ? (
