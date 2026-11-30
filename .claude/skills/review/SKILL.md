@@ -34,6 +34,8 @@ Read `ui/AGENTS.md` too.
 
 - **No state in `data-*` attributes.** Our own components must not hold or pass state through `data-*` attributes (`data-open`, `data-active`, `data-variant`, `data-state` and the like), neither to style from SCSS nor to read from JS or tests. Express state with props and typed variants mapped to SCSS module classes. The one exception is styling against the `data-*` attributes React Aria Components sets itself (`data-pressed`, `data-focused`, `data-selected`, ...), which is reported only if our code also sets or reads them by hand. Test hooks use roles, labels and text, not `data-testid`, unless nothing accessible fits.
 
+- **Markup that should be a component.** A lot of custom markup with classes smells like duplication or a poor abstraction. Report blocks that are encapsulated enough to have a name and a job but are inlined, even with a single consumer (do not wait for a second use), and pairs of near-identical components that want a third abstraction with two specialized consumers. Check for an existing shared component or React Aria part first.
+
 ## Output
 
 Findings first, ranked, then stop.
