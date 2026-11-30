@@ -58,9 +58,30 @@ export const createFixtureRepo = (bin: string) => {
     `body=See [[${retry}]] and [[missing-000]] for context.\n\n<script>alert(1)</script>`,
   );
   const shipped = create('ticket', 'Chunk large uploads', plan, 'priority=low');
-  create('gap', 'No upload timeout', spec);
+  const gap = create('gap', 'No upload timeout', spec);
+  const gated = create('ticket', 'Held by a gap', plan);
+  const itemHost = create('ticket', 'Has an open item', plan, 'body=- [ ] <!-- g:g1 --> cover the timeout\n');
 
   run(human, 'approve', plan);
+  run(human, 'link', gap, 'blocks', gated);
+  execFileSync(
+    bin,
+    [
+      '--root',
+      root,
+      'attach-evidence',
+      itemHost,
+      '--file',
+      '-',
+      '--claim',
+      'timeout covered',
+      '--command',
+      'go test',
+      '--exit-code',
+      '0',
+    ],
+    { env: { ...process.env, TKT_ACTOR: agent }, input: 'ok\n' },
+  );
   const revise = (ref: string, body: string) =>
     execFileSync(bin, ['--root', root, 'revise', ref, '--file', '-'], {
       env: { ...process.env, TKT_ACTOR: agent },
@@ -100,5 +121,5 @@ export const createFixtureRepo = (bin: string) => {
     { env: { ...process.env, TKT_ACTOR: agent }, input: `${longOutput}\n` },
   );
 
-  return { root, refs: { spec, plan, approveMe, revised, approvable, releaseMe, retry, policy, shipped } };
+  return { root, refs: { spec, plan, gap, approveMe, revised, approvable, releaseMe, retry, policy, shipped } };
 };
