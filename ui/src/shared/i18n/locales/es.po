@@ -29,6 +29,7 @@ msgstr "{holder}, quedan {left}"
 msgid "{holder}, lease expired"
 msgstr "{holder}, concesión expirada"
 
+#: src/domains/agents/components/AgentLeases.tsx
 #: src/domains/my-work/components/MyWorkRow.tsx
 msgid "{left} left"
 msgstr "quedan {left}"
@@ -63,6 +64,10 @@ msgstr "Activo"
 msgid "Activity"
 msgstr "Actividad"
 
+#: src/routes/-AgentsPage.tsx
+msgid "Actors"
+msgstr "Actores"
+
 #: src/domains/nodes/components/LinkForm.tsx
 msgid "Add a link"
 msgstr "Añadir un enlace"
@@ -79,9 +84,13 @@ msgstr "Añadir enlace"
 msgid "Add note"
 msgstr "Añadir nota"
 
+#: src/routes/-AgentsPage.tsx
+msgid "Agent setup documentation"
+msgstr "Documentación de configuración de agentes"
+
 #: src/domains/shell/hooks/useScreens.ts
+#: src/routes/-AgentsPage.tsx
 #: src/routes/-MyWorkPage.tsx
-#: src/routes/agents.tsx
 msgid "Agents"
 msgstr "Agentes"
 
@@ -90,6 +99,10 @@ msgstr "Agentes"
 #: src/domains/work/components/WorkFilters.tsx
 msgid "All"
 msgstr "Todos"
+
+#: src/routes/-AgentsPage.tsx
+msgid "An agent gets work by running tektite next and claiming a ticket. Set it up from the documentation."
+msgstr "Un agente obtiene trabajo ejecutando tektite next y reclamando un ticket. Configúralo con la documentación."
 
 #: src/domains/gaps/components/GapDetail.tsx
 msgid "An open item in the body of {host}"
@@ -135,6 +148,10 @@ msgstr "Adjunta alguna con tektite attach-evidence."
 #: src/domains/nodes/components/NodeTabs.tsx
 msgid "Attached to this node"
 msgstr "Adjunto a este nodo"
+
+#: src/domains/agents/components/AgentCard.tsx
+msgid "Automated"
+msgstr "Automático"
 
 #: src/domains/specs/components/SpecTree.tsx
 msgid "Awaiting approval"
@@ -185,6 +202,10 @@ msgstr "Comprueba que tektite serve esté en marcha y vuelve a intentarlo."
 #: src/domains/work/components/WorkDetail.tsx
 msgid "Claim"
 msgstr "Reclamar"
+
+#: src/domains/agents/components/AgentLeases.tsx
+msgid "claimed {since} ago"
+msgstr "reclamado hace {since}"
 
 #: src/domains/board/components/BoardFilters.tsx
 #: src/domains/evidence/components/EvidenceFilters.tsx
@@ -327,6 +348,11 @@ msgstr "Código de salida {code} · {actor} · {when}"
 msgid "Expand the sidebar"
 msgstr "Expandir la barra lateral"
 
+#: src/domains/agents/components/AgentLeases.tsx
+msgid "Expired, anyone can claim it"
+msgstr "Caducado, cualquiera puede reclamarlo"
+
+#: src/domains/agents/components/AgentCard.tsx
 #: src/domains/evidence/components/EvidenceFilters.tsx
 #: src/domains/evidence/components/EvidenceRow.tsx
 #: src/routes/-EvidencePage.tsx
@@ -357,9 +383,14 @@ msgstr "Archivo"
 msgid "Filters"
 msgstr "Filtros"
 
+#: src/domains/agents/components/AgentLeases.tsx
 #: src/domains/my-work/components/MyWorkDetail.tsx
 msgid "Force release"
 msgstr "Liberar a la fuerza"
+
+#: src/domains/agents/components/AgentLeases.tsx
+msgid "Force release {ticket}"
+msgstr "Forzar la liberación de {ticket}"
 
 #: src/domains/nodes/components/RevisionCompare.tsx
 msgid "From revision"
@@ -426,6 +457,18 @@ msgstr "Reclamado por otra persona"
 msgid "History"
 msgstr "Historial"
 
+#: src/domains/agents/components/AgentCard.tsx
+msgid "Human"
+msgstr "Humano"
+
+#: src/domains/agents/components/AgentCard.tsx
+msgid "Idle"
+msgstr "Inactivo"
+
+#: src/domains/agents/components/AgentCard.tsx
+msgid "Idle, last active {last} ago"
+msgstr "Inactivo, última actividad hace {last}"
+
 #: src/domains/shell/hooks/useScreens.ts
 #: src/routes/-InboxPage.tsx
 msgid "Inbox"
@@ -473,6 +516,14 @@ msgstr "Concesión expirada"
 #: src/domains/nodes/components/NodeSide.tsx
 msgid "Lease holder"
 msgstr "Titular de la concesión"
+
+#: src/domains/agents/components/AgentCard.tsx
+msgid "Lease on {title} released by a human ({by})"
+msgstr "Lease de {title} liberado por una persona ({by})"
+
+#: src/domains/agents/components/AgentCard.tsx
+msgid "Leases"
+msgstr "Leases"
 
 #: src/domains/shell/components/SettingsDialog.tsx
 msgid "Light"
@@ -546,6 +597,10 @@ msgstr "Nuevo ticket"
 msgid "Next up"
 msgstr "A continuación"
 
+#: src/routes/-AgentsPage.tsx
+msgid "No agent has acted yet"
+msgstr "Ningún agente ha actuado todavía"
+
 #: src/domains/evidence/components/EvidenceDetail.tsx
 msgid "No commit recorded"
 msgstr "Sin commit registrado"
@@ -592,6 +647,10 @@ msgstr "Sin huecos abiertos"
 #: src/domains/nodes/components/NodeTabs.tsx
 msgid "No open items or gaps"
 msgstr "Sin elementos abiertos ni huecos"
+
+#: src/domains/agents/components/AgentCard.tsx
+msgid "No result"
+msgstr "Sin resultado"
 
 #: src/domains/specs/components/SpecOverview.tsx
 #: src/domains/specs/components/SpecProgress.tsx
@@ -646,6 +705,7 @@ msgstr "Aún no hay nada bajo esta spec"
 msgid "Only a human session can approve"
 msgstr "Solo una sesión humana puede aprobar"
 
+#: src/domains/agents/components/AgentLeases.tsx
 #: src/domains/gaps/components/GapDetail.tsx
 #: src/domains/inbox/components/InboxDetail.tsx
 msgid "Only a human session can do this"
@@ -716,6 +776,7 @@ msgstr "Padre"
 msgid "Passes"
 msgstr "Cumple"
 
+#: src/domains/agents/components/AgentCard.tsx
 #: src/domains/evidence/components/EvidenceFilters.tsx
 #: src/domains/evidence/components/EvidenceRow.tsx
 #: src/routes/-EvidencePage.tsx
@@ -784,6 +845,7 @@ msgstr "Propiedades"
 msgid "Raise one with New gap."
 msgstr "Crea uno con Nuevo hueco."
 
+#: src/domains/agents/components/AgentLeases.tsx
 #: src/domains/inbox/components/InboxDetail.tsx
 #: src/domains/my-work/components/MyWorkDetail.tsx
 msgid "Reason"
@@ -792,6 +854,14 @@ msgstr "Motivo"
 #: src/routes/-MyWorkPage.tsx
 msgid "Recent"
 msgstr "Reciente"
+
+#: src/domains/agents/components/AgentCard.tsx
+msgid "Recent evidence"
+msgstr "Evidencia reciente"
+
+#: src/domains/agents/components/AgentCard.tsx
+msgid "Recent notes"
+msgstr "Notas recientes"
 
 #: src/domains/nodes/components/NodeActions.tsx
 msgid "Release"
@@ -804,6 +874,10 @@ msgstr "¿Liberar {title} de {holder}?"
 #: src/domains/my-work/components/MyWorkDetail.tsx
 msgid "Release the lease"
 msgstr "Liberar la concesión"
+
+#: src/domains/agents/components/AgentLeases.tsx
+msgid "Release the lease of {actor} on {ticket}?"
+msgstr "¿Liberar el lease de {actor} sobre {ticket}?"
 
 #: src/domains/evidence/components/EvidenceDetail.tsx
 msgid "Rerun"
