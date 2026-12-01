@@ -24,17 +24,16 @@ msgid "{done} of {total} done"
 msgstr "{done} de {total} hechos"
 
 #: src/domains/nodes/components/NodeSide.tsx
-#: src/domains/work/components/WorkRow.tsx
 msgid "{holder}, {left} left"
 msgstr "{holder}, quedan {left}"
 
 #: src/domains/nodes/components/NodeSide.tsx
-#: src/domains/work/components/WorkRow.tsx
 msgid "{holder}, lease expired"
 msgstr "{holder}, concesión expirada"
 
 #: src/domains/agents/components/AgentLeases.tsx
 #: src/domains/my-work/components/MyWorkRow.tsx
+#: src/domains/work/components/WorkRow.tsx
 msgid "{left} left"
 msgstr "quedan {left}"
 
@@ -633,6 +632,7 @@ msgstr "reserva"
 
 #: src/domains/agents/components/AgentLeases.tsx
 #: src/domains/my-work/components/MyWorkRow.tsx
+#: src/domains/work/components/WorkRow.tsx
 msgid "Lease expired"
 msgstr "Concesión expirada"
 

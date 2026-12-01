@@ -6,15 +6,15 @@ import { formatTimeLeft } from '@/shared/utils/time';
 import type { WorkRow } from '@/domains/my-work/utils/transforms';
 import { Row } from '@/shared/components/Row/Row';
 import { Text } from '@/shared/components/Text/Text';
+import { NodeRef } from '@/shared/components/NodeRef/NodeRef';
 
 export function MyWorkRow({ row, now }: { row: WorkRow; now: number }) {
   const left = row.holder ? formatTimeLeft(row.expiresAt, now) : '';
   return (
     <Row as="span">
       <Icon name={selectKindIcon(row.kind)} label={row.kind} />
-      <Text weight="medium" grow>
-        {row.title}
-      </Text>
+      <NodeRef nodeRef={row.ref} />
+      <Text grow>{row.title}</Text>
       <Row as="span" gap={1}>
         <Icon name={selectStatusIcon(row.status)} size="sm" />
         <Text tone="muted" size="sm">

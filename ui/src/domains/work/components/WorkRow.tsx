@@ -10,6 +10,8 @@ import { Meta } from '@/shared/components/Meta/Meta';
 import { Row } from '@/shared/components/Row/Row';
 import { Text } from '@/shared/components/Text/Text';
 import { Badge } from '@/shared/components/Badge/Badge';
+import { Actor } from '@/shared/components/Actor/Actor';
+import { NodeRef } from '@/shared/components/NodeRef/NodeRef';
 
 type Props = { item: ListItem; lookup: Lookup; now: number };
 
@@ -22,24 +24,18 @@ export function WorkRow({ item, lookup, now }: Props) {
 
   return (
     <Row as="span">
-      <Icon name={selectStatusIcon(item.status)} label={item.status} />
       {priority ? <Icon name={selectPriorityIcon(priority)} label={priority} /> : null}
-      <Text weight="medium" grow>
-        {item.title}
-      </Text>
+      <NodeRef nodeRef={item.ref} />
+      <Icon name={selectStatusIcon(item.status)} label={item.status} />
+      <Text grow>{item.title}</Text>
       {(item.labels ?? []).map((label) => (
         <Badge key={label}>{label}</Badge>
       ))}
       <Meta>{parent}</Meta>
       <Meta tone="danger">{blockers ? <Trans>Blocked by {blockers}</Trans> : null}</Meta>
-      <Meta>
-        {holder && left ? (
-          <Trans>
-            {holder}, {left} left
-          </Trans>
-        ) : null}
-      </Meta>
-      <Meta tone="warning">{holder && !left ? <Trans>{holder}, lease expired</Trans> : null}</Meta>
+      <Meta>{holder ? <Actor actor={holder} /> : null}</Meta>
+      <Meta>{holder && left ? <Trans>{left} left</Trans> : null}</Meta>
+      <Meta tone="warning">{holder && !left ? <Trans>Lease expired</Trans> : null}</Meta>
     </Row>
   );
 }
