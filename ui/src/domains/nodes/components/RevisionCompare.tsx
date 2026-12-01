@@ -65,7 +65,6 @@ export function RevisionCompare({ nodeRef, revisions, initial }: Props) {
     <Stack gap={3}>
       <RadioGroup
         label={t`From revision`}
-        orientation="horizontal"
         value={String(range.from)}
         onChange={(from) => setPicked({ ...range, from: Number(from) })}
       >
@@ -77,7 +76,6 @@ export function RevisionCompare({ nodeRef, revisions, initial }: Props) {
       </RadioGroup>
       <RadioGroup
         label={t`To revision`}
-        orientation="horizontal"
         value={String(range.to)}
         onChange={(to) => setPicked({ ...range, to: Number(to) })}
       >

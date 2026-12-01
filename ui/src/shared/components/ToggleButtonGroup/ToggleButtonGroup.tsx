@@ -13,6 +13,7 @@ type Props = {
   value: readonly string[];
   onChange: (value: string[]) => void;
   disallowEmptySelection?: boolean;
+  isDisabled?: boolean;
   className?: string;
   children: ReactNode;
 };
@@ -23,6 +24,7 @@ export function ToggleButtonGroup({
   value,
   onChange,
   disallowEmptySelection,
+  isDisabled,
   className,
   children,
 }: Props) {
@@ -37,6 +39,7 @@ export function ToggleButtonGroup({
         className={styles.options}
         selectionMode={selectionMode}
         disallowEmptySelection={disallowEmptySelection}
+        isDisabled={isDisabled}
         selectedKeys={value}
         onSelectionChange={(keys) => onChange([...keys].map(String))}
       >

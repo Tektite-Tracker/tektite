@@ -9,7 +9,6 @@ export function RadioGroup({ label, options, labels }: Props) {
 
   return (
     <BaseRadioGroup
-      name={field.name}
       label={label}
       value={field.state.value}
       onChange={field.handleChange}
