@@ -13,10 +13,7 @@ test('Group order', async ({ page }) => {
 
 test('Filters survive a reload', async ({ page }) => {
   await page.goto('/work');
-  await page
-    .locator('label')
-    .filter({ hasText: /^review$/ })
-    .click();
+  await page.getByRole('radio', { name: 'review' }).click();
   await expect(page).toHaveURL(/status=review/);
   await expect(page.getByRole('option', { name: /Chunk large uploads/ })).toBeVisible();
   await expect(page.getByRole('option', { name: /Retry policy/ })).toHaveCount(0);

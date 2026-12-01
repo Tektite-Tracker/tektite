@@ -1,8 +1,7 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Button } from '@/shared/components/Button/Button';
-import { Checkbox, CheckboxGroup } from '@/shared/components/Checkbox/Checkbox';
-import { Radio, RadioGroup } from '@/shared/components/RadioGroup/RadioGroup';
 import { TextField } from '@/shared/components/TextField/TextField';
+import { ToggleButton, ToggleButtonGroup } from '@/shared/components/ToggleButtonGroup/ToggleButtonGroup';
 import { blankToUndefined, joinList, nonEmpty, splitList } from '@/shared/utils/form';
 import { cx } from '@/shared/utils/dom';
 import styles from './FilterBar.module.scss';
@@ -47,8 +46,9 @@ function FieldControl<F extends Values>({
   const set = (value: unknown) => onChange({ ...filters, [key]: value });
 
   return field.flags ? (
-    <CheckboxGroup
+    <ToggleButtonGroup
       label={field.label}
+      selectionMode="multiple"
       value={field.flags.filter((flag) => filters[flag.key] === true).map((flag) => flag.key)}
       onChange={(next) => {
         const flags = field.flags ?? [];
@@ -59,34 +59,41 @@ function FieldControl<F extends Values>({
       }}
     >
       {field.flags.map((flag) => (
-        <Checkbox key={flag.key} value={flag.key}>
+        <ToggleButton key={flag.key} id={flag.key}>
           {flag.label}
-        </Checkbox>
+        </ToggleButton>
       ))}
-    </CheckboxGroup>
+    </ToggleButtonGroup>
   ) : field.options && field.multiple ? (
-    <CheckboxGroup label={field.label} value={asList(filters[key])} onChange={(next) => set(nonEmpty(next))}>
-      {field.options.map((option) => (
-        <Checkbox key={option.value} value={option.value}>
-          {option.label}
-        </Checkbox>
-      ))}
-    </CheckboxGroup>
-  ) : field.options ? (
-    <RadioGroup
+    <ToggleButtonGroup
       label={field.label}
-      value={asText(filters[key]) || all}
-      onChange={(next) => set(next === all ? undefined : next)}
+      selectionMode="multiple"
+      value={asList(filters[key])}
+      onChange={(next) => set(nonEmpty(next))}
     >
-      <Radio value={all}>
-        <Trans>All</Trans>
-      </Radio>
       {field.options.map((option) => (
-        <Radio key={option.value} value={option.value}>
+        <ToggleButton key={option.value} id={option.value}>
           {option.label}
-        </Radio>
+        </ToggleButton>
       ))}
-    </RadioGroup>
+    </ToggleButtonGroup>
+  ) : field.options ? (
+    <ToggleButtonGroup
+      label={field.label}
+      selectionMode="single"
+      disallowEmptySelection
+      value={[asText(filters[key]) || all]}
+      onChange={([next]) => set(next === all ? undefined : next)}
+    >
+      <ToggleButton id={all}>
+        <Trans>All</Trans>
+      </ToggleButton>
+      {field.options.map((option) => (
+        <ToggleButton key={option.value} id={option.value}>
+          {option.label}
+        </ToggleButton>
+      ))}
+    </ToggleButtonGroup>
   ) : field.list ? (
     <TextField label={field.label} value={joinList(filters[key])} onChange={(next) => set(splitList(next))} />
   ) : (

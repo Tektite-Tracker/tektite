@@ -1,21 +1,5 @@
 @use '@/shared/styles/mixins';
 
-.group {
-  display: grid;
-  gap: var(--tektite-space-2);
-}
-
-.label {
-  color: var(--tektite-color-text-muted);
-  font-size: var(--tektite-text-sm);
-}
-
-.options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--tektite-space-2);
-}
-
 .checkbox {
   display: inline-flex;
   align-items: center;
