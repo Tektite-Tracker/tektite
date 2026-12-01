@@ -1,3 +1,9 @@
+@use '@/shared/styles/mixins';
+
+.sections {
+  @include mixins.divided;
+}
+
 .diagnostic {
   color: var(--tektite-color-warning);
 }

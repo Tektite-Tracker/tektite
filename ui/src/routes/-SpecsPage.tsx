@@ -8,6 +8,7 @@ import { SkeletonRows } from '@/shared/components/Skeleton/Skeleton';
 import { SpecRow } from '@/domains/specs/components/SpecRow';
 import { useSpecs } from '@/domains/specs/hooks/useSpecs';
 import { Stack } from '@/shared/components/Stack/Stack';
+import styles from './-SpecsPage.module.scss';
 
 export function SpecsPage() {
   const { t } = useLingui();
@@ -22,7 +23,7 @@ export function SpecsPage() {
           <Trans>Specs</Trans>
         </h1>
       </VisuallyHidden>
-      <Stack gap={2}>
+      <Stack gap={2} className={styles.toolbar}>
         <Checkbox
           isSelected={archived === true}
           onChange={(next) => void navigate({ to: '/specs', search: { archived: next || undefined }, replace: true })}
@@ -36,7 +37,7 @@ export function SpecsPage() {
         <EmptyState title={t`There are no specs yet`} hint={t`Create one with tektite new spec.`} />
       ) : null}
       {!specs.error && specs.rollups.length > 0 ? (
-        <Stack as="ul" gap={1} aria-label={t`Specs`}>
+        <Stack as="ul" gap={3} aria-label={t`Specs`} className={styles.grid}>
           {specs.rollups.map((rollup) => (
             <SpecRow key={rollup.spec.ref} rollup={rollup} />
           ))}

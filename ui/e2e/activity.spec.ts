@@ -11,19 +11,20 @@ test('Order', async ({ page }) => {
   await expect(
     feed
       .getByRole('listitem')
-      .filter({ has: page.getByText('Human', { exact: true }) })
+      .filter({ has: page.getByRole('img', { name: 'Human', exact: true }) })
       .first(),
   ).toBeVisible();
   await expect(
     feed
       .getByRole('listitem')
-      .filter({ has: page.getByText('Automated', { exact: true }) })
+      .filter({ has: page.getByRole('img', { name: 'Automated', exact: true }) })
       .first(),
   ).toBeVisible();
 });
 
 test('By actor, node kind and event type', async ({ page }) => {
   await page.goto('/activity');
+  await page.getByRole('button', { name: 'Filters' }).click();
   await page.getByRole('textbox', { name: 'Actor' }).fill('agent:e2e');
   await expect(page).toHaveURL(/actor=agent%3Ae2e/);
   const feed = page.getByRole('list', { name: 'Events, newest first' });

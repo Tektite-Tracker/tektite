@@ -12,6 +12,7 @@ import { Radio, RadioGroup } from '@/shared/components/RadioGroup/RadioGroup';
 import { statusOrder } from '@/domains/nodes/utils/selectors';
 import { Stack } from '@/shared/components/Stack/Stack';
 import { Text } from '@/shared/components/Text/Text';
+import styles from './NodeActions.module.scss';
 
 export function NodeActions({ doc }: { doc: ShowDoc }) {
   const { t } = useLingui();
@@ -45,20 +46,26 @@ export function NodeActions({ doc }: { doc: ShowDoc }) {
       <Text as="h2">
         <Trans>Actions</Trans>
       </Text>
-      <RadioGroup label={t`Set status`} value={doc.status} isDisabled={statusPending} onChange={changeStatus}>
-        {statusOrder.map((status) => (
-          <Radio key={status} value={status}>
-            {status}
-          </Radio>
-        ))}
-      </RadioGroup>
-      {setStatus.error ? <ActionError error={setStatus.error} /> : null}
-      <Button isDisabled={leasePending} onPress={leased ? dropLease : takeLease}>
-        {leased ? t`Release` : t`Claim`}
-      </Button>
-      {leaseError ? <ActionError error={leaseError} /> : null}
-      <NoteForm nodeRef={doc.ref} />
-      <LinkForm nodeRef={doc.ref} />
+      <div className={styles.groups}>
+        <div>
+          <RadioGroup label={t`Set status`} value={doc.status} isDisabled={statusPending} onChange={changeStatus}>
+            {statusOrder.map((status) => (
+              <Radio key={status} value={status}>
+                {status}
+              </Radio>
+            ))}
+          </RadioGroup>
+          {setStatus.error ? <ActionError error={setStatus.error} /> : null}
+        </div>
+        <div>
+          <Button isDisabled={leasePending} onPress={leased ? dropLease : takeLease}>
+            {leased ? t`Release` : t`Claim`}
+          </Button>
+          {leaseError ? <ActionError error={leaseError} /> : null}
+        </div>
+        <NoteForm nodeRef={doc.ref} />
+        <LinkForm nodeRef={doc.ref} />
+      </div>
     </Stack>
   );
 }

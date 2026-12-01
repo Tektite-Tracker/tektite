@@ -1,6 +1,7 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
+import { Actor } from '@/shared/components/Actor/Actor';
 import { diffRevisionsOptions } from '@/shared/api/generated/@tanstack/react-query.gen';
 import type { RevisionDetail } from '@/shared/api/generated/types.gen';
 import { DiffView } from '@/shared/components/DiffView/DiffView';
@@ -26,7 +27,7 @@ export function RevisionList({ revisions }: { revisions: readonly RevisionDetail
               <Trans>Revision {number}</Trans>
             </strong>
             <Text tone="muted" size="sm">
-              {revision.actor} · {formatTimestamp(revision.at)}
+              <Actor actor={revision.actor} /> · {formatTimestamp(revision.at)}
             </Text>
           </li>
         );
@@ -65,7 +66,6 @@ export function RevisionCompare({ nodeRef, revisions, initial }: Props) {
     <Stack gap={3}>
       <RadioGroup
         label={t`From revision`}
-        orientation="horizontal"
         value={String(range.from)}
         onChange={(from) => setPicked({ ...range, from: Number(from) })}
       >
@@ -77,7 +77,6 @@ export function RevisionCompare({ nodeRef, revisions, initial }: Props) {
       </RadioGroup>
       <RadioGroup
         label={t`To revision`}
-        orientation="horizontal"
         value={String(range.to)}
         onChange={(to) => setPicked({ ...range, to: Number(to) })}
       >

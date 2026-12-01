@@ -1,0 +1,54 @@
+@use '@/shared/styles/mixins';
+
+.group {
+  display: grid;
+  gap: var(--tektite-space-2);
+}
+
+.label {
+  color: var(--tektite-color-text-muted);
+  font-size: var(--tektite-text-sm);
+}
+
+.options {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--tektite-color-border-strong);
+  border-radius: var(--tektite-radius-md);
+  background: var(--tektite-color-surface-raised);
+}
+
+.toggle {
+  padding: var(--tektite-space-1) var(--tektite-space-3);
+  color: inherit;
+  font: inherit;
+  font-size: var(--tektite-text-sm);
+  white-space: nowrap;
+  border: 0;
+  border-inline-start: 1px solid var(--tektite-color-border-strong);
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+
+  &:first-child {
+    border-inline-start: 0;
+  }
+
+  &[data-hovered] {
+    background: var(--tektite-color-surface-hover);
+  }
+
+  &[data-selected] {
+    background: var(--tektite-color-surface-selected);
+    color: var(--tektite-color-text);
+    font-weight: var(--tektite-weight-medium);
+  }
+
+  &[data-focus-visible] {
+    @include mixins.focus-ring;
+
+    outline-offset: -2px;
+  }
+}

@@ -1,3 +1,5 @@
+@use '@/shared/styles/mixins';
+
 .list {
   display: grid;
   align-content: start;
@@ -6,6 +8,10 @@
 
 .group {
   display: grid;
+  overflow: hidden;
+  border: 1px solid var(--tektite-color-border);
+  border-radius: var(--tektite-radius-lg);
+  background: var(--tektite-color-surface);
 }
 
 .heading {
@@ -14,7 +20,45 @@
   font-weight: 600;
 }
 
-.count {
-  margin-inline-start: var(--tektite-space-2);
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--tektite-space-2);
+  width: 100%;
+  padding: var(--tektite-space-2) var(--tektite-space-3);
+  border: 0;
+  background: var(--tektite-color-surface-raised);
+  color: var(--tektite-color-text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  &[data-hovered] {
+    background: var(--tektite-color-surface-hover);
+  }
+
+  &[data-focus-visible] {
+    @include mixins.focus-ring;
+
+    outline-offset: -2px;
+  }
+}
+
+.chevron {
+  display: inline-flex;
   color: var(--tektite-color-text-muted);
+  transition: transform 120ms ease;
+}
+
+.collapsed {
+  transform: rotate(-90deg);
+}
+
+.count {
+  color: var(--tektite-color-text-muted);
+  font-weight: 400;
+}
+
+.items {
+  border-top: 1px solid var(--tektite-color-border);
 }

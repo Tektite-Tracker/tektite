@@ -3,9 +3,11 @@
   align-content: start;
   gap: var(--tektite-space-2);
   min-width: 0;
+  padding: var(--tektite-space-2);
+  border-radius: var(--tektite-radius-lg);
+  background: var(--tektite-color-surface);
 }
 
-.count {
-  color: var(--tektite-color-text-muted);
-  font-size: var(--tektite-text-sm);
+.heading {
+  padding: var(--tektite-space-1) var(--tektite-space-2);
 }

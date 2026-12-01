@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "pnpm codegen && vite",
+    "dev": "node dev/dev.ts",
+    "dev:compose": "docker compose --progress quiet -f ../compose.dev.yaml up --build --quiet-build",
+    "dev:ui": "pnpm codegen && vite",
     "build": "pnpm codegen && tsc --noEmit && vite build",
     "preview": "vite preview",
     "codegen": "openapi-ts && tsr generate",

@@ -9,9 +9,12 @@ test('Connecting to a local server', async ({ page }) => {
 test('The sidebar lists every screen', async ({ page }) => {
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Screens' });
-  await nav.getByRole('link', { name: 'Health' }).click();
+  await expect(page).toHaveURL(/\/board$/);
+  await expect(nav.getByRole('link', { name: 'Dashboard' })).toHaveAttribute('aria-current', 'page');
+  await nav.getByRole('link', { name: 'Settings' }).click();
+  await page.getByRole('navigation', { name: 'Settings' }).getByRole('link', { name: 'Health' }).click();
   await expect(page).toHaveURL(/\/health$/);
-  await expect(nav.getByRole('link', { name: 'Health' })).toHaveAttribute('aria-current', 'page');
+  await expect(nav.getByRole('link', { name: 'Settings' })).toHaveAttribute('aria-current', 'page');
 });
 
 test('Finding a node', async ({ page }) => {

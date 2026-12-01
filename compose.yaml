@@ -1,0 +1,15 @@
+services:
+  api:
+    build:
+      context: .
+      target: api
+    ports:
+      - "7878:7878"
+  ui:
+    build:
+      context: .
+      target: ui
+    ports:
+      - "5173:8080"
+    depends_on:
+      - api

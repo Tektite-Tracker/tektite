@@ -2,6 +2,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { Link } from '@tanstack/react-router';
 import type { ListItem } from '@/shared/api/generated/types.gen';
 import { Button } from '@/shared/components/Button/Button';
+import { Actor } from '@/shared/components/Actor/Actor';
 import { GridListItem } from '@/shared/components/GridList/GridList';
 import { Badge } from '@/shared/components/Badge/Badge';
 import { Row } from '@/shared/components/Row/Row';
@@ -29,7 +30,7 @@ export function BoardCard({ card, showDropped, onMove }: Props) {
 
   return (
     <GridListItem id={card.ref} textValue={card.title}>
-      <Stack>
+      <Stack className={styles.card}>
         <div className={styles.cardHead}>
           <Text weight="medium">
             <Link to="/nodes/$ref" params={{ ref: card.ref }}>
@@ -37,7 +38,7 @@ export function BoardCard({ card, showDropped, onMove }: Props) {
             </Link>
           </Text>
           <MenuTrigger>
-            <Button aria-label={t`Move ${title}`}>
+            <Button className={styles.move} aria-label={t`Move ${title}`}>
               <Trans>Move</Trans>
             </Button>
             <Menu onAction={(status) => onMove(card.ref, String(status))}>
@@ -54,7 +55,7 @@ export function BoardCard({ card, showDropped, onMove }: Props) {
           {(card.labels ?? []).map((label) => (
             <Badge key={label}>{label}</Badge>
           ))}
-          {holder ? <span>{holder}</span> : null}
+          {holder ? <Actor actor={holder} /> : null}
           {blockers > 0 ? (
             <Text tone="danger">
               <Trans>{blockers} blockers</Trans>

@@ -1,40 +1,43 @@
-import {
-  Label,
-  Text,
-  Radio as AriaRadio,
-  RadioGroup as AriaRadioGroup,
-  type RadioGroupProps,
-  type RadioProps,
-} from 'react-aria-components';
 import type { ReactNode } from 'react';
-import { cx } from '@/shared/utils/dom';
+import { Text } from '@/shared/components/Text/Text';
+import { ToggleButton, ToggleButtonGroup } from '@/shared/components/ToggleButtonGroup/ToggleButtonGroup';
 import styles from './RadioGroup.module.scss';
 
-type Props = Omit<RadioGroupProps, 'className' | 'children'> & {
+type Props = {
   label: string;
+  value: string;
+  onChange: (value: string) => void;
+  isDisabled?: boolean;
   error?: string;
   className?: string;
   children: ReactNode;
 };
 
-export function RadioGroup({ label, error, className, children, ...props }: Props) {
+export function RadioGroup({ label, value, onChange, isDisabled, error, className, children }: Props) {
   return (
-    <AriaRadioGroup
-      {...props}
-      isInvalid={props.isInvalid || Boolean(error) || undefined}
-      className={cx(styles.group, className)}
-    >
-      <Label className={styles.label}>{label}</Label>
-      <div className={styles.options}>{children}</div>
+    <div className={styles.group}>
+      <ToggleButtonGroup
+        label={label}
+        selectionMode="single"
+        disallowEmptySelection
+        isDisabled={isDisabled}
+        value={[value]}
+        onChange={([next]) => {
+          if (next !== undefined) onChange(next);
+        }}
+        className={className}
+      >
+        {children}
+      </ToggleButtonGroup>
       {error ? (
-        <Text slot="errorMessage" className={styles.error}>
+        <Text as="p" tone="danger" size="sm">
           {error}
         </Text>
       ) : null}
-    </AriaRadioGroup>
+    </div>
   );
 }
 
-export function Radio({ className, ...props }: Omit<RadioProps, 'className'> & { className?: string }) {
-  return <AriaRadio {...props} className={cx(styles.radio, className)} />;
+export function Radio({ value, children }: { value: string; children: ReactNode }) {
+  return <ToggleButton id={value}>{children}</ToggleButton>;
 }

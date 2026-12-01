@@ -5,6 +5,8 @@ import { BoardCard } from '@/domains/board/components/BoardCard';
 import { cardType, encodeCard, parseDraggedCard } from '@/domains/board/utils/parsers';
 import { selectIsMovable } from '@/domains/board/utils/selectors';
 import { Text } from '@/shared/components/Text/Text';
+import { Badge } from '@/shared/components/Badge/Badge';
+import { Row } from '@/shared/components/Row/Row';
 import styles from './BoardColumn.module.scss';
 
 type Props = {
@@ -36,10 +38,10 @@ export function BoardColumn({ id, label, items, showDropped, onMove, onDragStart
 
   return (
     <section className={styles.column} aria-label={label}>
-      <Text as="h2">
-        {label}
-        <span className={styles.count}>{items.length}</span>
-      </Text>
+      <Row gap={2} className={styles.heading}>
+        <Text as="h2">{label}</Text>
+        <Badge>{items.length}</Badge>
+      </Row>
       <GridList aria-label={label} items={items} dragAndDropHooks={dragAndDropHooks}>
         {(card) => <BoardCard card={card} showDropped={showDropped} onMove={onMove} />}
       </GridList>

@@ -9,6 +9,7 @@ import { TextField } from '@/shared/components/TextField/TextField';
 import { GateCard } from '@/domains/policy/components/GateCard';
 import { usePolicy } from '@/domains/policy/hooks/usePolicy';
 import { Text } from '@/shared/components/Text/Text';
+import { Card } from '@/shared/components/Card/Card';
 import { Stack } from '@/shared/components/Stack/Stack';
 import styles from './-PolicyPage.module.scss';
 
@@ -31,7 +32,10 @@ export function PolicyPage() {
         <>
           <Stack gap={2}>
             <Text as="p" tone="muted">
-              <Trans>Policy is read only here; edit the file in your repository.</Trans>
+              <Trans>
+                Gates are the rules a node must pass before it can change status, for example a ticket needing passing
+                evidence before it is done. Policy is read only here; edit the file in your repository.
+              </Trans>
             </Text>
             <CopyPath path={policy.policy.path} />
           </Stack>
@@ -47,7 +51,10 @@ export function PolicyPage() {
               ))}
             </ul>
           ) : null}
-          <Stack gap={2}>
+          <Card gap={2}>
+            <Text as="p" tone="muted" size="sm">
+              <Trans>Enter a node reference to see which gates pass or fail for it.</Trans>
+            </Text>
             <TextField
               label={t`Check a node (reference)`}
               value={node ?? ''}
@@ -60,7 +67,7 @@ export function PolicyPage() {
               }
             />
             {policy.explainError ? <ErrorState error={policy.explainError} /> : null}
-          </Stack>
+          </Card>
           {policy.rows.length === 0 ? (
             <EmptyState title={t`No gates apply`} hint={t`Add gates to .tektite/policy.md to enforce rules.`} />
           ) : (

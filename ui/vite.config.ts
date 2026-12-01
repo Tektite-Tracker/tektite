@@ -17,6 +17,7 @@ export default defineConfig({
     babel({ plugins: ['@lingui/babel-plugin-lingui-macro'] }),
     lingui(),
   ],
+  server: { watch: { usePolling: process.env.VITE_USE_POLLING === 'true' } },
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },

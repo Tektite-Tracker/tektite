@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
+import { Actor } from '@/shared/components/Actor/Actor';
 import { listEventsOptions, listNodesOptions } from '@/shared/api/generated/@tanstack/react-query.gen';
 import type { ShowDoc } from '@/shared/api/generated/types.gen';
 import { Stack } from '@/shared/components/Stack/Stack';
@@ -19,7 +20,7 @@ function Empty({ children }: { children: ReactNode }) {
   );
 }
 
-function EvidenceTab({ doc }: { doc: ShowDoc }) {
+export function EvidenceTab({ doc }: { doc: ShowDoc }) {
   const evidence = doc.evidence ?? [];
   return evidence.length === 0 ? (
     <Empty>
@@ -50,7 +51,7 @@ function EvidenceTab({ doc }: { doc: ShowDoc }) {
   );
 }
 
-function GapsTab({ doc }: { doc: ShowDoc }) {
+export function GapsTab({ doc }: { doc: ShowDoc }) {
   const { t } = useLingui();
   const gaps = useQuery(listNodesOptions({ query: { under: doc.ref, kind: 'gap', superseded: true } }));
   const rows = selectGapRows(doc.open_items, gaps.data);
@@ -78,7 +79,7 @@ function GapsTab({ doc }: { doc: ShowDoc }) {
   );
 }
 
-function HistoryTab({ doc }: { doc: ShowDoc }) {
+export function HistoryTab({ doc }: { doc: ShowDoc }) {
   const events = useQuery(listEventsOptions({ query: { ancestor: doc.ref, limit: 200 } }));
   const own = selectOwnEvents(events.data?.events, doc.ref);
   return own.length === 0 ? (
@@ -91,7 +92,7 @@ function HistoryTab({ doc }: { doc: ShowDoc }) {
         <Stack as="li" gap={1} className={styles.entry} key={event.id}>
           <strong>{event.type}</strong>
           <Text tone="muted" size="sm">
-            {event.actor} · {formatTimestamp(event.at)}
+            <Actor actor={event.actor} /> · {formatTimestamp(event.at)}
             {event.commit ? ` · ${event.commit}` : ''}
           </Text>
         </Stack>

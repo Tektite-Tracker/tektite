@@ -3,8 +3,7 @@ import { Icon } from '@/shared/components/Icon/Icon';
 import { cx } from '@/shared/utils/dom';
 import type { GapRow as Entry } from '@/domains/gaps/utils/transforms';
 import { Meta } from '@/shared/components/Meta/Meta';
-import { Row } from '@/shared/components/Row/Row';
-import { Text } from '@/shared/components/Text/Text';
+import { ItemRow } from '@/shared/components/ItemRow/ItemRow';
 import styles from './GapRow.module.scss';
 
 export function GapRow({ row }: { row: Entry }) {
@@ -12,11 +11,16 @@ export function GapRow({ row }: { row: Entry }) {
   const host = row.host.title;
   const blocked = row.blocks.map((node) => node.title).join(', ');
   return (
-    <Row as="span">
-      <Icon name={row.kind === 'gap' ? 'kind-gap' : 'status-open'} label={row.kind === 'gap' ? t`Gap` : t`Open item`} />
-      <Text weight="medium" grow className={cx(row.closed && styles.closed)}>
-        {row.text}
-      </Text>
+    <ItemRow
+      lead={
+        <Icon
+          name={row.kind === 'gap' ? 'kind-gap' : 'status-open'}
+          label={row.kind === 'gap' ? t`Gap` : t`Open item`}
+        />
+      }
+      title={row.text}
+      titleClassName={cx(row.closed && styles.closed)}
+    >
       <Meta>{row.kind === 'gap' ? <Trans>Gap</Trans> : <Trans>Open item in {host}</Trans>}</Meta>
       <Meta>
         {blocked ? (
@@ -27,6 +31,6 @@ export function GapRow({ row }: { row: Entry }) {
           )
         ) : null}
       </Meta>
-    </Row>
+    </ItemRow>
   );
 }

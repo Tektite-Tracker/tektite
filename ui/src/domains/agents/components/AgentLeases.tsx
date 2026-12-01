@@ -54,6 +54,7 @@ function ForceRelease({ actor, lease }: { actor: string; lease: Lease }) {
 }
 
 export function AgentLeases({ actor, lease, now }: Props) {
+  const { t } = useLingui();
   const expired = selectIsExpired(lease.expiresAt, now);
   const left = formatTimeLeft(lease.expiresAt, now);
   const since = formatElapsed(lease.startedAt, now);
@@ -63,8 +64,8 @@ export function AgentLeases({ actor, lease, now }: Props) {
         {lease.title}
       </Link>
       {expired ? (
-        <Text tone="warning" size="sm">
-          <Trans>Expired, anyone can claim it</Trans>
+        <Text tone="warning" size="sm" title={t`The lease ran out, so anyone can claim this ticket`}>
+          <Trans>Lease expired</Trans>
         </Text>
       ) : (
         <>

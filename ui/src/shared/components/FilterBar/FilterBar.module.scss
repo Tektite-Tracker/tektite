@@ -2,14 +2,22 @@
   display: grid;
   gap: var(--tektite-space-3);
   margin-bottom: var(--tektite-space-4);
-
-  @media (width >= 48rem) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
-.wide {
-  @media (width >= 48rem) {
-    grid-column: 1 / -1;
+.toggles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--tektite-space-3) var(--tektite-space-5);
+}
+
+.inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tektite-space-3);
+
+  > * {
+    flex: 1 1 16rem;
   }
 }

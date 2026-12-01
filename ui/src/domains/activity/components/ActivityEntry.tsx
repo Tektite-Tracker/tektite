@@ -1,12 +1,12 @@
 import { useLingui } from '@lingui/react/macro';
 import { Link } from '@tanstack/react-router';
 import type { EventItem } from '@/shared/api/generated/types.gen';
-import { cx } from '@/shared/utils/dom';
+import { Icon } from '@/shared/components/Icon/Icon';
+import { Actor } from '@/shared/components/Actor/Actor';
 import { isHumanActor } from '@/shared/utils/api';
 import { formatElapsed } from '@/shared/utils/time';
 import { formatTimestamp } from '@/domains/nodes/utils/formatters';
 import { Text } from '@/shared/components/Text/Text';
-import { Badge } from '@/shared/components/Badge/Badge';
 import styles from './ActivityEntry.module.scss';
 
 export function ActivityEntry({ event, now }: { event: EventItem; now: number }) {
@@ -15,26 +15,28 @@ export function ActivityEntry({ event, now }: { event: EventItem; now: number })
   const age = formatElapsed(event.at, now);
 
   return (
-    <li className={cx(styles.entry, human ? styles.human : styles.automated)}>
-      <Text weight="medium">{event.actor}</Text>
-      <Badge>{human ? t`Human` : t`Automated`}</Badge>
-      <Text size="sm" mono>
-        {event.type}
-      </Text>
-      <Link to="/nodes/$ref" params={{ ref: event.ref }}>
-        {event.ref}
-      </Link>
-      <Text tone="muted" size="sm">
-        {event.kind}
-      </Text>
-      <Text as="time" tone="muted" size="sm" dateTime={event.at} title={formatTimestamp(event.at)}>
-        {age ? `${age}` : formatTimestamp(event.at)}
-      </Text>
+    <li className={styles.entry}>
+      <Icon name={human ? 'my-work' : 'agents'} label={human ? t`Human` : t`Automated`} />
+      <span className={styles.what}>
+        <Text weight="medium">
+          <Actor actor={event.actor} />
+        </Text>
+        <Text tone="muted">{event.type}</Text>
+        <Link to="/nodes/$ref" params={{ ref: event.ref }}>
+          {event.ref}
+        </Link>
+        <Text tone="muted" size="sm">
+          {event.kind}
+        </Text>
+      </span>
       {event.commit ? (
-        <Text as="code" tone="muted" size="sm">
+        <Text as="code" tone="muted" size="xs">
           {event.commit}
         </Text>
       ) : null}
+      <Text as="time" tone="muted" size="sm" dateTime={event.at} title={formatTimestamp(event.at)}>
+        {age ? `${age}` : formatTimestamp(event.at)}
+      </Text>
     </li>
   );
 }

@@ -10,6 +10,7 @@ test('Saving a view', async ({ page }) => {
   await page.goto('/inbox');
   await link.click();
   await expect(page).toHaveURL(/\/work\?status=review/);
+  await page.getByRole('navigation', { name: 'Screens' }).getByRole('link', { name: 'Settings' }).click();
   await page.getByRole('link', { name: 'Views', exact: true }).click();
   await page.getByRole('button', { name: 'Rename Needs review' }).click();
   await page.getByRole('dialog').getByRole('textbox', { name: 'Name' }).fill('Review queue');
