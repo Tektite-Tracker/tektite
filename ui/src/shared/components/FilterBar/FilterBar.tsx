@@ -103,6 +103,8 @@ function FieldControl<F extends Values>({
 
 export function FilterBar<F extends Values>({ fields, filters, active, onChange, className }: Props<F>) {
   const { t } = useLingui();
+  const toggles = fields.filter((field) => field.flags || field.options);
+  const inputs = fields.filter((field) => !field.flags && !field.options);
   return (
     <form
       className={cx(styles.filters, className)}
@@ -110,11 +112,22 @@ export function FilterBar<F extends Values>({ fields, filters, active, onChange,
       aria-label={t`Filters`}
       onSubmit={(event) => event.preventDefault()}
     >
-      {fields.map((field) => (
-        <FieldControl key={field.key ?? field.label} field={field} filters={filters} onChange={onChange} />
-      ))}
+      {toggles.length > 0 ? (
+        <div className={styles.toggles}>
+          {toggles.map((field) => (
+            <FieldControl key={field.key ?? field.label} field={field} filters={filters} onChange={onChange} />
+          ))}
+        </div>
+      ) : null}
+      {inputs.length > 0 ? (
+        <div className={styles.inputs}>
+          {inputs.map((field) => (
+            <FieldControl key={field.key ?? field.label} field={field} filters={filters} onChange={onChange} />
+          ))}
+        </div>
+      ) : null}
       {active ? (
-        <div className={styles.wide}>
+        <div>
           <Button onPress={() => onChange({} as F)}>
             <Trans>Clear filters</Trans>
           </Button>
