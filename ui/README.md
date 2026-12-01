@@ -14,6 +14,12 @@ The API URL defaults to `http://127.0.0.1:7878`; set `VITE_API_URL` to point els
 
 Run these before pushing: `pnpm format`, `pnpm lint`, `pnpm lint:styles`, `pnpm typecheck`, `pnpm test`, `pnpm build` and `pnpm e2e`. `pnpm e2e` builds `bin/tektite`, creates a throwaway repo, starts the server and Vite, and runs Playwright in headless Chromium.
 
+## Try it with Docker
+
+Run `docker compose up --build` at the repo root and open http://localhost:5173. It serves a seeded throwaway repository (a made-up farm app called Harvest, with three weeks of history) as `human:demo`, with no Go or Node install. It is a demo only: `serve` records every write as one actor.
+
+For development, `pnpm dev:compose` runs the same seed with Vite hot reload on the UI and a rebuild of the Go binary on every Go change.
+
 ## After an API change
 
 Run `make openapi` at the repo root, commit `openapi.json`, then `pnpm codegen` in `ui/`. Generated code in `src/shared/api/generated/` and `src/routeTree.gen.ts` is gitignored and never edited by hand.
