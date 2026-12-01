@@ -29,7 +29,7 @@ export function BoardCard({ card, showDropped, onMove }: Props) {
 
   return (
     <GridListItem id={card.ref} textValue={card.title}>
-      <Stack>
+      <Stack className={styles.card}>
         <div className={styles.cardHead}>
           <Text weight="medium">
             <Link to="/nodes/$ref" params={{ ref: card.ref }}>
@@ -37,7 +37,7 @@ export function BoardCard({ card, showDropped, onMove }: Props) {
             </Link>
           </Text>
           <MenuTrigger>
-            <Button aria-label={t`Move ${title}`}>
+            <Button className={styles.move} aria-label={t`Move ${title}`}>
               <Trans>Move</Trans>
             </Button>
             <Menu onAction={(status) => onMove(card.ref, String(status))}>

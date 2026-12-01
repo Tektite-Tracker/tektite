@@ -13,3 +13,16 @@
   color: var(--tektite-color-text-muted);
   font-size: var(--tektite-text-sm);
 }
+
+.move {
+  @media (hover: hover) {
+    opacity: 0;
+    transition: opacity 120ms ease;
+
+    .card:hover &,
+    .card:focus-within &,
+    &[data-pressed] {
+      opacity: 1;
+    }
+  }
+}
