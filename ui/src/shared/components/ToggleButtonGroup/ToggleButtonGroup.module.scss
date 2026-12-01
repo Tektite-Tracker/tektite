@@ -43,7 +43,7 @@
   &[data-selected] {
     background: var(--tektite-color-surface-selected);
     color: var(--tektite-color-text);
-    box-shadow: inset 0 0 0 1px var(--tektite-color-accent);
+    font-weight: var(--tektite-weight-medium);
   }
 
   &[data-focus-visible] {
