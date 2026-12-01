@@ -10,8 +10,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /
 RUN git config --global user.name demo && git config --global user.email demo@example.com
 COPY --from=go-build /out/tektite /usr/local/bin/tektite
 WORKDIR /seed
-COPY ui/e2e/support/fixture.ts ./fixture.ts
-RUN node --input-type=module -e "import { createFixtureRepo } from './fixture.ts'; import { cpSync } from 'node:fs'; cpSync(createFixtureRepo('/usr/local/bin/tektite', 'human:demo').root, '/demo-repo', { recursive: true });"
+COPY ui/dev/demo.ts ./demo.ts
+RUN node --input-type=module -e "import { createDemoRepo } from './demo.ts'; import { cpSync } from 'node:fs'; cpSync(createDemoRepo('/usr/local/bin/tektite', 'human:demo').root, '/demo-repo', { recursive: true });"
 
 FROM node:22-bookworm-slim AS ui-build
 ARG API_URL=http://localhost:7878

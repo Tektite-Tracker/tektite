@@ -2,7 +2,7 @@ import { execFileSync, spawn, type ChildProcess } from 'node:child_process';
 import { rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createFixtureRepo } from '../e2e/support/fixture.ts';
+import { createDemoRepo } from './demo.ts';
 
 const uiDir = join(dirname(fileURLToPath(import.meta.url)), '..');
 const repoDir = join(uiDir, '..');
@@ -15,7 +15,7 @@ const apiUrl = `http://127.0.0.1:${apiPort}`;
 execFileSync('go', ['build', '-o', bin, './cmd/tektite'], { cwd: repoDir, stdio: 'inherit' });
 execFileSync('pnpm', ['codegen'], { cwd: uiDir, stdio: 'inherit' });
 
-const fixture = createFixtureRepo(bin, actor);
+const fixture = createDemoRepo(bin, actor);
 console.log(`Seeded a throwaway repository at ${fixture.root} (deleted when you stop)`);
 
 const children: ChildProcess[] = [];
