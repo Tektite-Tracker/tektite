@@ -1,4 +1,5 @@
 import { Trans, useLingui } from '@lingui/react/macro';
+import { Link } from '@tanstack/react-router';
 import { cx } from '@/shared/utils/dom';
 import { Icon } from '@/shared/components/Icon/Icon';
 import type { Gate } from '@/domains/nodes/utils/parsers';
@@ -15,7 +16,11 @@ function Missing({ items }: { items: readonly string[] }) {
   );
 }
 
-export function GateList({ gates, label }: { gates: readonly Gate[]; label: string }) {
+const planApprovalRule = 'plan-approval';
+
+type Props = { gates: readonly Gate[]; label: string; approvalRef?: string };
+
+export function GateList({ gates, label, approvalRef }: Props) {
   const { t } = useLingui();
   return (
     <Stack as="ul" gap={3} aria-label={label}>
@@ -26,6 +31,14 @@ export function GateList({ gates, label }: { gates: readonly Gate[]; label: stri
             <strong>{gate.name}</strong>
             {gate.met ? null : <span className={styles.reason}> {gate.reason}</span>}
             {!gate.met && gate.items.length > 0 ? <Missing items={gate.items} /> : null}
+            {!gate.met && gate.rule === planApprovalRule && approvalRef ? (
+              <>
+                {' '}
+                <Link to="/nodes/$ref" params={{ ref: approvalRef }}>
+                  <Trans>Review and approve the plan</Trans>
+                </Link>
+              </>
+            ) : null}
           </span>
         </li>
       ))}

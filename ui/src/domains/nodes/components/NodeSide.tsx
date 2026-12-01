@@ -36,7 +36,7 @@ export function NodeSide({ doc, gates }: Props) {
   const incoming = doc.backlinks ?? [];
 
   return (
-    <Stack gap={4}>
+    <div className={styles.sections}>
       <Properties
         label={t`Properties`}
         items={[
@@ -107,7 +107,11 @@ export function NodeSide({ doc, gates }: Props) {
             <Trans>No gates apply</Trans>
           </Text>
         ) : (
-          <GateList gates={gates} label={t`Gates`} />
+          <GateList
+            gates={gates}
+            label={t`Gates`}
+            approvalRef={doc.kind === 'plan' ? undefined : doc.parent || undefined}
+          />
         )}
       </Stack>
       <Stack as="section" gap={2} aria-label={t`File`}>
@@ -136,6 +140,6 @@ export function NodeSide({ doc, gates }: Props) {
           </Stack>
         </Stack>
       ) : null}
-    </Stack>
+    </div>
   );
 }

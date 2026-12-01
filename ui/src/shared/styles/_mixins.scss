@@ -26,3 +26,19 @@
     @content;
   }
 }
+
+@mixin divided {
+  > * + * {
+    position: relative;
+    margin-top: var(--tektite-space-4);
+    padding-top: var(--tektite-space-4);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      top: 0;
+      border-top: 1px solid var(--tektite-color-border);
+    }
+  }
+}

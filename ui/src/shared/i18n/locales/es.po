@@ -1102,6 +1102,10 @@ msgstr "Reintentar"
 msgid "Review"
 msgstr "Revisión"
 
+#: src/domains/nodes/components/GateList.tsx
+msgid "Review and approve the plan"
+msgstr "Revisar y aprobar el plan"
+
 #: src/domains/nodes/components/PlanApproval.tsx
 msgid "Review revision {current}"
 msgstr "Revisar la revisión {current}"
