@@ -79,6 +79,7 @@ export const icons = {
   check: IconCheck,
   close: IconX,
   up: IconChevronUp,
+  'chevron-down': IconChevronDown,
 } as const;
 
 export type IconName = keyof typeof icons;
