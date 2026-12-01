@@ -1,6 +1,7 @@
 import { useMemo, type ReactNode } from 'react';
-import { Heading } from 'react-aria-components';
-import { Button } from '@/shared/components/Button/Button';
+import { Button, Heading } from 'react-aria-components';
+import { Icon } from '@/shared/components/Icon/Icon';
+import { cx } from '@/shared/utils/dom';
 import { ListBox, ListBoxItem } from '@/shared/components/ListBox/ListBox';
 import { useListShortcuts } from '@/shared/hooks/useListShortcuts';
 import styles from './List.module.scss';
@@ -49,7 +50,10 @@ export function List<T extends { key: string }>({
         return (
           <section key={group.id} className={styles.group}>
             <Heading level={2} className={styles.heading}>
-              <Button aria-expanded={open} onPress={() => onToggleGroup(group.id)}>
+              <Button className={styles.toggle} aria-expanded={open} onPress={() => onToggleGroup(group.id)}>
+                <span className={cx(styles.chevron, !open && styles.collapsed)}>
+                  <Icon name="chevron-down" size="sm" />
+                </span>
                 <span>{group.label}</span>
                 <span className={styles.count}>{group.items.length}</span>
               </Button>
@@ -59,6 +63,7 @@ export function List<T extends { key: string }>({
                 aria-label={group.label}
                 selectionMode="single"
                 selectionBehavior="replace"
+                className={styles.items}
                 disallowEmptySelection={false}
                 selectedKeys={selected !== null && group.items.some((item) => item.key === selected) ? [selected] : []}
                 onSelectionChange={(keys) => {

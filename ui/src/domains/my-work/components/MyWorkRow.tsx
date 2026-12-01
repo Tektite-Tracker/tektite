@@ -14,10 +14,12 @@ export function MyWorkRow({ row, now }: { row: WorkRow; now: number }) {
       <Text weight="medium" grow>
         {row.title}
       </Text>
-      <Text tone="muted" size="sm">
-        <Icon name={selectStatusIcon(row.status)} />
-        {row.status}
-      </Text>
+      <Row as="span" gap={1}>
+        <Icon name={selectStatusIcon(row.status)} size="sm" />
+        <Text tone="muted" size="sm">
+          {row.status}
+        </Text>
+      </Row>
       {row.group === 'agents' ? (
         <Text tone="muted" size="sm">
           {row.holder}
