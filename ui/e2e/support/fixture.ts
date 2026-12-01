@@ -14,10 +14,9 @@ gates:
 ---
 `;
 
-const human = 'human:e2e';
 const agent = 'agent:e2e';
 
-export const createFixtureRepo = (bin: string) => {
+export const createFixtureRepo = (bin: string, human = 'human:e2e') => {
   const root = mkdtempSync(join(tmpdir(), 'tektite-e2e-'));
   const run = (actor: string, ...args: string[]) =>
     execFileSync(bin, ['--root', root, ...args], { env: { ...process.env, TKT_ACTOR: actor }, encoding: 'utf8' });

@@ -6,7 +6,7 @@ The local web UI for tektite: Vite, React 19, TypeScript and SCSS modules. It ta
 
 1. Build the binary from the repo root: `make build`.
 2. In the repo you want to look at, start the API with the UI origin allowed: `tektite serve --cors-origin http://localhost:5173`. Add `--allow-run` to enable rerunning evidence.
-3. In `ui/`: `pnpm install`, then `pnpm dev`, and open http://localhost:5173.
+3. In `ui/`: `pnpm install`, then `pnpm dev`, and open http://localhost:5173. `pnpm dev` builds `bin/tektite`, seeds a throwaway git repository with sample specs, plans, tickets, gaps and evidence, serves it as `human:dev` and starts Vite; stopping it deletes the repository. Set `TKT_DEV_API_PORT` or `TKT_DEV_UI_PORT` if 7878 or 5173 are taken. Use `pnpm dev:ui` to run only Vite against a server you started yourself.
 
 The API URL defaults to `http://127.0.0.1:7878`; set `VITE_API_URL` to point elsewhere.
 

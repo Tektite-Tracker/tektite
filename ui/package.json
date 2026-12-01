@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "pnpm codegen && vite",
+    "dev": "node dev/dev.ts",
+    "dev:ui": "pnpm codegen && vite",
     "build": "pnpm codegen && tsc --noEmit && vite build",
     "preview": "vite preview",
     "codegen": "openapi-ts && tsr generate",
