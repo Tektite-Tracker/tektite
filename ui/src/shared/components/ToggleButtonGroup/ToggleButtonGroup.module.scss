@@ -12,8 +12,12 @@
 
 .options {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--tektite-space-2);
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--tektite-color-border-strong);
+  border-radius: var(--tektite-radius-md);
+  background: var(--tektite-color-surface-raised);
 }
 
 .toggle {
@@ -21,21 +25,30 @@
   color: inherit;
   font: inherit;
   font-size: var(--tektite-text-sm);
-  border: 1px solid var(--tektite-color-border-strong);
-  border-radius: var(--tektite-radius-md);
-  background: var(--tektite-color-surface-raised);
+  white-space: nowrap;
+  border: 0;
+  border-inline-start: 1px solid var(--tektite-color-border-strong);
+  border-radius: 0;
+  background: transparent;
   cursor: pointer;
+
+  &:first-child {
+    border-inline-start: 0;
+  }
 
   &[data-hovered] {
     background: var(--tektite-color-surface-hover);
   }
 
   &[data-selected] {
-    border-color: var(--tektite-color-accent);
     background: var(--tektite-color-surface-selected);
+    color: var(--tektite-color-text);
+    box-shadow: inset 0 0 0 1px var(--tektite-color-accent);
   }
 
   &[data-focus-visible] {
     @include mixins.focus-ring;
+
+    outline-offset: -2px;
   }
 }
