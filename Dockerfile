@@ -1,4 +1,4 @@
-FROM golang:1.24-bookworm AS go-build
+FROM golang:1.26-bookworm AS go-build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
@@ -36,3 +36,13 @@ CMD ["--cors-origin", "http://localhost:5173"]
 FROM nginxinc/nginx-unprivileged:alpine AS ui
 COPY --from=ui-build /app/ui/dist /usr/share/nginx/html
 EXPOSE 8080
+
+FROM golang:1.26-bookworm AS api-dev
+RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
+RUN go install github.com/air-verse/air@v1.61.7
+COPY --from=seed /demo-repo /demo-repo
+RUN git config --global --add safe.directory /demo-repo
+WORKDIR /src
+ENV TKT_ACTOR=human:demo
+EXPOSE 7878
+CMD ["air", "-build.cmd", "go build -o /tmp/tektite ./cmd/tektite", "-build.bin", "/tmp/tektite", "-build.args_bin", "--root,/demo-repo,serve,--addr,0.0.0.0:7878,--actor,human:demo,--cors-origin,http://localhost:5173", "-build.include_ext", "go", "-build.exclude_dir", "ui,bin,docs,.tektite,.git"]

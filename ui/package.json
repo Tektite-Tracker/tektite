@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node dev/dev.ts",
+    "dev:compose": "docker compose -f ../compose.dev.yaml up --build",
     "dev:ui": "pnpm codegen && vite",
     "build": "pnpm codegen && tsc --noEmit && vite build",
     "preview": "vite preview",
