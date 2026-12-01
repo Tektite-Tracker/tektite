@@ -12,7 +12,7 @@ services:
   ui:
     image: node:22-bookworm-slim
     working_dir: /app/ui
-    command: sh -c "corepack enable && pnpm install --frozen-lockfile && pnpm dev:ui --host 0.0.0.0 --port 5173"
+    command: sh -c "corepack enable && pnpm install --frozen-lockfile --reporter=silent && pnpm dev:ui --host 0.0.0.0 --port 5173"
     environment:
       VITE_API_URL: http://localhost:7878
       npm_config_store_dir: /pnpm-store

@@ -45,4 +45,4 @@ RUN git config --global --add safe.directory /demo-repo
 WORKDIR /src
 ENV TKT_ACTOR=human:demo
 EXPOSE 7878
-CMD ["air", "-build.cmd", "go build -o /tmp/tektite ./cmd/tektite", "-build.bin", "/tmp/tektite", "-build.args_bin", "--root,/demo-repo,serve,--addr,0.0.0.0:7878,--actor,human:demo,--cors-origin,http://localhost:5173", "-build.include_ext", "go", "-build.exclude_dir", "ui,bin,docs,.tektite,.git"]
+CMD ["air", "-build.cmd", "go build -o /tmp/tektite ./cmd/tektite", "-build.bin", "/tmp/tektite", "-build.args_bin", "--root,/demo-repo,serve,--addr,0.0.0.0:7878,--actor,human:demo,--cors-origin,http://localhost:5173", "-log.main_only", "true", "-build.include_ext", "go", "-build.exclude_dir", "ui,bin,docs,.tektite,.git"]

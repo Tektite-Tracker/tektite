@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node dev/dev.ts",
-    "dev:compose": "docker compose -f ../compose.dev.yaml up --build",
+    "dev:compose": "docker compose --progress quiet -f ../compose.dev.yaml up --build --quiet-build",
     "dev:ui": "pnpm codegen && vite",
     "build": "pnpm codegen && tsc --noEmit && vite build",
     "preview": "vite preview",
