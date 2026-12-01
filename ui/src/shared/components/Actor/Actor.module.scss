@@ -1,0 +1,11 @@
+@use '@/shared/styles/mixins';
+
+.actor {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tektite-space-1);
+}
+
+.prefix {
+  @include mixins.visually-hidden;
+}

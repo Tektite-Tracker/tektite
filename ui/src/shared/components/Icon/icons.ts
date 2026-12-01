@@ -34,6 +34,7 @@ import {
   IconShieldCheck,
   IconStack2,
   IconTicket,
+  IconUser,
   IconUserCircle,
   IconX,
 } from '@tabler/icons-react';
@@ -79,6 +80,8 @@ export const icons = {
   check: IconCheck,
   close: IconX,
   up: IconChevronUp,
+  'actor-human': IconUser,
+  'actor-agent': IconRobot,
   'chevron-down': IconChevronDown,
 } as const;
 

@@ -2,6 +2,7 @@ import { useLingui } from '@lingui/react/macro';
 import { Link } from '@tanstack/react-router';
 import type { EventItem } from '@/shared/api/generated/types.gen';
 import { Icon } from '@/shared/components/Icon/Icon';
+import { Actor } from '@/shared/components/Actor/Actor';
 import { isHumanActor } from '@/shared/utils/api';
 import { formatElapsed } from '@/shared/utils/time';
 import { formatTimestamp } from '@/domains/nodes/utils/formatters';
@@ -17,7 +18,9 @@ export function ActivityEntry({ event, now }: { event: EventItem; now: number })
     <li className={styles.entry}>
       <Icon name={human ? 'my-work' : 'agents'} label={human ? t`Human` : t`Automated`} />
       <span className={styles.what}>
-        <Text weight="medium">{event.actor}</Text>
+        <Text weight="medium">
+          <Actor actor={event.actor} />
+        </Text>
         <Text tone="muted">{event.type}</Text>
         <Link to="/nodes/$ref" params={{ ref: event.ref }}>
           {event.ref}

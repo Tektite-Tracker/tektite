@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
+import { Actor } from '@/shared/components/Actor/Actor';
 import { listEventsOptions, listNodesOptions } from '@/shared/api/generated/@tanstack/react-query.gen';
 import type { ShowDoc } from '@/shared/api/generated/types.gen';
 import { Stack } from '@/shared/components/Stack/Stack';
@@ -91,7 +92,7 @@ export function HistoryTab({ doc }: { doc: ShowDoc }) {
         <Stack as="li" gap={1} className={styles.entry} key={event.id}>
           <strong>{event.type}</strong>
           <Text tone="muted" size="sm">
-            {event.actor} · {formatTimestamp(event.at)}
+            <Actor actor={event.actor} /> · {formatTimestamp(event.at)}
             {event.commit ? ` · ${event.commit}` : ''}
           </Text>
         </Stack>

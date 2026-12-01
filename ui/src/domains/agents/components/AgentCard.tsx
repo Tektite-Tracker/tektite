@@ -1,5 +1,6 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Link } from '@tanstack/react-router';
+import { Actor } from '@/shared/components/Actor/Actor';
 import { cx } from '@/shared/utils/dom';
 import { formatElapsed } from '@/shared/utils/time';
 import { AgentLeases } from '@/domains/agents/components/AgentLeases';
@@ -21,7 +22,7 @@ export function AgentCard({ row, now }: { row: ActorRow; now: number }) {
     <Card as="li" gap={3} aria-label={row.actor}>
       <Row align="baseline">
         <Text as="h2" size="lg" weight="medium">
-          {row.actor}
+          <Actor actor={row.actor} />
         </Text>
         <Badge>{row.human ? t`Human` : t`Automated`}</Badge>
         {idle ? (
